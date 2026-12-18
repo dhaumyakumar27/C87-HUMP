@@ -1,7 +1,11 @@
-// Central Pluggable Dispatcher Routing the 10 C-87 Error Equipments (blocks/block_01..10.js)
-// and 10 C-87 Blueprint Schematics (blueprints/blueprint_01..10.js).
+// =====================================================================================
+// # PROBLEM & BLUEPRINT DISPATCHER (web/src/portals.js)
+//   Routes the 10 core C-87 emergencies (F01..F10) and their 10 cyanotype SVG blueprints
+//   without resetting active level state when the player leaves with [ESC] — enabling
+//   solving all 10 emergencies in any sequence and even simultaneously.
+// =====================================================================================
 
-import { PortalStatus } from '../blocks/portal_api.js';
+import { PortalStatus, drawWorldEquipmentRig } from '../blocks/portal_api.js';
 import { Block01 } from '../blocks/block_01.js';
 import { Block02 } from '../blocks/block_02.js';
 import { Block03 } from '../blocks/block_03.js';
@@ -25,7 +29,7 @@ import { Blueprint08 } from '../blueprints/blueprint_08.js';
 import { Blueprint09 } from '../blueprints/blueprint_09.js';
 import { Blueprint10 } from '../blueprints/blueprint_10.js';
 
-export { PortalStatus, BlueprintStatus };
+export { PortalStatus, BlueprintStatus, drawWorldEquipmentRig };
 
 export class ProblemPortalDispatcher {
   constructor() {
@@ -38,16 +42,45 @@ export class ProblemPortalDispatcher {
     ];
   }
 
+  // Full mission reset only when restarting the entire mission
+  resetAll() {
+    this.isOpen = false;
+    for (let i = 1; i <= 10; i++) {
+      if (this.instances[i] && typeof this.instances[i].reset === 'function') this.instances[i].reset();
+    }
+  }
+
+  // Open station modal WITHOUT wiping in-progress READY/ACTIVE state
   open(eqId, problemNumber, label, domain, faultCode) {
     if (eqId === 'EQ_BLACKBOX' || problemNumber < 1 || problemNumber > 10) return false;
     this.ctx = { eqId, problemNumber, title: label, domain, faultCode, dt: 1 / 60, elapsed: 0 };
     this.isOpen = true;
-    const inst = this.instances[problemNumber];
-    if (inst && typeof inst.reset === 'function') inst.reset();
     return true;
   }
 
   close() { this.isOpen = false; }
+
+  phaseOf(problemNumber) {
+    const inst = this.instances[problemNumber];
+    return inst && inst.runner ? inst.runner.phase : 'READY';
+  }
+
+  stepBackground(dt, eqObjects, repairedIds, onSolved, onFailed) {
+    for (let i = 1; i <= 10; i++) {
+      const inst = this.instances[i];
+      if (!inst || typeof inst.stepBackground !== 'function') continue;
+      const prevPhase = inst.runner ? inst.runner.phase : 'READY';
+      const prevFailT = inst.runner ? inst.runner.failT : 0;
+      inst.stepBackground(dt);
+      const nextPhase = inst.runner ? inst.runner.phase : 'READY';
+      if (nextPhase === 'SOLVED' && prevPhase !== 'SOLVED') {
+        const eo = eqObjects && eqObjects.find((o) => parseInt(o.prop('problem_num', '0'), 10) === i);
+        if (eo && !repairedIds.has(eo.name)) onSolved(eo.name, i);
+      } else if (inst.runner && inst.runner.failT > prevFailT + 1.0 && inst.runner.failMsg) {
+        onFailed(i, inst.runner.failMsg);
+      }
+    }
+  }
 
   updateAndDraw(canvasCtx, dt, input) {
     if (!this.isOpen) return PortalStatus.CANCELLED;

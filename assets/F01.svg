@@ -1,0 +1,411 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" style="background:#05101f;font-family:'Consolas','Courier New',monospace;">
+  <defs>
+    <pattern id="gridMinor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0c2642" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="gridMajor" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#gridMinor)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#133a61" stroke-width="1.2"/>
+    </pattern>
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowGreen" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+  </defs>
+
+  <!-- Background & Outer Frame -->
+  <rect width="1600" height="980" fill="#05101f"/>
+  <rect width="1600" height="980" fill="url(#gridMajor)"/>
+  <rect x="10" y="10" width="1580" height="960" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.85"/>
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER TITLE STRIP                                                -->
+  <!-- ===================================================================== -->
+  <rect x="22" y="20" width="1556" height="58" fill="#0b2440" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="38" y="45" fill="#f0f9ff" font-size="18" font-weight="bold" letter-spacing="1.2">SUBSYSTEM BLUEPRINT 01/10 — [F01] CG_SHIFT: OVERHEAD CROSS-FEED, AFT MARENG BLADDER &amp; ELEVATOR TRIM</text>
+  <text x="38" y="66" fill="#7dd3fc" font-size="12">DWG NO: C87-F01-V2.1  |  PORTALS: E12 (STA 1.50 INT), E06 (STA 4.50 INT), E02 (STA 5.85 VIS)  |  LADDERS: L1, L2, L6  |  GROSS: 54,000 LB</text>
+  <rect x="1352" y="31" width="212" height="36" rx="4" fill="#064e3b" stroke="#4ade80" stroke-width="1.3"/>
+  <text x="1458" y="47" fill="#86efac" font-size="11.5" font-weight="bold" text-anchor="middle">SCHEMA v2.1-PRODUCTION</text>
+  <text x="1458" y="61" fill="#d1fae5" font-size="10" text-anchor="middle">CLEAN STALL: 105.8 MPH IAS</text>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 1 (LEFT): PEDESTAL TRIM WHEEL [E12] & TAIL ACME JACKSCREW [K]   -->
+  <!-- ===================================================================== -->
+  <g id="trim-linkage-panel">
+    <rect x="22" y="92" width="510" height="474" fill="#07192e" fill-opacity="0.90" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="36" y="114" fill="#7dd3fc" font-size="13.5" font-weight="bold">1. FLIGHT DECK PEDESTAL [E12] &amp; TAIL TRIM LINKAGE (STA 1.50 → 9.40)</text>
+
+    <!-- Pedestal Trim Wheel Assembly [A] & Drum [B] -->
+    <rect x="42" y="132" width="236" height="196" rx="4" fill="#09223d" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="54" y="150" fill="#4ade80" font-size="11.5" font-weight="bold">[A] TRIM_ELEV PEDESTAL WHEEL</text>
+    <text x="54" y="164" fill="#94a3b8" font-size="9.5">STA 1.50 (Interactive) | 0.65°/unit</text>
+
+    <!-- Rotary Wheel Graphic -->
+    <ellipse cx="110" cy="236" rx="34" ry="56" fill="#0f3459" stroke="#e0f2fe" stroke-width="2.2"/>
+    <ellipse cx="110" cy="236" rx="22" ry="42" fill="#07192e" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <rect x="104" y="178" width="12" height="116" rx="4" fill="#1e4d7a" stroke="#7dd3fc" stroke-width="1.3"/>
+    <text x="110" y="173" fill="#f87171" font-size="9.5" text-anchor="middle" font-weight="bold">+10 NOSE UP</text>
+    <text x="110" y="309" fill="#4ade80" font-size="9.5" text-anchor="middle" font-weight="bold">-10 NOSE DN</text>
+
+    <!-- [B] Mechanical Indicator Drum -->
+    <rect x="166" y="182" width="98" height="122" rx="3" fill="#040e1c" stroke="#fbbf24" stroke-width="1.3"/>
+    <text x="215" y="198" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">[B] TRIM DRUM</text>
+    <line x1="176" y1="210" x2="254" y2="210" stroke="#1e4d7a"/>
+    <text x="174" y="226" fill="#94a3b8" font-size="9.5">CRUISE:  +0.5</text>
+    <rect x="171" y="234" width="88" height="18" fill="#064e3b" stroke="#4ade80" stroke-width="1"/>
+    <text x="175" y="246" fill="#86efac" font-size="9.5" font-weight="bold">EMERG:  -2.5</text>
+    <text x="174" y="268" fill="#7dd3fc" font-size="9.5">SAFE:-3.1/-1.9</text>
+    <text x="174" y="284" fill="#fde047" font-size="9.5">FINAL:  +0.2</text>
+    <text x="174" y="298" fill="#f87171" font-size="9">DIVE RL:&lt;-4.5</text>
+
+    <!-- Cockpit Instrument Signatures Box -->
+    <rect x="292" y="132" width="224" height="196" rx="4" fill="#1c0a12" stroke="#f87171" stroke-width="1.3"/>
+    <text x="304" y="150" fill="#fca5a5" font-size="11.5" font-weight="bold">COCKPIT FAULT GAUGES</text>
+    <!-- AH Mini Dial -->
+    <circle cx="342" cy="196" r="28" fill="#040d1a" stroke="#f87171" stroke-width="1.6"/>
+    <line x1="316" y1="186" x2="368" y2="186" stroke="#fbbf24" stroke-width="2.2"/>
+    <text x="342" y="204" fill="#f87171" font-size="9.5" font-weight="bold" text-anchor="middle">+14.2°</text>
+    <text x="342" y="236" fill="#e2e8f0" font-size="9.5" text-anchor="middle">AH (PITCH UP)</text>
+    <!-- ASI Mini Dial -->
+    <circle cx="456" cy="196" r="28" fill="#040d1a" stroke="#fbbf24" stroke-width="1.6"/>
+    <line x1="456" y1="196" x2="438" y2="178" stroke="#fbbf24" stroke-width="2"/>
+    <text x="456" y="216" fill="#fbbf24" font-size="9" font-weight="bold" text-anchor="middle">145↓</text>
+    <text x="456" y="236" fill="#e2e8f0" font-size="9.5" text-anchor="middle">ASI (-1.62/s)</text>
+
+    <line x1="302" y1="248" x2="506" y2="248" stroke="#7f1d1d" stroke-width="1"/>
+    <text x="304" y="265" fill="#fecaca" font-size="10" font-weight="bold">STALL FLOOR: 105.8 MPH (24.2s)</text>
+    <text x="304" y="281" fill="#e2e8f0" font-size="9.5">VSI: +1,800 fpm ballooning</text>
+    <text x="304" y="297" fill="#e2e8f0" font-size="9.5">YOKE PUSH: 65+ lb unarrested</text>
+    <text x="304" y="313" fill="#86efac" font-size="9.5">v2.1: Co-Pilot holds yoke on pump</text>
+
+    <!-- 7x19 Stainless Steel Cable Loop Routing Down to STA 9.40 -->
+    <line x1="94" y1="328" x2="94" y2="394" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrCyan)"/>
+    <line x1="126" y1="394" x2="126" y2="328" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrCyan)"/>
+    <text x="142" y="356" fill="#7dd3fc" font-size="10.5" font-weight="bold">3/32" 7x19 STAINLESS CABLE LOOP (AN-RR-C-43)</text>
+    <text x="142" y="371" fill="#94a3b8" font-size="9.5">Runs aft along fuselage keel pulleys (STA 1.50 → STA 9.40)</text>
+
+    <!-- [K] Aft Tail Acme Jackscrew & Elevator Trim Tab Cross-Section -->
+    <rect x="42" y="394" width="474" height="156" rx="4" fill="#09223d" stroke="#7dd3fc" stroke-width="1.4"/>
+    <text x="54" y="414" fill="#7dd3fc" font-size="11.5" font-weight="bold">[K] AFT TAIL ACME JACKSCREW &amp; ELEVATOR TAB (STA 9.40)</text>
+    <text x="54" y="428" fill="#94a3b8" font-size="9.5">Tail-to-AC Arm = 35.321 ft  |  SAE 4130 Steel Screw + Bronze Trunnion Nut</text>
+
+    <!-- Pulley -> Acme Screw -> Pushrod -> Elevator + Tab -->
+    <circle cx="96" cy="482" r="22" fill="#0f3459" stroke="#38bdf8" stroke-width="1.8"/>
+    <circle cx="96" cy="482" r="7" fill="#fbbf24"/>
+    <text x="96" y="520" fill="#cbd5e1" font-size="9" text-anchor="middle">PULLEY</text>
+    <!-- Acme Threaded Shaft -->
+    <rect x="118" y="476" width="88" height="12" fill="#1e4d7a" stroke="#e0f2fe" stroke-width="1.2"/>
+    <g stroke="#fbbf24" stroke-width="1.2">
+      <line x1="130" y1="476" x2="136" y2="488"/><line x1="142" y1="476" x2="148" y2="488"/>
+      <line x1="154" y1="476" x2="160" y2="488"/><line x1="166" y1="476" x2="172" y2="488"/>
+      <line x1="178" y1="476" x2="184" y2="488"/><line x1="190" y1="476" x2="196" y2="488"/>
+    </g>
+    <!-- Bronze Nut -->
+    <rect x="152" y="466" width="24" height="32" rx="2" fill="#92400e" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="164" y="514" fill="#fde047" font-size="9" text-anchor="middle">ACME NUT</text>
+
+    <!-- Horizontal Stabilizer + Deflected Elevator + Upward Trim Tab -->
+    <path d="M 225,482 Q 260,466 325,468 L 325,496 Q 260,498 225,482 Z" fill="#10365c" stroke="#7dd3fc" stroke-width="1.5"/>
+    <text x="275" y="486" fill="#cbd5e1" font-size="9.5" text-anchor="middle">HORIZ STAB</text>
+    <!-- Main Elevator Trailing-Edge DOWN (+1.95 deg) -->
+    <polygon points="329,472 420,496 416,506 329,492" fill="#1e4d7a" stroke="#4ade80" stroke-width="1.8"/>
+    <text x="366" y="520" fill="#86efac" font-size="9.5" font-weight="bold">ELEV TE DOWN (+1.95°)</text>
+    <!-- Trim Tab Deflected UP -->
+    <polygon points="419,496 472,474 475,482 420,504" fill="#b45309" stroke="#fde047" stroke-width="1.8"/>
+    <text x="454" y="466" fill="#fde047" font-size="9.5" font-weight="bold" text-anchor="middle">TAB UP</text>
+    <!-- Upward Tail Lift Force Vector -->
+    <line x1="378" y1="474" x2="378" y2="438" stroke="#4ade80" stroke-width="2.4" marker-end="url(#arrGreen)"/>
+    <text x="386" y="448" fill="#4ade80" font-size="10" font-weight="bold">L_tail = +656.8 lb</text>
+    <text x="386" y="460" fill="#86efac" font-size="9">(Nose-Down Pitch Arrest)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 2 (RIGHT): OVERHEAD CROSS-FEED [E06], WING CELLS & BLADDER [E02]-->
+  <!-- ===================================================================== -->
+  <g id="fuel-transfer-panel">
+    <rect x="546" y="92" width="1032" height="474" fill="#07192e" fill-opacity="0.90" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="560" y="114" fill="#7dd3fc" font-size="13.5" font-weight="bold">2. OVERHEAD CROSS-FEED MANIFOLD [E06] (STA 4.50), MAIN WING CELLS (STA 4.10) &amp; AFT BLADDER [E02] (STA 5.85)</text>
+
+    <!-- LEFT COLUMN: MAIN WING CELLS (STA 4.10) + WINGTIP OVERFLOW [L] -->
+    <!-- Port Main Wing Tank -->
+    <rect x="566" y="138" width="212" height="128" rx="5" fill="#0b2847" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="578" y="158" fill="#7dd3fc" font-size="11.5" font-weight="bold">PORT MAIN WING CELLS</text>
+    <text x="578" y="172" fill="#94a3b8" font-size="9.5">Center: STA 4.10 | Max Ullage: 220 gal</text>
+    <!-- Ullage Bar -->
+    <rect x="578" y="184" width="188" height="28" fill="#040e1c" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="580" y="186" width="163" height="24" fill="#15803d"/>
+    <line x1="764" y1="182" x2="764" y2="214" stroke="#f87171" stroke-width="2"/>
+    <text x="586" y="202" fill="#f0fdf4" font-size="10" font-weight="bold">OPTIMAL FILL: 195.0 / 220 GAL</text>
+    <text x="578" y="232" fill="#86efac" font-size="9.5">Balanced Split: 1.5 gal/sec (both open)</text>
+    <text x="578" y="248" fill="#fde047" font-size="9.5">Lateral Imbalance Limit: ≤ 25.0 gal</text>
+
+    <!-- Starboard Main Wing Tank -->
+    <rect x="566" y="286" width="212" height="128" rx="5" fill="#0b2847" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="578" y="306" fill="#7dd3fc" font-size="11.5" font-weight="bold">STBD MAIN WING CELLS</text>
+    <text x="578" y="320" fill="#94a3b8" font-size="9.5">Center: STA 4.10 | Max Ullage: 220 gal</text>
+    <rect x="578" y="332" width="188" height="28" fill="#040e1c" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="580" y="334" width="163" height="24" fill="#15803d"/>
+    <line x1="764" y1="330" x2="764" y2="362" stroke="#f87171" stroke-width="2"/>
+    <text x="586" y="350" fill="#f0fdf4" font-size="10" font-weight="bold">OPTIMAL FILL: 195.0 / 220 GAL</text>
+    <text x="578" y="380" fill="#86efac" font-size="9.5">Single-wing pumping to 235.7 gal min</text>
+    <text x="578" y="396" fill="#f87171" font-size="9.5" font-weight="bold">BREACHES 220 GAL → OVERFLOW!</text>
+
+    <!-- [L] Wingtip Vent Overflow Mast -->
+    <rect x="566" y="434" width="212" height="114" rx="4" fill="#2c0b12" stroke="#f87171" stroke-width="1.5"/>
+    <text x="578" y="454" fill="#fca5a5" font-size="11.5" font-weight="bold">[L] WINGTIP VENT MAST</text>
+    <text x="578" y="472" fill="#fecaca" font-size="10">TRIGGER: V_port &gt; 220 OR V_stbd &gt; 220</text>
+    <text x="578" y="490" fill="#e2e8f0" font-size="9.5">Dumps atomized AN-F-28 avgas across</text>
+    <text x="578" y="504" fill="#e2e8f0" font-size="9.5">hot R-1830 nacelles &amp; cabin intakes.</text>
+    <rect x="578" y="514" width="188" height="22" rx="3" fill="#7f1d1d" stroke="#f87171"/>
+    <text x="672" y="529" fill="#fef2f2" font-size="10" font-weight="bold" text-anchor="middle">CASCADES → [F06] FUEL_FUME</text>
+
+    <!-- CENTER COLUMN: OVERHEAD CROSS-FEED MANIFOLD [E06] (STA 4.50) -->
+    <!-- Piping from Valves [D] & [E] into Main Wing Cells -->
+    <line x1="876" y1="198" x2="782" y2="198" stroke="#4ade80" stroke-width="4" marker-end="url(#arrGreen)"/>
+    <line x1="876" y1="346" x2="782" y2="346" stroke="#4ade80" stroke-width="4" marker-end="url(#arrGreen)"/>
+
+    <!-- [D] Port Parker 600-Series Tapered-Plug Valve -->
+    <circle cx="896" cy="198" r="22" fill="#0f3459" stroke="#4ade80" stroke-width="2"/>
+    <polygon points="884,186 908,210 908,186 884,210" fill="#b45309" stroke="#fde047" stroke-width="1.2"/>
+    <text x="896" y="166" fill="#86efac" font-size="10.5" font-weight="bold" text-anchor="middle">[D] VALVE_PORT_MAIN</text>
+    <text x="896" y="234" fill="#94a3b8" font-size="9" text-anchor="middle">Parker 600 Bronze Plug</text>
+
+    <!-- [E] Stbd Parker 600-Series Tapered-Plug Valve -->
+    <circle cx="896" cy="346" r="22" fill="#0f3459" stroke="#4ade80" stroke-width="2"/>
+    <polygon points="884,334 908,358 908,334 884,358" fill="#b45309" stroke="#fde047" stroke-width="1.2"/>
+    <text x="896" y="314" fill="#86efac" font-size="10.5" font-weight="bold" text-anchor="middle">[E] VALVE_STBD_MAIN</text>
+    <text x="896" y="382" fill="#94a3b8" font-size="9" text-anchor="middle">AN-G-14 Grease Lapped</text>
+
+    <!-- [F] Main 1.0" 52SO Aluminum Collector Bus -->
+    <path d="M 918,198 L 990,198 L 990,346 L 918,346" fill="none" stroke="#38bdf8" stroke-width="5"/>
+    <rect x="974" y="250" width="32" height="44" rx="3" fill="#0c2d4d" stroke="#7dd3fc" stroke-width="1.6"/>
+    <text x="990" y="276" fill="#f0f9ff" font-size="10.5" font-weight="bold" text-anchor="middle">[F]</text>
+    <text x="1014" y="220" fill="#7dd3fc" font-size="10.5" font-weight="bold">[F] 1.0" 52SO COLLECTOR BUS</text>
+    <text x="1014" y="234" fill="#94a3b8" font-size="9">AN-818/819 Flared B-Nuts (STA 4.50)</text>
+
+    <!-- [H] Non-Return Check Valve -->
+    <line x1="1064" y1="272" x2="1010" y2="272" stroke="#4ade80" stroke-width="4" marker-end="url(#arrGreen)"/>
+    <polygon points="1056,260 1034,272 1056,284" fill="#064e3b" stroke="#4ade80" stroke-width="1.6"/>
+    <line x1="1034" y1="258" x2="1034" y2="286" stroke="#fde047" stroke-width="2"/>
+    <text x="1046" y="299" fill="#fde047" font-size="9.5" text-anchor="middle" font-weight="bold">[H] CHECK</text>
+
+    <!-- [G] 24V DC Romec RD-4620 / Thompson TFD-100 Transfer Pump -->
+    <rect x="1066" y="230" width="166" height="86" rx="5" fill="#0b2d4d" stroke="#fbbf24" stroke-width="2"/>
+    <circle cx="1104" cy="273" r="24" fill="#1e3a5f" stroke="#fbbf24" stroke-width="1.8"/>
+    <text x="1104" y="278" fill="#fde047" font-size="14" font-weight="bold" text-anchor="middle">M</text>
+    <text x="1136" y="253" fill="#fde047" font-size="11" font-weight="bold">[G] ROMEC 24V</text>
+    <text x="1136" y="269" fill="#f0f9ff" font-size="10.5" font-weight="bold">3.0 GAL/SEC</text>
+    <text x="1136" y="284" fill="#cbd5e1" font-size="9.5">(180 GAL/MIN)</text>
+    <text x="1136" y="299" fill="#86efac" font-size="9">SW_XFER_PUMP</text>
+    <!-- 18 PSI Relief Bypass Loop -->
+    <path d="M 1094,230 L 1094,200 L 1196,200 L 1196,230" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="1145" y="193" fill="#94a3b8" font-size="9" text-anchor="middle">18 PSI RELIEF BYPASS</text>
+
+    <!-- [I] Aft Aux Selector Valve -->
+    <line x1="1150" y1="362" x2="1150" y2="320" stroke="#4ade80" stroke-width="4" marker-end="url(#arrGreen)"/>
+    <circle cx="1150" cy="382" r="20" fill="#0f3459" stroke="#4ade80" stroke-width="2"/>
+    <polygon points="1139,371 1161,393 1161,371 1139,393" fill="#b45309" stroke="#fde047" stroke-width="1.2"/>
+    <text x="1178" y="378" fill="#86efac" font-size="10.5" font-weight="bold">[I] VALVE_AFT_AUX</text>
+    <text x="1178" y="392" fill="#94a3b8" font-size="9">Must OPEN before [G]</text>
+
+    <!-- RIGHT COLUMN: [J] AFT MARENG BLADDER E02 (STA 5.85) + CARGO SHIFT + SOLID STA 6.0 WALL -->
+    <!-- Suction Line from E02 to [I] -->
+    <path d="M 1292,456 L 1150,456 L 1150,404" fill="none" stroke="#4ade80" stroke-width="4" marker-end="url(#arrGreen)"/>
+    <text x="1220" y="448" fill="#86efac" font-size="9.5" text-anchor="middle">1.0" SUCTION (Δx = 1.75 STA)</text>
+
+    <!-- [J] Aft Aux Mareng Ferry Bladder (E02, STA 5.85) -->
+    <rect x="1294" y="396" width="236" height="148" rx="8" fill="#0d2f4f" stroke="#4ade80" stroke-width="2" stroke-dasharray="7,3"/>
+    <rect x="1302" y="428" width="220" height="108" rx="5" fill="#14532d" fill-opacity="0.55" stroke="#86efac" stroke-width="1.2"/>
+    <text x="1306" y="416" fill="#86efac" font-size="11.5" font-weight="bold">[J] PORTAL E02 (STA 5.85)</text>
+    <text x="1312" y="448" fill="#f0fdf4" font-size="11.5" font-weight="bold">AFT AUX MARENG BLADDER</text>
+    <text x="1312" y="466" fill="#fde047" font-size="11" font-weight="bold">400.0 US GAL AN-F-28</text>
+    <text x="1312" y="484" fill="#cbd5e1" font-size="9.5">Density: 6.00 lb/gal (2,400 lb)</text>
+    <text x="1312" y="500" fill="#cbd5e1" font-size="9.5">10.50 lb·STA reduction / gal</text>
+    <text x="1312" y="516" fill="#94a3b8" font-size="9">Buna-N + Sponge Self-Seal Liner</text>
+    <text x="1312" y="529" fill="#94a3b8" font-size="9">Lower Aft Keel (Visual Source)</text>
+
+    <!-- Cargo Shift Mechanical Box Above E02 (STA 4.10 -> STA 5.90) -->
+    <rect x="1264" y="138" width="266" height="224" rx="4" fill="#1f1606" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="1276" y="158" fill="#fde047" font-size="11.5" font-weight="bold">CARGO FLOOR SHIFT CORRIDOR</text>
+    <text x="1276" y="173" fill="#cbd5e1" font-size="9.5">Strictly forward of solid STA 6.0 Wall</text>
+    <!-- Deck Rail -->
+    <line x1="1276" y1="274" x2="1520" y2="274" stroke="#94a3b8" stroke-width="3"/>
+    <!-- Ghost Initial Crate STA 4.10 -->
+    <rect x="1282" y="216" width="66" height="54" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="1315" y="240" fill="#94a3b8" font-size="9.5" text-anchor="middle">STA 4.10</text>
+    <text x="1315" y="253" fill="#94a3b8" font-size="8.5" text-anchor="middle">(Initial)</text>
+    <!-- Shift Arrow -->
+    <line x1="1352" y1="244" x2="1434" y2="244" stroke="#f87171" stroke-width="3" marker-end="url(#arrRed)"/>
+    <text x="1393" y="234" fill="#fca5a5" font-size="10" font-weight="bold" text-anchor="middle">+1.80 STA</text>
+    <text x="1393" y="260" fill="#fde047" font-size="9" text-anchor="middle">11.94 ft</text>
+    <!-- Shifted Heavy Crate STA 5.90 -->
+    <rect x="1442" y="212" width="76" height="58" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+    <text x="1480" y="233" fill="#fef08a" font-size="10" font-weight="bold" text-anchor="middle">2,500 LB</text>
+    <text x="1480" y="246" fill="#fde047" font-size="9" text-anchor="middle">R-1830-65</text>
+    <text x="1480" y="260" fill="#f87171" font-size="9" font-weight="bold" text-anchor="middle">STA 5.90</text>
+    <!-- Shift Moment Data -->
+    <text x="1276" y="298" fill="#fca5a5" font-size="10.5" font-weight="bold">ΔM_cargo = +4,500.0 lb·STA</text>
+    <text x="1276" y="315" fill="#e2e8f0" font-size="9.5">Trigger: +2.8G / -0.6G Lee-Wave Rotor</text>
+    <text x="1276" y="331" fill="#e2e8f0" font-size="9.5">Snapped 1.75" Hemp Cargo Netting</text>
+    <text x="1276" y="347" fill="#86efac" font-size="9.5">Jams cleanly against STA 6.0 Frame</text>
+
+    <!-- SOLID STA 6.0 AFT BULKHEAD WALL -->
+    <rect x="1544" y="132" width="18" height="418" fill="#cbd5e1" fill-opacity="0.22" stroke="#f8fafc" stroke-width="2.2"/>
+    <text x="1556" y="340" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle" transform="rotate(-90 1556 340)">SOLID STA 6.0 AFT BULKHEAD WALL (NO CLIPPING)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 3 (BOTTOM-LEFT): %MAC CG ENVELOPE & STATIC MARGIN GRAPH         -->
+  <!-- ===================================================================== -->
+  <g id="cg-envelope-panel">
+    <rect x="22" y="580" width="768" height="380" fill="#07192e" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="36" y="603" fill="#7dd3fc" font-size="13.5" font-weight="bold">3. DAVIS WING %MAC CENTER-OF-GRAVITY ENVELOPE &amp; STATIC MARGIN SHIFT</text>
+
+    <!-- %MAC Linear Axis: 16% (x=70) to 38% (x=730) -> 30px per 1% MAC -->
+    <!-- Zones -->
+    <rect x="70" y="646" width="120" height="48" fill="#7f1d1d" fill-opacity="0.45" stroke="#f87171"/>
+    <text x="130" y="674" fill="#fca5a5" font-size="10" text-anchor="middle" font-weight="bold">&lt;20% FWD LIMIT</text>
+
+    <rect x="190" y="646" width="360" height="48" fill="#064e3b" fill-opacity="0.55" stroke="#4ade80" stroke-width="1.8"/>
+    <text x="370" y="667" fill="#86efac" font-size="11.5" text-anchor="middle" font-weight="bold">CERTIFIED SAFE CG ENVELOPE (20.0% – 32.0% MAC)</text>
+    <text x="370" y="683" fill="#a7f3d0" font-size="9.5" text-anchor="middle">STA 4.000 to STA 4.180  |  Positive Static Margin</text>
+
+    <rect x="550" y="646" width="75" height="48" fill="#78350f" fill-opacity="0.6" stroke="#fbbf24"/>
+    <text x="587" y="668" fill="#fde047" font-size="9.5" text-anchor="middle" font-weight="bold">AFT WARN</text>
+    <text x="587" y="682" fill="#fde047" font-size="8.5" text-anchor="middle">32-34.5%</text>
+
+    <rect x="625" y="646" width="125" height="48" fill="#7f1d1d" fill-opacity="0.7" stroke="#f87171" stroke-width="1.8"/>
+    <text x="687" y="668" fill="#fecaca" font-size="10" text-anchor="middle" font-weight="bold">UNSTABLE (SM&lt;0)</text>
+    <text x="687" y="682" fill="#fca5a5" font-size="9" text-anchor="middle">&gt;34.5% NP</text>
+
+    <!-- Tick Labels along Axis -->
+    <g fill="#cbd5e1" font-size="10" text-anchor="middle">
+      <text x="190" y="710">20%</text>
+      <text x="340" y="710" fill="#7dd3fc">25% (AC)</text>
+      <text x="490" y="710" fill="#4ade80" font-weight="bold">30% (OPT)</text>
+      <text x="550" y="710" fill="#fbbf24" font-weight="bold">32% (MAX)</text>
+      <text x="625" y="710" fill="#f87171" font-weight="bold">34.5% (NP)</text>
+    </g>
+
+    <!-- Plotted State Markers -->
+    <!-- Pre-Shift 29.50% (x = 70 + 13.5*30 = 475) -->
+    <line x1="475" y1="624" x2="475" y2="694" stroke="#7dd3fc" stroke-width="2"/>
+    <circle cx="475" cy="646" r="5" fill="#7dd3fc"/>
+    <text x="466" y="622" fill="#7dd3fc" font-size="10" font-weight="bold" text-anchor="end">① PRE-SHIFT 29.50% (STA 4.1425)</text>
+
+    <!-- Post-Shift 35.06% (x = 70 + 19.06*30 = 642) -->
+    <line x1="642" y1="624" x2="642" y2="740" stroke="#f87171" stroke-width="2.4"/>
+    <circle cx="642" cy="646" r="6" fill="#f87171"/>
+    <text x="642" y="622" fill="#fca5a5" font-size="10.5" font-weight="bold" text-anchor="middle">② SHIFTED 35.06% (SM=-0.56%!)</text>
+
+    <!-- Arrow ① -> ② Cargo Shift -->
+    <line x1="482" y1="635" x2="634" y2="635" stroke="#f87171" stroke-width="2.2" marker-end="url(#arrRed)"/>
+
+    <!-- Arrow ② -> ③ Optimal Transfer (390 gal -> 30.00% x=490) -->
+    <line x1="636" y1="734" x2="496" y2="734" stroke="#4ade80" stroke-width="3" marker-end="url(#arrGreen)"/>
+    <circle cx="490" cy="734" r="6" fill="#4ade80" filter="url(#glowGreen)"/>
+    <text x="566" y="752" fill="#86efac" font-size="10.5" font-weight="bold" text-anchor="middle">③ PUMP 390 GAL (195P + 195S) → 30.00% MAC (SM=+4.50%)</text>
+    <!-- Min Transfer Marker 32.00% (x=550) -->
+    <circle cx="550" cy="734" r="4.5" fill="#fbbf24"/>
+    <text x="550" y="726" fill="#fde047" font-size="9" text-anchor="middle">MIN 235.7g</text>
+
+    <!-- Aerodynamic Pitching Moment Balance Diagram -->
+    <rect x="40" y="772" width="730" height="172" rx="4" fill="#09213c" stroke="#1e4d7a" stroke-width="1.3"/>
+    <text x="54" y="792" fill="#7dd3fc" font-size="11.5" font-weight="bold">LONGITUDINAL FORCE &amp; MOMENT EQUILIBRIUM (ΣM_CG = 0 | q_ref = 53.75 psf @ 145 mph)</text>
+
+    <!-- Datum Beam -->
+    <line x1="90" y1="868" x2="720" y2="868" stroke="#e0f2fe" stroke-width="3"/>
+    <!-- Wing AC Vector (x=220) -->
+    <circle cx="220" cy="868" r="5" fill="#38bdf8"/>
+    <line x1="220" y1="868" x2="220" y2="812" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arrCyan)"/>
+    <text x="230" y="822" fill="#7dd3fc" font-size="10" font-weight="bold">L_wing = W - L_tail</text>
+    <text x="230" y="836" fill="#cbd5e1" font-size="9.5">M_AC = -30,826.6 ft·lb</text>
+    <text x="220" y="886" fill="#7dd3fc" font-size="9.5" text-anchor="middle">X_AC (STA 4.075)</text>
+
+    <!-- Shifted CG Weight Vector (x=310) -->
+    <circle cx="310" cy="868" r="5.5" fill="#f87171"/>
+    <line x1="310" y1="868" x2="310" y2="926" stroke="#f87171" stroke-width="2.4" marker-end="url(#arrRed)"/>
+    <text x="320" y="914" fill="#fca5a5" font-size="10" font-weight="bold">W = 54,000 lb</text>
+    <text x="320" y="928" fill="#fde047" font-size="9.5">X_CG: 4.2258 → 4.1500 STA</text>
+
+    <!-- Tail AC Lift Vector (x=660) -->
+    <circle cx="660" cy="868" r="5" fill="#4ade80"/>
+    <line x1="660" y1="868" x2="660" y2="812" stroke="#4ade80" stroke-width="2.4" marker-end="url(#arrGreen)"/>
+    <text x="650" y="822" fill="#86efac" font-size="10" font-weight="bold" text-anchor="end">L_tail (STA 9.40)</text>
+    <text x="650" y="836" fill="#e2e8f0" font-size="9.5" text-anchor="end">Cruise: -188.3 lb</text>
+    <text x="650" y="850" fill="#fde047" font-size="9.5" text-anchor="end">Shifted: +656.8 lb (+845 ΔL)</text>
+    <text x="660" y="886" fill="#4ade80" font-size="9.5" text-anchor="middle">Arm = 35.321 ft</text>
+    <text x="650" y="914" fill="#86efac" font-size="9.5" text-anchor="end">Restored: -112.2 lb (+0.2 trim)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 4 (BOTTOM-RIGHT): CORE EQUATIONS, WORKFLOW & LOSS MATRIX        -->
+  <!-- ===================================================================== -->
+  <g id="math-timeline-panel">
+    <rect x="804" y="580" width="774" height="380" fill="#07192e" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="818" y="603" fill="#7dd3fc" font-size="13.5" font-weight="bold">4. GOVERNING EQUATIONS, WORKFLOW TIMELINE &amp; v2.1 REDLINE MATRIX</text>
+
+    <!-- Equations Box -->
+    <rect x="818" y="616" width="746" height="122" rx="4" fill="#040e1c" stroke="#1e4d7a" stroke-width="1.2"/>
+    <text x="830" y="636" fill="#fde047" font-size="11" font-weight="bold">GOVERNING EQUATIONS (CANONICAL 54,000 LB BASELINE):</text>
+    <text x="830" y="656" fill="#e0f2fe" font-size="11">1) X_CG = [W·X_CG,0 + W_cargo·(5.90 - 4.10) - 6.0·(V_port + V_stbd)·(5.85 - 4.10)] / W</text>
+    <text x="830" y="675" fill="#e0f2fe" font-size="11">2) %MAC = ((X_CG - 3.70) / 1.50) × 100   |   SM = ((4.2175 - X_CG) / 1.50) × 100%</text>
+    <text x="830" y="694" fill="#e0f2fe" font-size="11">3) L_tail = [M_AC + W·6.633·(X_CG - 4.075)] / 35.321   |   TRIM = +0.50 - Δδ_e / 0.65</text>
+    <text x="830" y="713" fill="#86efac" font-size="11">4) V_stall,clean = sqrt(2·54,000 / (0.002377·1,048·1.80)) = 105.8 mph IAS (85.0 @ 40°)</text>
+    <text x="830" y="730" fill="#7dd3fc" font-size="10">Moment Leverage: 10.50 lb·STA per gallon pumped forward from E02 (5.85) → Wing Cells (4.10)</text>
+
+    <!-- Winning 160-Second Workflow Timeline (< 180s Rotor Horizon) -->
+    <rect x="818" y="748" width="746" height="92" rx="4" fill="#062822" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="830" y="768" fill="#86efac" font-size="11.5" font-weight="bold">VERIFIED WINNING WORKFLOW (TOTAL 160.0 s &lt; 180.0 s ROTOR DIVERGENCE):</text>
+
+    <rect x="830" y="778" width="168" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="914" y="796" fill="#f0fdf4" font-size="10" font-weight="bold" text-anchor="middle">STAGE 1 (t=0s | E12)</text>
+    <text x="914" y="810" fill="#fde047" font-size="9.5" text-anchor="middle">Dial TRIM_ELEV = -2.5</text>
+    <text x="914" y="822" fill="#a7f3d0" font-size="8.5" text-anchor="middle">Arrests pitch @ +1.5°</text>
+
+    <line x1="998" y1="803" x2="1016" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1020" y="778" width="174" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1107" y="796" fill="#f0fdf4" font-size="10" font-weight="bold" text-anchor="middle">TRANSIT (t=0→15s)</text>
+    <text x="1107" y="810" fill="#7dd3fc" font-size="9.5" text-anchor="middle">E12 → STA 2.0 → L6/L2</text>
+    <text x="1107" y="822" fill="#a7f3d0" font-size="8.5" text-anchor="middle">Arrive E06 (STA 4.50)</text>
+
+    <line x1="1194" y1="803" x2="1212" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1216" y="778" width="174" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1303" y="796" fill="#f0fdf4" font-size="10" font-weight="bold" text-anchor="middle">STAGE 2 (130s | E06)</text>
+    <text x="1303" y="810" fill="#fde047" font-size="9.5" text-anchor="middle">Open AFT+PORT+STBD</text>
+    <text x="1303" y="822" fill="#a7f3d0" font-size="8.5" text-anchor="middle">Pump 390g (Yoke Held)</text>
+
+    <line x1="1390" y1="803" x2="1408" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1412" y="778" width="142" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1483" y="796" fill="#f0fdf4" font-size="10" font-weight="bold" text-anchor="middle">STAGE 3 (t=160s)</text>
+    <text x="1483" y="810" fill="#fde047" font-size="9.5" text-anchor="middle">Return E12 (+15s)</text>
+    <text x="1483" y="822" fill="#a7f3d0" font-size="8.5" text-anchor="middle">Re-Trim → +0.2</text>
+
+    <!-- 4 Loss Conditions Box -->
+    <rect x="818" y="850" width="746" height="98" rx="4" fill="#2c0b12" stroke="#f87171" stroke-width="1.3"/>
+    <text x="830" y="870" fill="#fca5a5" font-size="11.5" font-weight="bold">LOSS CONDITIONS &amp; DWELL PROTECTIONS (v2.1-PRODUCTION):</text>
+    <text x="830" y="889" fill="#fecaca" font-size="10">• CLEAN STALL: IAS ≤ 105.8 mph OR t_stall_timer ≤ 0s (Under-trimming &gt; -1.9 bleeds -1.62 mph/s)</text>
+    <text x="830" y="906" fill="#fecaca" font-size="10">• OVERSPEED DIVE: IAS ≥ 300.0 mph Vne OR redline_dwell ≥ 3.0s (TRIM &lt; -4.5 or IAS ≥ 285)</text>
+    <text x="830" y="923" fill="#fecaca" font-size="10">• ROTOR DIVERGENCE: t_rotor_divergence ≤ 0s while %MAC &gt; 32.0% (&lt; 235.71 gal transferred)</text>
+    <text x="830" y="940" fill="#fde047" font-size="10" font-weight="bold">• ULLAGE OVERFLOW FIRE (→ F06): V_port &gt; 220.0 gal OR V_stbd &gt; 220.0 gal (single-wing pumping)</text>
+  </g>
+</svg>

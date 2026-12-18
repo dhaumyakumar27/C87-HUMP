@@ -1,19 +1,15 @@
-// BLUEPRINT 04 // EQUIPMENT ID: EQ_WING_FUEL_GALLERY (Mareng Wing Cells & Cross-Feed Schematic)
-// IMPLEMENT CUSTOM BLUEPRINT HERE: Replace drawDefaultBlueprintBridge(...) inside updateAndDraw().
-// ISOLATED WEB BLUEPRINT: Friend's Claude ONLY edits this file to implement Blueprint #4.
-import { BlueprintStatus, BlueprintUI, drawDefaultBlueprintBridge } from './blueprint_api.js';
+// =====================================================================================
+// # BLUEPRINT 04 // F04: SOUTH WIND 906-A HEATER CO PURGE & O2 BANKS (F04.svg + FX.svg)
+// =====================================================================================
+import { C87SvgBlueprintViewer } from './blueprint_api.js';
 
 export class Blueprint04 {
   constructor() {
-    this.reset();
+    this.viewer = new C87SvgBlueprintViewer(4, 'STEWART-WARNER HEATER / 15" VENTURI PURGE / G-1 O2', [
+      'STEP 1 [E12/E13+E09]: CUT HEATER, PURE_100 O2, DUMP VENT 100%, MAP 15" & SHUT O2 BANK A (<291.6).',
+      'STEP 2 [E12]: ONCE CO <= 50 PPM, RETURN TO AUTO_MIX, VENT <= 5% AND MAP >= 32 INHG.',
+    ]);
   }
-
-  reset() {
-    this.initialized = true;
-  }
-
-  updateAndDraw(ctx, g, input) {
-    if (!this.initialized) this.reset();
-    return drawDefaultBlueprintBridge(ctx, g, input, 'blueprints/blueprint_04.js', 'MARENG FUEL MANIFOLD SPEC: VENT CELL 4 VAPOR LOCK, ALIGN CROSS-FEED VALVES TO 15-17 PSI & 0 PCT TILT');
-  }
+  reset() { this.viewer.reset(); }
+  updateAndDraw(ctx, g, input) { return this.viewer.updateAndDraw(ctx, g, input); }
 }

@@ -1,0 +1,370 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" style="background:#05101f;font-family:'Consolas','Courier New',monospace;">
+  <defs>
+    <pattern id="gridMinor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0c2642" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="gridMajor" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#gridMinor)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#133a61" stroke-width="1.2"/>
+    </pattern>
+    <filter id="glowRed" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowGreen" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+  </defs>
+
+  <!-- Background & Outer Frame -->
+  <rect width="1600" height="980" fill="#05101f"/>
+  <rect width="1600" height="980" fill="url(#gridMajor)"/>
+  <rect x="10" y="10" width="1580" height="960" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.85"/>
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER TITLE STRIP                                                -->
+  <!-- ===================================================================== -->
+  <rect x="22" y="20" width="1556" height="58" fill="#0b2440" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="38" y="45" fill="#f0f9ff" font-size="17.5" font-weight="bold" letter-spacing="1.0">SUBSYSTEM BLUEPRINT 10/10 — [F10] AFCE_RUNAWAY: HONEYWELL C-1 GYRO, 400Hz BRIDGE &amp; SEIZED TAIL SERVO</text>
+  <text x="38" y="66" fill="#7dd3fc" font-size="12">DWG NO: C87-F10-V2.1  |  PORTALS: E11 (1.50), E10 (2.80), E01 (8.80) [ALL INT]  |  LADDERS: L1, L5, L6  |  ALT: 18,500 FT (-35°C)</text>
+  <rect x="1352" y="31" width="212" height="36" rx="4" fill="#064e3b" stroke="#4ade80" stroke-width="1.3"/>
+  <text x="1458" y="47" fill="#86efac" font-size="11.5" font-weight="bold" text-anchor="middle">SCHEMA v2.1-PRODUCTION</text>
+  <text x="1458" y="61" fill="#d1fae5" font-size="10" text-anchor="middle">Vne: 300 MPH | MAX +3.00 G</text>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 1 (UPPER-LEFT): VACUUM GYRO [E11] & 400Hz WHEATSTONE BRIDGE E10 -->
+  <!-- ===================================================================== -->
+  <g id="gyro-bridge-panel">
+    <rect x="22" y="92" width="760" height="474" fill="#07192e" fill-opacity="0.90" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="36" y="114" fill="#7dd3fc" font-size="13.5" font-weight="bold">1. VACUUM VERTICAL GYRO [E11] (STA 1.50) &amp; G1009A 400Hz WHEATSTONE BRIDGE [E10] (STA 2.80)</text>
+
+    <!-- LEFT COLUMN: [A] VACUUM MANIFOLD, [B] G1003A VFG & [C] FLIGHT DECK DIVE -->
+    <!-- [A] Vacuum Manifold Selector & Relief (E11) -->
+    <rect x="38" y="132" width="298" height="128" rx="4" fill="#09223d" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="187" y="151" fill="#fde047" font-size="10.6" font-weight="bold" text-anchor="middle">[A] PESCO B-11 VACUUM MANIFOLD [E11]</text>
+    <text x="50" y="170" fill="#f87171" font-size="9.4" font-weight="bold">• PORT_FAIL (Active): 2.40" Hg (Vane Broke!)</text>
+    <text x="50" y="187" fill="#86efac" font-size="9.4" font-weight="bold">• STBD_OK (Standby): Select → Relief Active</text>
+    <text x="50" y="205" fill="#7dd3fc" font-size="9.2">• VAC_RELIEF_INHG: 2.00 – 5.50" (0.05 step)</text>
+    <rect x="50" y="216" width="274" height="32" rx="3" fill="#064e3b" stroke="#4ade80"/>
+    <text x="187" y="230" fill="#f0fdf4" font-size="9.4" font-weight="bold" text-anchor="middle">OPT: STBD_OK @ 4.00" Hg (3.75–4.25 Safe)</text>
+    <text x="187" y="243" fill="#fde047" font-size="8.4" text-anchor="middle">Seize RL: ≥5.00" (4s) | Stall Erect: &lt;3.50"</text>
+
+    <!-- Suction Line [A] -> [B] Vertical Gyro -->
+    <line x1="187" y1="260" x2="187" y2="286" stroke="#38bdf8" stroke-width="3.5" marker-end="url(#arrCyan)"/>
+
+    <!-- [B] G1003A Vertical Flight Gyro Cutaway (E11) -->
+    <rect x="38" y="290" width="298" height="148" rx="4" fill="#09223d" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="187" y="309" fill="#7dd3fc" font-size="10.4" font-weight="bold" text-anchor="middle">[B] G1003A VERTICAL FLIGHT GYRO [E11]</text>
+    <!-- Brass Gyro Rotor Graphic -->
+    <circle cx="96" cy="368" r="38" fill="#040e1c" stroke="#7dd3fc" stroke-width="1.6"/>
+    <ellipse cx="96" cy="368" rx="28" ry="12" fill="#92400e" stroke="#fde047" stroke-width="2" transform="rotate(-18 96 368)"/>
+    <line x1="96" y1="336" x2="96" y2="400" stroke="#e0f2fe" stroke-width="2" transform="rotate(-18 96 368)"/>
+    <text x="96" y="422" fill="#fca5a5" font-size="8.6" font-weight="bold" text-anchor="middle">18.2° DRIFT!</text>
+
+    <text x="148" y="330" fill="#cbd5e1" font-size="8.8">Brass Rotor (I=4.5e-4)</text>
+    <text x="148" y="346" fill="#fca5a5" font-size="9" font-weight="bold">@ 2.40": 6,000 RPM</text>
+    <text x="148" y="361" fill="#f87171" font-size="9" font-weight="bold">Ω = 0.608°/s (&gt;0.45!)</text>
+    <line x1="148" y1="370" x2="324" y2="370" stroke="#1e4d7a"/>
+    <text x="148" y="387" fill="#86efac" font-size="9" font-weight="bold">@ 4.00": 12,000 RPM</text>
+    <text x="148" y="402" fill="#4ade80" font-size="9" font-weight="bold">Ω = 0.304°/s (ERECTS!)</text>
+    <text x="148" y="418" fill="#fde047" font-size="8.6">Spiral Loss Timer: 75.0 s</text>
+
+    <!-- [C] Cockpit Dive Telemetry & Manual Lockout (E11) -->
+    <rect x="38" y="448" width="298" height="102" rx="4" fill="#2c0b12" stroke="#f87171" stroke-width="1.6"/>
+    <text x="187" y="467" fill="#fca5a5" font-size="10.2" font-weight="bold" text-anchor="middle">[C] COCKPIT RUNAWAY DIVE [E11]</text>
+    <text x="50" y="486" fill="#fecaca" font-size="9.4" font-weight="bold">• Pitch θ = -12.0° | Elev δ_e = +7.50° DN</text>
+    <text x="50" y="502" fill="#fde047" font-size="9.4" font-weight="bold">• IAS = 265.0 mph (+1.4/s → 300 Vne @ 25s!)</text>
+    <text x="50" y="519" fill="#f87171" font-size="9.4" font-weight="bold">• YOKE PULL = 192.5 LB (&gt; 180 LB LIMIT!)</text>
+    <text x="50" y="536" fill="#cbd5e1" font-size="8.6">Manual recovery impossible → Sprint E10 (5s)!</text>
+
+    <!-- Pitch Pot Wiper Line [B] -> [D] Wheatstone Bridge -->
+    <line x1="336" y1="350" x2="366" y2="350" stroke="#fbbf24" stroke-width="3" marker-end="url(#arrAmber)"/>
+
+    <!-- RIGHT COLUMN: [D][E] G1009A 6-TUBE 400Hz WHEATSTONE BRIDGE (E10, STA 2.80) -->
+    <rect x="370" y="132" width="396" height="418" rx="5" fill="#09223d" stroke="#4ade80" stroke-width="1.8"/>
+    <text x="568" y="152" fill="#86efac" font-size="11" font-weight="bold" text-anchor="middle">[D][E] G1009A 400Hz WHEATSTONE BRIDGE [E10]</text>
+    <text x="568" y="167" fill="#94a3b8" font-size="8.8" text-anchor="middle">STA 2.80 | 6x 7N7 Tubes | V_exc = 24.0 V_rms (F05 CB02)</text>
+
+    <!-- Diamond Wheatstone Bridge Schematic -->
+    <!-- Top Excitation Node (+24V 400Hz) -->
+    <circle cx="568" cy="188" r="5" fill="#fde047"/>
+    <text x="568" y="181" fill="#fde047" font-size="8.8" font-weight="bold" text-anchor="middle">+24.0 V_rms 400Hz (CB02)</text>
+    <!-- Bridge Diamond Arms -->
+    <line x1="568" y1="193" x2="466" y2="264" stroke="#38bdf8" stroke-width="2.4"/>
+    <line x1="568" y1="193" x2="670" y2="264" stroke="#4ade80" stroke-width="2.4"/>
+    <line x1="466" y1="264" x2="568" y2="335" stroke="#38bdf8" stroke-width="2.4"/>
+    <line x1="670" y1="264" x2="568" y2="335" stroke="#4ade80" stroke-width="2.4"/>
+    <circle cx="568" cy="335" r="5" fill="#94a3b8"/>
+    <text x="568" y="348" fill="#94a3b8" font-size="8.4" text-anchor="middle">GND / RETURN</text>
+
+    <!-- Left Bridge Arm Labels (Gyro Pot + Shorted V2 + Centering) -->
+    <rect x="380" y="206" width="142" height="72" rx="3" fill="#2c0b12" stroke="#f87171"/>
+    <text x="451" y="222" fill="#7dd3fc" font-size="9" font-weight="bold" text-anchor="middle">R_gyro (2,000 Ω)</text>
+    <text x="451" y="236" fill="#cbd5e1" font-size="8.4" text-anchor="middle">k_g = 25.0 Ω/deg</text>
+    <text x="451" y="251" fill="#f87171" font-size="9" font-weight="bold" text-anchor="middle">V2 SHORT: +600 Ω!</text>
+    <text x="451" y="266" fill="#86efac" font-size="8.8" font-weight="bold" text-anchor="middle">+ CENTER (-600 Ω)</text>
+
+    <!-- Right Bridge Arm Labels (Tail Follow-Up Pot × Ratio) -->
+    <rect x="614" y="206" width="142" height="72" rx="3" fill="#062822" stroke="#4ade80"/>
+    <text x="685" y="222" fill="#86efac" font-size="9" font-weight="bold" text-anchor="middle">R_fu (2,000 Ω)</text>
+    <text x="685" y="236" fill="#cbd5e1" font-size="8.4" text-anchor="middle">k_f = 40.0 Ω/deg</text>
+    <text x="685" y="251" fill="#fde047" font-size="9" font-weight="bold" text-anchor="middle">× AFCE_RATIO (2.0)</text>
+    <text x="685" y="266" fill="#a7f3d0" font-size="8.4" text-anchor="middle">Tail Feedback Pot</text>
+
+    <!-- Center Null Voltmeter V_error -->
+    <line x1="522" y1="264" x2="614" y2="264" stroke="#fde047" stroke-width="2.2"/>
+    <circle cx="568" cy="264" r="22" fill="#040e1c" stroke="#fde047" stroke-width="1.8"/>
+    <text x="568" y="268" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">V_err</text>
+
+    <!-- [E] 3 Calibration Dials Control Panel (Bottom of E10) -->
+    <rect x="384" y="362" width="368" height="174" rx="4" fill="#040e1c" stroke="#fbbf24" stroke-width="1.4"/>
+    <text x="568" y="381" fill="#fde047" font-size="10.2" font-weight="bold" text-anchor="middle">[E] E10 BRIDGE CALIBRATION DIALS (TUNE ORDER!)</text>
+
+    <!-- Dial 1: AFCE_RATIO FIRST -->
+    <rect x="396" y="392" width="344" height="40" rx="3" fill="#064e3b" stroke="#4ade80"/>
+    <text x="406" y="408" fill="#f0fdf4" font-size="9.5" font-weight="bold">1. AFCE_RATIO (0.50–2.50): DIAL 1.0 → 2.00 OPT</text>
+    <text x="406" y="423" fill="#a7f3d0" font-size="8.6">Safe 1.50–2.50 (+2.2–3.0G) | &lt;1.50 SNAPS WINGS (0.8s)!</text>
+
+    <!-- Dial 2: AFCE_CENTER_OHM -->
+    <rect x="396" y="440" width="344" height="40" rx="3" fill="#0b2847" stroke="#38bdf8"/>
+    <text x="406" y="456" fill="#7dd3fc" font-size="9.5" font-weight="bold">2. AFCE_CENTER_OHM (-800..+800): DIAL 0 → -600 Ω</text>
+    <text x="406" y="471" fill="#bae6fd" font-size="8.6">Safe -650..-550 Ω | Cancels Shorted V2 Tube (+600 Ω)</text>
+
+    <!-- Dial 3: AFCE_SENS -->
+    <rect x="396" y="488" width="344" height="38" rx="3" fill="#09223d" stroke="#fbbf24"/>
+    <text x="406" y="504" fill="#fde047" font-size="9.5" font-weight="bold">3. AFCE_SENS (1.0–10.0): DIAL 2.0 → 5.0 OPT</text>
+    <text x="406" y="519" fill="#cbd5e1" font-size="8.6">Safe 3.0–7.0 (0.24V DB) | &gt;7.0 = Relay Chatter Burn (4s)!</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 2 (UPPER-RIGHT): TAIL SERVO BAY [E01] & SEIZED CLUTCH MECHANICS -->
+  <!-- ===================================================================== -->
+  <g id="tail-servo-panel">
+    <rect x="796" y="92" width="782" height="474" fill="#07192e" fill-opacity="0.90" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="810" y="114" fill="#7dd3fc" font-size="13.5" font-weight="bold">2. TAIL SERVO BAY [E01] (STA 8.80 | VIA L1) — SEIZED G1002A CLUTCH &amp; CABLE TENSION</text>
+
+    <!-- Polarized UP/DN Relay Drive From E10 Amp into Tail Servo [H] -->
+    <line x1="766" y1="294" x2="812" y2="294" stroke="#4ade80" stroke-width="4" marker-end="url(#arrGreen)"/>
+
+    <!-- [H] G1002A 24V DC Tail Elevator Servo & Mechanically Galled Clutch -->
+    <rect x="812" y="132" width="440" height="248" rx="5" fill="#09223d" stroke="#f87171" stroke-width="1.8"/>
+    <text x="1032" y="152" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">[H] G1002A ELEVATOR SERVO &amp; GALLED CLUTCH [E01]</text>
+    <text x="1032" y="166" fill="#94a3b8" font-size="8.8" text-anchor="middle">STA 8.80 Tail Crawlway | 24V Split-Field | 165:1 Helical Gear</text>
+
+    <!-- Motor -> Helical Gear -> Seized Cork/Steel Clutch -> 3" Cable Drum Graphic -->
+    <rect x="828" y="182" width="110" height="84" rx="4" fill="#0b2d4d" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="883" y="206" fill="#7dd3fc" font-size="10" font-weight="bold" text-anchor="middle">24V MOTOR</text>
+    <text x="883" y="222" fill="#86efac" font-size="9.2" font-weight="bold" text-anchor="middle">Slew: 12°/s</text>
+    <text x="883" y="238" fill="#cbd5e1" font-size="8.4" text-anchor="middle">165:1 Gear</text>
+    <text x="883" y="253" fill="#fde047" font-size="8.4" text-anchor="middle">(v2.1 Fast!)</text>
+
+    <!-- Mechanically Galled Clutch Plate (RED) -->
+    <rect x="954" y="178" width="22" height="92" fill="#7f1d1d" stroke="#f87171" stroke-width="2" filter="url(#glowRed)"/>
+    <rect x="978" y="178" width="22" height="92" fill="#92400e" stroke="#fde047" stroke-width="2"/>
+    <text x="977" y="286" fill="#f87171" font-size="9" font-weight="bold" text-anchor="middle">GALLED CLUTCH!</text>
+    <text x="977" y="299" fill="#fecaca" font-size="8.2" text-anchor="middle">Power Cut Won't</text>
+    <text x="977" y="310" fill="#fecaca" font-size="8.2" text-anchor="middle">Decouple Plate!</text>
+
+    <!-- 3.0-in Aluminum Cable Drum (r = 0.125 ft) -->
+    <circle cx="1076" cy="224" r="42" fill="#1e3a5f" stroke="#fbbf24" stroke-width="2.2"/>
+    <circle cx="1076" cy="224" r="14" fill="#040e1c" stroke="#e0f2fe"/>
+    <text x="1076" y="284" fill="#fde047" font-size="9.2" font-weight="bold" text-anchor="middle">3.0" DRUM (r=0.125')</text>
+    <text x="1076" y="298" fill="#cbd5e1" font-size="8.6" text-anchor="middle">τ_max = 30.0 ft·lb</text>
+    <text x="1076" y="312" fill="#86efac" font-size="9" font-weight="bold" text-anchor="middle">T_servo = 240.0 lb</text>
+
+    <!-- Follow-Up Potentiometer Feedback -->
+    <rect x="1142" y="188" width="96" height="72" rx="3" fill="#062822" stroke="#4ade80"/>
+    <text x="1190" y="208" fill="#86efac" font-size="9" font-weight="bold" text-anchor="middle">FOLLOW-UP</text>
+    <text x="1190" y="222" fill="#86efac" font-size="9" font-weight="bold" text-anchor="middle">POT (2k Ω)</text>
+    <text x="1190" y="238" fill="#fde047" font-size="8.6" text-anchor="middle">40.0 Ω/deg</text>
+    <text x="1190" y="252" fill="#a7f3d0" font-size="8.2" text-anchor="middle">→ E10 Bridge</text>
+
+    <!-- Historical Fault Note -->
+    <rect x="828" y="324" width="410" height="44" rx="3" fill="#1c0a12" stroke="#f87171"/>
+    <text x="1033" y="341" fill="#fde047" font-size="9" font-weight="bold" text-anchor="middle">v2.1 PHYSICAL ROOT FAULT: SEIZED CORK-AND-STEEL CLUTCH</text>
+    <text x="1033" y="357" fill="#fecaca" font-size="8.6" text-anchor="middle">Must use E10 electrical bridge to level pitch FIRST, unlocking E01 manual lever!</text>
+
+    <!-- [I] Manual Mechanical Clutch Release Lever (Right Sub-Box) -->
+    <rect x="1266" y="132" width="296" height="248" rx="5" fill="#09223d" stroke="#4ade80" stroke-width="1.8"/>
+    <text x="1414" y="152" fill="#86efac" font-size="10.8" font-weight="bold" text-anchor="middle">[I] CLUTCH_MECH_REL [E01]</text>
+    <text x="1414" y="167" fill="#94a3b8" font-size="8.8" text-anchor="middle">Heavy Red Manual Release Handle (STA 8.80)</text>
+
+    <!-- Red Lever Graphic -->
+    <rect x="1310" y="182" width="44" height="86" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="1332" y1="244" x2="1374" y2="192" stroke="#f87171" stroke-width="6"/>
+    <circle cx="1377" cy="189" r="9" fill="#ef4444" stroke="#fef2f2" stroke-width="1.6"/>
+    <text x="1464" y="200" fill="#fde047" font-size="9.5" font-weight="bold" text-anchor="middle">UNLOCK GATE:</text>
+    <text x="1464" y="218" fill="#86efac" font-size="10.5" font-weight="bold" text-anchor="middle">T_cable ≤ 300 LB</text>
+    <text x="1464" y="236" fill="#cbd5e1" font-size="8.6" text-anchor="middle">Decouples seized</text>
+    <text x="1464" y="249" fill="#cbd5e1" font-size="8.6" text-anchor="middle">drum completely!</text>
+
+    <!-- Before vs After Tension Comparison -->
+    <rect x="1280" y="280" width="268" height="86" rx="3" fill="#040e1c" stroke="#38bdf8"/>
+    <text x="1290" y="298" fill="#f87171" font-size="9.2" font-weight="bold">• AT 265 MPH DIVE (δ_e = +7.5°):</text>
+    <text x="1298" y="313" fill="#fecaca" font-size="9">240 + 433.7 = 673.7 lb (JAMMED!)</text>
+    <line x1="1288" y1="322" x2="1540" y2="322" stroke="#1e4d7a"/>
+    <text x="1290" y="339" fill="#86efac" font-size="9.2" font-weight="bold">• AFTER E10 LEVEL-OFF (δ_e → 0°):</text>
+    <text x="1298" y="355" fill="#4ade80" font-size="9.4" font-weight="bold">240 + 0.0 = 240.0 lb (UNLOCKED!)</text>
+
+    <!-- BOTTOM HALF: 7x19 ELEVATOR CABLE & HIGH-SPEED HINGE FORCE DIAGRAM -->
+    <rect x="812" y="394" width="750" height="158" rx="5" fill="#040e1c" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="826" y="414" fill="#7dd3fc" font-size="11" font-weight="bold">ELEVATOR 7x19 STAINLESS CABLE TENSION &amp; PILOT YOKE FORCE BREAKDOWN (G_col = 3.50):</text>
+
+    <!-- Stacked Force Bar: 265 mph Dive (673.7 lb) vs Level Cruise (240.0 lb) -->
+    <!-- 300 lb Clutch Unlock Threshold Line (x=1144) -->
+    <line x1="1144" y1="428" x2="1144" y2="528" stroke="#4ade80" stroke-width="2.4" stroke-dasharray="5,3"/>
+    <text x="1144" y="542" fill="#86efac" font-size="9.2" font-weight="bold" text-anchor="middle">300.0 LB CLUTCH RELEASE LIMIT</text>
+
+    <!-- Bar 1: 265 mph Dive -->
+    <text x="826" y="452" fill="#fca5a5" font-size="9.5" font-weight="bold">265 mph Dive:</text>
+    <rect x="944" y="436" width="160" height="26" fill="#92400e" stroke="#fbbf24"/>
+    <rect x="1104" y="436" width="290" height="26" fill="#7f1d1d" stroke="#f87171"/>
+    <text x="1024" y="453" fill="#fef08a" font-size="9.2" font-weight="bold" text-anchor="middle">240 lb Clutch</text>
+    <text x="1249" y="453" fill="#fecaca" font-size="9.2" font-weight="bold" text-anchor="middle">433.7 lb Aero Hinge (q=179.5 psf)</text>
+    <text x="1404" y="453" fill="#f87171" font-size="9.5" font-weight="bold">673.7 lb (192.5 lb Yoke!)</text>
+
+    <!-- Bar 2: Level Recovery -->
+    <text x="826" y="498" fill="#86efac" font-size="9.5" font-weight="bold">Level (δ_e→0°):</text>
+    <rect x="944" y="482" width="160" height="26" fill="#064e3b" stroke="#4ade80" stroke-width="1.6"/>
+    <text x="1024" y="499" fill="#f0fdf4" font-size="9.4" font-weight="bold" text-anchor="middle">240.0 lb ONLY</text>
+    <text x="1160" y="499" fill="#86efac" font-size="9.5" font-weight="bold">← T_aero = 0 lb → PULL E01 RELEASE LEVER!</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 3 (BOTTOM-LEFT): RATIO G-LOAD CURVE & VACUUM SUCTION BAND       -->
+  <!-- ===================================================================== -->
+  <g id="ratio-vacuum-charts">
+    <rect x="22" y="580" width="760" height="380" fill="#07192e" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="36" y="603" fill="#7dd3fc" font-size="13.5" font-weight="bold">3. AFCE_RATIO PULL-OUT G-LOAD ENVELOPE &amp; GYRO VACUUM PRECESSION BAND</text>
+
+    <!-- CHART A: AFCE_RATIO (0.50 to 2.50+) VS WING G-LOAD & PEAK IAS -->
+    <text x="48" y="628" fill="#fde047" font-size="10.8" font-weight="bold">A. AFCE_RATIO DIAL (WITH CENTER = -600 Ω) → PULL-OUT G-LOAD (v2.1 12°/s SLEW):</text>
+    <!-- 0.50-1.49 Over-G Wing Spar Snap Red -->
+    <rect x="52" y="640" width="286" height="48" fill="#7f1d1d" fill-opacity="0.82" stroke="#f87171" stroke-width="1.6"/>
+    <text x="195" y="659" fill="#fecaca" font-size="9.8" font-weight="bold" text-anchor="middle">OVER-G WING SPAR SNAP (&gt; +3.00 G)</text>
+    <text x="195" y="675" fill="#fca5a5" font-size="8.6" text-anchor="middle">ratio=1.0 → +3.68 G for 1.21s &gt; 0.80s dwell!</text>
+    <!-- 1.50-2.50 Safe Pull-Out Corridor Green -->
+    <rect x="338" y="640" width="286" height="48" fill="#064e3b" fill-opacity="0.9" stroke="#4ade80" stroke-width="2"/>
+    <text x="481" y="659" fill="#86efac" font-size="10" font-weight="bold" text-anchor="middle">SAFE RECOVERY CORRIDOR (1.50 – 2.50)</text>
+    <text x="481" y="675" fill="#d1fae5" font-size="8.8" text-anchor="middle">+2.20 to +3.00 G | Peaks 286–288.5 &lt; 300 mph</text>
+    <!-- >2.50 Sluggish Vne Tail Flutter Red -->
+    <rect x="624" y="640" width="128" height="48" fill="#2c0b12" stroke="#f87171" stroke-width="1.4"/>
+    <text x="688" y="659" fill="#fca5a5" font-size="9.2" font-weight="bold" text-anchor="middle">TOO SLOW</text>
+    <text x="688" y="675" fill="#cbd5e1" font-size="8.4" text-anchor="middle">Hits 300 Vne</text>
+
+    <!-- Optimal ratio=2.00 Marker (x=481) -->
+    <line x1="481" y1="636" x2="481" y2="714" stroke="#4ade80" stroke-width="2.4"/>
+    <circle cx="481" cy="664" r="5.5" fill="#4ade80" filter="url(#glowGreen)"/>
+    <text x="481" y="730" fill="#86efac" font-size="10.2" font-weight="bold" text-anchor="middle">OPTIMAL RATIO = 2.00 → δ_e = -3.75° (+2.50 G) | LEVELS IN 7.9–8.5 s!</text>
+    <g fill="#cbd5e1" font-size="9" text-anchor="middle">
+      <text x="195" y="703" fill="#f87171" font-weight="bold">1.00 (SNAP!)</text>
+      <text x="338" y="703" fill="#4ade80" font-weight="bold">1.50</text>
+      <text x="624" y="703" fill="#4ade80" font-weight="bold">2.50</text>
+    </g>
+
+    <!-- CHART B: VACUUM SUCTION BAND (2.00 to 5.50 inHg) -->
+    <text x="48" y="766" fill="#7dd3fc" font-size="10.8" font-weight="bold">B. G1003A GYRO VACUUM SUCTION P_vac (inHg) → PRECESSION VS. ERECTION:</text>
+    <!-- 2.00-3.50 Stalled Erection / Spiral Red -->
+    <rect x="52" y="778" width="286" height="46" fill="#7f1d1d" fill-opacity="0.78" stroke="#f87171" stroke-width="1.5"/>
+    <text x="195" y="797" fill="#fecaca" font-size="9.6" font-weight="bold" text-anchor="middle">ERECTION STALLED (&lt; 3.50" Hg)</text>
+    <text x="195" y="812" fill="#fca5a5" font-size="8.6" text-anchor="middle">Port 2.40" = 6k RPM, 0.608°/s (75s Spiral)</text>
+    <!-- 3.50-3.75 Amber Low -->
+    <rect x="338" y="778" width="52" height="46" fill="#78350f" stroke="#fbbf24"/>
+    <text x="364" y="804" fill="#fde047" font-size="8.2" text-anchor="middle">LOW</text>
+    <!-- 3.75-4.25 Optimal Green -->
+    <rect x="390" y="778" width="116" height="46" fill="#064e3b" fill-opacity="0.92" stroke="#4ade80" stroke-width="2"/>
+    <text x="448" y="797" fill="#86efac" font-size="9.6" font-weight="bold" text-anchor="middle">SAFE BAND</text>
+    <text x="448" y="812" fill="#fde047" font-size="8.8" font-weight="bold" text-anchor="middle">OPT: 4.00"</text>
+    <!-- 4.25-5.00 Amber High -->
+    <rect x="506" y="778" width="124" height="46" fill="#78350f" fill-opacity="0.65" stroke="#fbbf24"/>
+    <text x="568" y="804" fill="#fde047" font-size="8.8" text-anchor="middle">HIGH (4.25–5.0)</text>
+    <!-- >=5.00 Bearing Seize Red -->
+    <rect x="630" y="778" width="122" height="46" fill="#7f1d1d" fill-opacity="0.85" stroke="#f87171" stroke-width="1.6"/>
+    <text x="691" y="797" fill="#fecaca" font-size="9.4" font-weight="bold" text-anchor="middle">BEARING SEIZE</text>
+    <text x="691" y="812" fill="#fca5a5" font-size="8.4" text-anchor="middle">≥5.00" (4s)</text>
+
+    <circle cx="448" cy="801" r="5" fill="#4ade80" filter="url(#glowGreen)"/>
+    <g fill="#cbd5e1" font-size="8.8" text-anchor="middle">
+      <text x="150" y="838" fill="#fca5a5">2.40" FAIL</text>
+      <text x="338" y="838">3.50</text>
+      <text x="390" y="838" fill="#4ade80" font-weight="bold">3.75</text>
+      <text x="506" y="838" fill="#4ade80" font-weight="bold">4.25</text>
+      <text x="630" y="838" fill="#f87171" font-weight="bold">5.00 RL</text>
+    </g>
+
+    <!-- Sensitivity Deadband Note Box -->
+    <rect x="52" y="856" width="700" height="90" rx="4" fill="#09213c" stroke="#1e4d7a"/>
+    <text x="66" y="876" fill="#7dd3fc" font-size="10.2" font-weight="bold">v2.1 SERVO DYNAMICS &amp; SENSITIVITY DEADBAND SUMMARY:</text>
+    <text x="66" y="894" fill="#cbd5e1" font-size="9.2">• AFCE_SENS = 5.0 (Safe 3.0–7.0) sets tight 0.24 V_rms deadband; &gt;7.0 induces relay chatter burnout (4.0 s dwell).</text>
+    <text x="66" y="911" fill="#86efac" font-size="9.2">• Heavy-transport damping k_p = 0.15 + 12.0°/s slew makes ratio = 1.0 genuinely snap wings (1.21s &gt; 0.80s dwell).</text>
+    <text x="66" y="928" fill="#fde047" font-size="9.2">• At 4.00" Hg on STBD_OK pump: N_rotor = 12,000 RPM → Ω = 0.304°/s &lt; 0.450°/s erection → roll drift zeroes cleanly!</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 4 (BOTTOM-RIGHT): EQUATIONS, 43s WORKFLOW & v2.1 LOSS MATRIX    -->
+  <!-- ===================================================================== -->
+  <g id="math-timeline-panel">
+    <rect x="796" y="580" width="782" height="380" fill="#07192e" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="810" y="603" fill="#7dd3fc" font-size="13.5" font-weight="bold">4. CONTROL / GYRO EQUATIONS, 43s WORKFLOW &amp; v2.1 LOSS MATRIX</text>
+
+    <!-- Equations Box -->
+    <rect x="812" y="616" width="750" height="124" rx="4" fill="#040e1c" stroke="#1e4d7a" stroke-width="1.2"/>
+    <text x="824" y="636" fill="#fde047" font-size="11" font-weight="bold">CORE EQUATIONS (PRECESSION, 400Hz BRIDGE, PITCH ODE &amp; CABLE HINGE LOAD):</text>
+    <text x="824" y="656" fill="#e0f2fe" font-size="10.6">1) N = 12,000·(P_vac - 0.80)/3.20 | Ω_prec = τ_unb / (I·ω)   (0.608°/s @ 2.4" → 0.304°/s @ 4.0")</text>
+    <text x="824" y="675" fill="#e0f2fe" font-size="10.6">2) δ_e,cmd = (25·θ + 600 + R_center) / (40·G_ratio) | n_G = 1.0 - 0.40·δ_e ≤ +3.00 G</text>
+    <text x="824" y="694" fill="#e0f2fe" font-size="10.6">3) dθ/dt = -0.15·(θ + 1.60·δ_e)  |  V_dead = 1.20 / S_sens  |  Slew = 12.0 deg/s   [v2.1]</text>
+    <text x="824" y="713" fill="#86efac" font-size="10.6">4) T_cable = (30/0.125) + q·67.1·2.40·(0.002·|δ_e|) | F_pilot = T_cable / 3.50 (192.5 → 68.6 lb)</text>
+    <text x="824" y="732" fill="#7dd3fc" font-size="9.6">Solved: R_center=-600 Ω, G_ratio=2.00 → δ_e=-3.75° (+2.50 G) → Level 0° → T_cable=240.0 ≤ 300 lb!</text>
+
+    <!-- Verified 43-Second Workflow Timeline -->
+    <rect x="812" y="750" width="750" height="90" rx="4" fill="#062822" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="824" y="769" fill="#86efac" font-size="11.2" font-weight="bold">VERIFIED WINNING WORKFLOW (43.0 s TOTAL | BEATS 25 s Vne &amp; 75 s GYRO SPIRAL):</text>
+
+    <rect x="824" y="778" width="174" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="911" y="795" fill="#f0fdf4" font-size="9.6" font-weight="bold" text-anchor="middle">STEP 1 (t=0→5s | E10)</text>
+    <text x="911" y="809" fill="#7dd3fc" font-size="9" text-anchor="middle">Sprint E11 → STA 2.8</text>
+    <text x="911" y="822" fill="#a7f3d0" font-size="8.5" text-anchor="middle">Arrive @ IAS 272 mph</text>
+
+    <line x1="998" y1="803" x2="1016" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1020" y="778" width="174" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1107" y="795" fill="#f0fdf4" font-size="9.6" font-weight="bold" text-anchor="middle">STEP 2 (t=5→18s | E10)</text>
+    <text x="1107" y="809" fill="#fde047" font-size="9" text-anchor="middle">RATIO→2.0 FIRST!</text>
+    <text x="1107" y="822" fill="#a7f3d0" font-size="8.5" text-anchor="middle">CTR -600 | SENS 5.0</text>
+
+    <line x1="1194" y1="803" x2="1212" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1216" y="778" width="166" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1299" y="795" fill="#f0fdf4" font-size="9.6" font-weight="bold" text-anchor="middle">STEP 3 (t=23s | E11)</text>
+    <text x="1299" y="809" fill="#fde047" font-size="9" text-anchor="middle">VAC → STBD_OK</text>
+    <text x="1299" y="822" fill="#a7f3d0" font-size="8.5" text-anchor="middle">Relief 4.00" (Erects!)</text>
+
+    <line x1="1382" y1="803" x2="1400" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1404" y="778" width="148" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1478" y="795" fill="#f0fdf4" font-size="9.6" font-weight="bold" text-anchor="middle">STEP 4 (t=43s | E01)</text>
+    <text x="1478" y="809" fill="#fde047" font-size="9" text-anchor="middle">L6→L1 → STA 8.8</text>
+    <text x="1478" y="822" fill="#86efac" font-size="8.5" text-anchor="middle">Pull CLUTCH_REL!</text>
+
+    <!-- All 5 Loss Conditions & CB02 Dependency -->
+    <rect x="812" y="850" width="750" height="98" rx="4" fill="#2c0b12" stroke="#f87171" stroke-width="1.3"/>
+    <text x="824" y="870" fill="#fca5a5" font-size="11.2" font-weight="bold">5 LOSS CONDITIONS &amp; 400Hz DEPENDENCY (v2.1-PRODUCTION):</text>
+    <text x="824" y="889" fill="#fecaca" font-size="9.8">• Vne TAIL FLUTTER: IAS ≥ 300.0 mph (Dive unrecovered @ 25s) | OVER-G SNAP: n_G &gt; 3.0G (0.8s dwell)</text>
+    <text x="824" y="906" fill="#fecaca" font-size="9.8">• RELAY CHATTER BURNOUT (4.0s dwell): AFCE_SENS &gt; 7.0 while clutch engaged</text>
+    <text x="824" y="923" fill="#fecaca" font-size="9.8">• GYRO SPIRAL / SEIZE: t_spiral ≤ 0s (75s un-erected) OR VAC_SUCTION ≥ 5.00" Hg (4.0s bearing seize)</text>
+    <text x="824" y="940" fill="#fde047" font-size="9.8" font-weight="bold">• F05 CB02 DEPENDENCY: Losing 400Hz AC kills Wheatstone bridge → blocks electrical dive pull-out!</text>
+  </g>
+</svg>

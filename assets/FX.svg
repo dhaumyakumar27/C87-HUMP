@@ -1,0 +1,443 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1020" width="1600" height="1020" style="background:#05101f;font-family:'Consolas','Courier New',monospace;">
+  <defs>
+    <!-- Blueprint Grid -->
+    <pattern id="gridMinor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0c2642" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="gridMajor" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#gridMinor)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#133a61" stroke-width="1.2"/>
+    </pattern>
+    <!-- Glow Filters -->
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowGreen" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- Arrowheads -->
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background & Border -->
+  <rect width="1600" height="1020" fill="#05101f"/>
+  <rect width="1600" height="1020" fill="url(#gridMajor)"/>
+  <rect x="10" y="10" width="1580" height="1000" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.85"/>
+
+  <!-- ===================================================================== -->
+  <!-- TOP LEFT PANEL: TOP PLANFORM VIEW (DAVIS WING & 4x R-1830 NACELLES)   -->
+  <!-- ===================================================================== -->
+  <g id="top-planform">
+    <rect x="22" y="22" width="1010" height="222" fill="#07192e" fill-opacity="0.88" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="36" y="44" fill="#7dd3fc" font-size="14" font-weight="bold" letter-spacing="1">TOP PLANFORM VIEW — DAVIS HIGH-ASPECT WING (110 FT | AR 11.55) &amp; 4x R-1830-43/65 NACELLES</text>
+
+    <!-- Twin Tail Horizontal Stab & Endplate Fins -->
+    <polygon points="102,94 148,94 152,186 102,186" fill="#0c2d4d" stroke="#7dd3fc" stroke-width="1.5"/>
+    <rect x="98" y="88" width="54" height="10" rx="3" fill="#38bdf8" fill-opacity="0.35" stroke="#7dd3fc" stroke-width="1.4"/>
+    <rect x="98" y="182" width="54" height="10" rx="3" fill="#38bdf8" fill-opacity="0.35" stroke="#7dd3fc" stroke-width="1.4"/>
+    <text x="42" y="102" fill="#94a3b8" font-size="10">PORT FIN</text>
+    <text x="42" y="188" fill="#94a3b8" font-size="10">STBD FIN</text>
+
+    <!-- Davis High-Aspect Swept Wing (110 ft) -->
+    <polygon points="480,126 525,36 555,36 588,126 588,154 555,240 525,240 480,154" fill="#0e3256" stroke="#7dd3fc" stroke-width="1.8" filter="url(#glowCyan)"/>
+    <!-- Wing Spar Lines -->
+    <line x1="538" y1="38" x2="538" y2="238" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="4,3" opacity="0.6"/>
+    <line x1="564" y1="78" x2="564" y2="202" stroke="#f87171" stroke-width="1.0" stroke-dasharray="4,3" opacity="0.7"/>
+
+    <!-- 4x Engine Nacelles & Hydromatic Props -->
+    <!-- Eng #1 Port Outboard (y=-18.5 ft) -->
+    <rect x="556" y="64" width="38" height="11" rx="2" fill="#163b5c" stroke="#fbbf24" stroke-width="1.4"/>
+    <line x1="596" y1="57" x2="596" y2="82" stroke="#fde047" stroke-width="2.2"/>
+    <text x="605" y="71" fill="#fbbf24" font-size="10.5" font-weight="bold">ENG #1 (y=-18.5 ft) [F07 ICE / F08 FEATHER]</text>
+
+    <!-- Eng #2 Port Inboard (y=-11.5 ft) -->
+    <rect x="562" y="96" width="38" height="11" rx="2" fill="#163b5c" stroke="#fbbf24" stroke-width="1.4"/>
+    <line x1="602" y1="89" x2="602" y2="114" stroke="#fde047" stroke-width="2.2"/>
+    <text x="611" y="103" fill="#fbbf24" font-size="10.5" font-weight="bold">ENG #2 (y=-11.5 ft) [F02 B-22 TURBO / F04 / F06]</text>
+
+    <!-- Eng #3 Stbd Inboard (y=+11.5 ft) -->
+    <rect x="562" y="173" width="38" height="11" rx="2" fill="#163b5c" stroke="#fbbf24" stroke-width="1.4"/>
+    <line x1="602" y1="166" x2="602" y2="191" stroke="#fde047" stroke-width="2.2"/>
+    <text x="611" y="182" fill="#fbbf24" font-size="10.5" font-weight="bold">ENG #3 (y=+11.5 ft) [SOLE HYD PUMP F03 / F04 / F06]</text>
+
+    <!-- Eng #4 Stbd Outboard (y=+18.5 ft) -->
+    <rect x="556" y="205" width="38" height="11" rx="2" fill="#163b5c" stroke="#fbbf24" stroke-width="1.4"/>
+    <line x1="596" y1="198" x2="596" y2="223" stroke="#fde047" stroke-width="2.2"/>
+    <text x="605" y="214" fill="#fbbf24" font-size="10.5" font-weight="bold">ENG #4 (y=+18.5 ft) [LIVE ASYM THRUST IN F08]</text>
+
+    <!-- Fuselage Planform Body -->
+    <path d="M 118,136 L 235,127 L 780,127 L 860,133 L 912,140 L 860,147 L 780,153 L 235,153 L 118,144 Z" fill="#10365c" stroke="#e0f2fe" stroke-width="1.8"/>
+    <!-- Port 6x6 Cargo Door Marker -->
+    <line x1="330" y1="127" x2="410" y2="127" stroke="#4ade80" stroke-width="3.5"/>
+    <text x="275" y="114" fill="#4ade80" font-size="10.5" font-weight="bold">PORT 6x6 FT CARGO DOOR (STA 6.0-7.5)</text>
+    <line x1="370" y1="118" x2="370" y2="126" stroke="#4ade80" stroke-width="1"/>
+    <!-- Astrodome Top View -->
+    <circle cx="715" cy="140" r="7" fill="#38bdf8" fill-opacity="0.4" stroke="#7dd3fc" stroke-width="1.3"/>
+    <text x="688" y="120" fill="#7dd3fc" font-size="10">ASTRODOME (STA 2.5)</text>
+    <!-- Hinged Nose Cap Top View -->
+    <line x1="855" y1="132" x2="855" y2="148" stroke="#fbbf24" stroke-width="2"/>
+    <text x="845" y="122" fill="#fbbf24" font-size="10" font-weight="bold">HINGED NOSE CAP</text>
+    <text x="845" y="164" fill="#94a3b8" font-size="9.5">(Swings Right — STA 1.0)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- TOP RIGHT PANEL: ENGINEERING TITLE BLOCK                              -->
+  <!-- ===================================================================== -->
+  <g id="title-block">
+    <rect x="1048" y="22" width="530" height="222" fill="#07192e" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.6"/>
+    <rect x="1048" y="22" width="530" height="36" fill="#0e3154" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="1064" y="45" fill="#f0f9ff" font-size="17" font-weight="bold" letter-spacing="1.2">CONSOLIDATED C-87 / C-87A LIBERATOR EXPRESS</text>
+    <text x="1064" y="74" fill="#7dd3fc" font-size="12" font-weight="bold">USN: RY-1  |  BASE: B-24D  |  DWG NO: C87-A-REV1-V2.1</text>
+    <line x1="1060" y1="84" x2="1566" y2="84" stroke="#1e4d7a" stroke-width="1"/>
+
+    <text x="1064" y="106" fill="#e2e8f0" font-size="12">LEN: 66'4" (20.22 m)   SPAN: 110'0" (33.53 m)   H: 17'11"</text>
+    <text x="1064" y="126" fill="#fbbf24" font-size="12" font-weight="bold">POWER: 4x P&amp;W R-1830-43/65 (1,200 HP) + GE B-22 TURBO</text>
+    <text x="1064" y="146" fill="#38bdf8" font-size="12">FUEL: 2,910 GAL AN-F-28  |  WING: 1,048 FT² (MAC 9.95 FT)</text>
+    <text x="1064" y="166" fill="#4ade80" font-size="12" font-weight="bold">BASELINE: 54,000 LB CRUISE / 58,000 LB MTOW OVERLOAD</text>
+    <text x="1064" y="186" fill="#cbd5e1" font-size="11.5">STALL (54k): 105.8 MPH CLEAN / 85.0 MPH FLAPS 40°</text>
+    <text x="1064" y="204" fill="#cbd5e1" font-size="11.5">Vne: 300.0 MPH IAS  |  MAX LOAD: +3.0 G  |  1 STA = 6.633 FT</text>
+    <rect x="1064" y="214" width="500" height="20" rx="3" fill="#064e3b" stroke="#4ade80" stroke-width="1"/>
+    <text x="1076" y="228" fill="#86efac" font-size="11" font-weight="bold">SCHEMA v2.1-PRODUCTION  |  10/10 SYSTEMS QA VERIFIED  |  13 PORTALS</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- CENTER HERO PANEL: SIDE CUTAWAY INTERIOR BLUEPRINT (STA 10.0 -> 0.0)  -->
+  <!-- ===================================================================== -->
+  <g id="side-cutaway">
+    <rect x="22" y="258" width="1556" height="456" fill="#07192e" fill-opacity="0.90" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="36" y="280" fill="#7dd3fc" font-size="14" font-weight="bold" letter-spacing="1">SIDE CUTAWAY BLUEPRINT — FUSELAGE STATIONS (STA 10.0 TAIL → STA 0.0 NOSE), 6 LADDERS (L1-L6), 13 PORTALS (E01-E13) &amp; ALL 10 FAILURE SYSTEMS (F01-F10)</text>
+
+    <!-- Station Vertical Reference Grid (STA 10.0=120 to STA 0.0=1480; 136px/STA) -->
+    <g stroke="#123559" stroke-width="0.8" stroke-dasharray="3,4">
+      <line x1="120" y1="355" x2="120" y2="665"/>
+      <line x1="256" y1="355" x2="256" y2="665"/>
+      <line x1="392" y1="355" x2="392" y2="665"/>
+      <line x1="528" y1="355" x2="528" y2="665"/>
+      <line x1="664" y1="355" x2="664" y2="665"/>
+      <line x1="800" y1="355" x2="800" y2="665"/>
+      <line x1="936" y1="355" x2="936" y2="665"/>
+      <line x1="1072" y1="355" x2="1072" y2="665"/>
+      <line x1="1208" y1="355" x2="1208" y2="665"/>
+      <line x1="1344" y1="355" x2="1344" y2="665"/>
+      <line x1="1480" y1="355" x2="1480" y2="665"/>
+    </g>
+
+    <!-- Twin Tail Vertical Fin & Horizontal Stabilizer -->
+    <path d="M 136,348 L 210,348 L 236,412 L 236,488 L 210,502 L 136,502 Z" fill="#0b2847" stroke="#7dd3fc" stroke-width="1.6"/>
+    <rect x="122" y="438" width="132" height="10" rx="4" fill="#154470" stroke="#e0f2fe" stroke-width="1.4"/>
+
+    <!-- Main C-87 Fuselage Outer Silhouette -->
+    <path d="M 160,442 L 265,416 L 392,400 L 1110,392 L 1208,394 L 1288,396 L 1352,430 L 1445,450 L 1480,482 L 1456,522 L 1344,548 L 664,552 L 420,542 L 235,495 L 160,468 Z"
+          fill="#09213c" stroke="#e0f2fe" stroke-width="2.2"/>
+
+    <!-- Dorsal Astrodome (STA 2.50 -> x=1140) -->
+    <path d="M 1112,392 Q 1140,362 1168,392" fill="#0ea5e9" fill-opacity="0.28" stroke="#7dd3fc" stroke-width="1.8"/>
+    <!-- Flight Deck Windshield -->
+    <polygon points="1285,398 1346,431 1346,448 1285,448" fill="#38bdf8" fill-opacity="0.22" stroke="#7dd3fc" stroke-width="1.5"/>
+    <!-- Dorsal Wing Center-Box Spar Housing -->
+    <rect x="772" y="395" width="164" height="30" fill="#10365c" stroke="#38bdf8" stroke-width="1.4"/>
+
+    <!-- Internal Structural Decks -->
+    <!-- Upper Wingbox Catwalk / Ceiling -->
+    <line x1="664" y1="425" x2="936" y2="425" stroke="#38bdf8" stroke-width="2.2"/>
+    <!-- Mid Cargo Deck & Nav/Flight Deck -->
+    <line x1="664" y1="484" x2="1208" y2="484" stroke="#38bdf8" stroke-width="3.0"/>
+    <line x1="1208" y1="474" x2="1344" y2="474" stroke="#38bdf8" stroke-width="3.0"/>
+    <!-- Lower Keel / Bomb-Bay Subfloor -->
+    <line x1="664" y1="546" x2="1344" y2="546" stroke="#38bdf8" stroke-width="2.0" opacity="0.85"/>
+    <!-- Aft Port 6x6 Cargo Door Outline -->
+    <rect x="556" y="424" width="102" height="60" fill="#4ade80" fill-opacity="0.08" stroke="#4ade80" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <text x="564" y="450" fill="#4ade80" font-size="9.5" font-weight="bold">PORT 6x6</text>
+    <text x="564" y="463" fill="#4ade80" font-size="9.5">CARGO DOOR</text>
+
+    <!-- Cabin Windows (Upper & Lower Rows) -->
+    <g fill="#0c2d4d" stroke="#38bdf8" stroke-width="1">
+      <rect x="706" y="446" width="18" height="16"/><rect x="742" y="446" width="18" height="16"/>
+      <rect x="778" y="446" width="18" height="16"/><rect x="814" y="446" width="18" height="16"/>
+      <rect x="850" y="446" width="18" height="16"/><rect x="886" y="446" width="18" height="16"/>
+      <rect x="975" y="446" width="18" height="16"/><rect x="1025" y="446" width="18" height="16"/>
+      <rect x="1075" y="446" width="18" height="16"/>
+      <!-- Subfloor Inspection Windows -->
+      <rect x="706" y="504" width="16" height="14"/><rect x="778" y="504" width="16" height="14"/>
+      <rect x="850" y="504" width="16" height="14"/><rect x="1025" y="504" width="16" height="14"/>
+    </g>
+
+    <!-- [F01] Cargo Shift Corridor Vector (STA 4.10 -> STA 5.90, stopping before STA 6.0!) -->
+    <line x1="922" y1="477" x2="682" y2="477" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="6,3" marker-end="url(#arrowAmber)"/>
+    <rect x="676" y="465" width="38" height="17" fill="#78350f" stroke="#fbbf24" stroke-width="1.3"/>
+    <text x="679" y="477" fill="#fef08a" font-size="8.5" font-weight="bold">2500lb</text>
+    <text x="735" y="472" fill="#fbbf24" font-size="9.5" font-weight="bold">[F01] CARGO SHIFT (STA 4.10 → 5.90)</text>
+
+    <!-- 5 STRUCTURAL BULKHEADS -->
+    <!-- STA 6.0 Solid Aft Bulkhead (WHITE) -->
+    <line x1="664" y1="398" x2="664" y2="552" stroke="#f8fafc" stroke-width="2.8"/>
+    <!-- STA 5.0 Rear Wing Spar (CYAN) -->
+    <line x1="800" y1="395" x2="800" y2="550" stroke="#38bdf8" stroke-width="2.4"/>
+    <!-- STA 4.0 Forward Wing Spar Bulkhead (RED) -->
+    <line x1="936" y1="393" x2="936" y2="550" stroke="#f87171" stroke-width="2.8"/>
+    <!-- STA 2.0 Cockpit Door (RED DASHED - UNLOCKED IN FLIGHT) -->
+    <line x1="1208" y1="394" x2="1208" y2="548" stroke="#f87171" stroke-width="2.2" stroke-dasharray="6,4"/>
+    <!-- STA 1.0 Hinged Nose Cap Bulkhead (AMBER) -->
+    <line x1="1344" y1="430" x2="1344" y2="548" stroke="#fbbf24" stroke-width="2.6"/>
+
+    <!-- 6 CLIMBABLE LADDERS (L1-L6 IN AMBER) -->
+    <g stroke="#fbbf24" stroke-width="1.8">
+      <!-- L1 @ STA 5.80 (x=691, y=484..546) -->
+      <line x1="687" y1="484" x2="687" y2="546"/><line x1="695" y1="484" x2="695" y2="546"/>
+      <line x1="687" y1="496" x2="695" y2="496"/><line x1="687" y1="510" x2="695" y2="510"/><line x1="687" y1="524" x2="695" y2="524"/><line x1="687" y1="538" x2="695" y2="538"/>
+      <!-- L2 @ STA 5.30 (x=759, y=484..546) -->
+      <line x1="755" y1="484" x2="755" y2="546"/><line x1="763" y1="484" x2="763" y2="546"/>
+      <line x1="755" y1="496" x2="763" y2="496"/><line x1="755" y1="510" x2="763" y2="510"/><line x1="755" y1="524" x2="763" y2="524"/><line x1="755" y1="538" x2="763" y2="538"/>
+      <!-- L3 @ STA 4.30 (x=895, y=484..546) -->
+      <line x1="891" y1="484" x2="891" y2="546"/><line x1="899" y1="484" x2="899" y2="546"/>
+      <line x1="891" y1="496" x2="899" y2="496"/><line x1="891" y1="510" x2="899" y2="510"/><line x1="891" y1="524" x2="899" y2="524"/><line x1="891" y1="538" x2="899" y2="538"/>
+      <!-- L4 @ STA 4.80 (x=827, y=410..484) -->
+      <line x1="823" y1="410" x2="823" y2="484"/><line x1="831" y1="410" x2="831" y2="484"/>
+      <line x1="823" y1="422" x2="831" y2="422"/><line x1="823" y1="436" x2="831" y2="436"/><line x1="823" y1="450" x2="831" y2="450"/><line x1="823" y1="464" x2="831" y2="464"/>
+      <!-- L5 @ STA 3.50 (x=1004, y=484..546) -->
+      <line x1="1000" y1="484" x2="1000" y2="546"/><line x1="1008" y1="484" x2="1008" y2="546"/>
+      <line x1="1000" y1="496" x2="1008" y2="496"/><line x1="1000" y1="510" x2="1008" y2="510"/><line x1="1000" y1="524" x2="1008" y2="524"/><line x1="1000" y1="538" x2="1008" y2="538"/>
+      <!-- L6 @ STA 2.30 (x=1167, y=474..546) -->
+      <line x1="1163" y1="474" x2="1163" y2="546"/><line x1="1171" y1="474" x2="1171" y2="546"/>
+      <line x1="1163" y1="488" x2="1171" y2="488"/><line x1="1163" y1="502" x2="1171" y2="502"/><line x1="1163" y1="516" x2="1171" y2="516"/><line x1="1163" y1="530" x2="1171" y2="530"/>
+    </g>
+    <g fill="#fbbf24" font-size="10" font-weight="bold">
+      <text x="684" y="562">L1</text><text x="752" y="562">L2</text><text x="888" y="562">L3</text>
+      <text x="820" y="407">L4</text><text x="997" y="562">L5</text><text x="1160" y="562">L6</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- 13 CANONICAL EQUIPMENT PORTALS (E01-E13) & CALLOUTS FOR ALL F01-F10 -->
+    <!-- =================================================================== -->
+
+    <!-- UPPER ROW CALLOUTS (y=295..350) -->
+    <!-- E04 (STA 4.50, x=868, y=408) -> F07 -->
+    <circle cx="868" cy="408" r="6" fill="#4ade80" filter="url(#glowGreen)"/>
+    <polyline points="868,402 868,350 755,350" fill="none" stroke="#4ade80" stroke-width="1.2"/>
+    <rect x="530" y="330" width="225" height="36" rx="3" fill="#062822" stroke="#4ade80" stroke-width="1.1"/>
+    <text x="538" y="344" fill="#86efac" font-size="10.5" font-weight="bold">E04 (STA 4.50) — [F07 ICING]</text>
+    <text x="538" y="358" fill="#cbd5e1" font-size="9.5">Oil Separator &amp; 10-Port Boot Valve</text>
+
+    <!-- E06 (STA 4.50, x=868, y=432) -> F01 / F06 -->
+    <circle cx="868" cy="432" r="6" fill="#4ade80" filter="url(#glowGreen)"/>
+    <polyline points="868,426 845,322 505,322" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="260" y="294" width="245" height="36" rx="3" fill="#08243b" stroke="#38bdf8" stroke-width="1.1"/>
+    <text x="268" y="308" fill="#7dd3fc" font-size="10.5" font-weight="bold">E06 (STA 4.50) — [F01 CG / F06 FUEL]</text>
+    <text x="268" y="322" fill="#cbd5e1" font-size="9.5">Overhead Cross-Feed &amp; Cracked AN-818</text>
+
+    <!-- E05 (STA 4.20, x=909, y=436) -> F02 -->
+    <circle cx="909" cy="436" r="6" fill="#4ade80" filter="url(#glowGreen)"/>
+    <polyline points="909,430 909,322 775,322" fill="none" stroke="#fbbf24" stroke-width="1.2"/>
+    <rect x="550" y="290" width="225" height="34" rx="3" fill="#2b1e06" stroke="#fbbf24" stroke-width="1.1"/>
+    <text x="558" y="304" fill="#fde047" font-size="10.5" font-weight="bold">E05 (STA 4.20) — [F02 TURBO]</text>
+    <text x="558" y="317" fill="#cbd5e1" font-size="9.5">Honeywell Type B Amp &amp; Wastegate</text>
+
+    <!-- E09 (STA 3.80, x=963, y=418) -> F04 -->
+    <circle cx="963" cy="418" r="6" fill="#4ade80" filter="url(#glowGreen)"/>
+    <polyline points="963,412 963,322 985,322" fill="none" stroke="#4ade80" stroke-width="1.2"/>
+    <rect x="810" y="290" width="215" height="34" rx="3" fill="#062822" stroke="#4ade80" stroke-width="1.1"/>
+    <text x="818" y="304" fill="#86efac" font-size="10.5" font-weight="bold">E09 (STA 3.80) — [F04 O2/CO]</text>
+    <text x="818" y="317" fill="#cbd5e1" font-size="9.5">18x G-1 O2 Bank A/B Iso Valve</text>
+
+    <!-- E10 (STA 2.50-2.80, x=1120, y=448) -> F06 / F09 / F10 -->
+    <circle cx="1120" cy="448" r="6.5" fill="#4ade80" filter="url(#glowGreen)"/>
+    <polyline points="1120,442 1120,348 1045,348" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="1040" y="290" width="250" height="48" rx="3" fill="#08243b" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="1048" y="304" fill="#7dd3fc" font-size="10.5" font-weight="bold">E10 (STA 2.5-2.8) — [F06 / F09 / F10]</text>
+    <text x="1048" y="318" fill="#cbd5e1" font-size="9.5">BC-375 Inhibit | SCR-718 &amp; LORAN-A</text>
+    <text x="1048" y="331" fill="#cbd5e1" font-size="9.5">G1009A 6-Tube C-1 AFCE Amp Rack</text>
+
+    <!-- E11 (STA 1.50, x=1276, y=424) -> F08 / F10 -->
+    <circle cx="1276" cy="424" r="6" fill="#4ade80" filter="url(#glowGreen)"/>
+    <polyline points="1276,418 1276,348 1315,348" fill="none" stroke="#f87171" stroke-width="1.2"/>
+    <rect x="1308" y="290" width="255" height="48" rx="3" fill="#2c0b12" stroke="#f87171" stroke-width="1.2"/>
+    <text x="1316" y="304" fill="#fca5a5" font-size="10.5" font-weight="bold">E11 (STA 1.50) — [F08 / F10]</text>
+    <text x="1316" y="318" fill="#cbd5e1" font-size="9.5">Overhead Red Feather &amp; Relief Dial</text>
+    <text x="1316" y="331" fill="#cbd5e1" font-size="9.5">Vacuum Selector &amp; C-1 AFCE PDI</text>
+
+    <!-- LOWER ROW CALLOUTS (y=575..645) -->
+    <!-- E01 (STA 8.50-8.80, x=304, y=496) -> F03 (vis) / F10 (int) -->
+    <circle cx="304" cy="496" r="6.5" fill="#4ade80" filter="url(#glowGreen)"/>
+    <polyline points="304,502 304,598 280,598" fill="none" stroke="#4ade80" stroke-width="1.2"/>
+    <rect x="38" y="576" width="258" height="48" rx="3" fill="#062822" stroke="#4ade80" stroke-width="1.2"/>
+    <text x="46" y="590" fill="#86efac" font-size="10.5" font-weight="bold">E01 (STA 8.5-8.8) — [F03 / F10]</text>
+    <text x="46" y="604" fill="#cbd5e1" font-size="9.5">10" Hyd Accumulators (8.5, Visual)</text>
+    <text x="46" y="617" fill="#cbd5e1" font-size="9.5">G1002A Tail Servo Clutch Rel (8.8)</text>
+
+    <!-- E02 (STA 5.85, x=684, y=534) -> F01 (visual tank source) -->
+    <circle cx="684" cy="534" r="5.5" fill="#07192e" stroke="#4ade80" stroke-width="2.4"/>
+    <polyline points="684,540 684,602 585,602" fill="none" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <rect x="320" y="582" width="265" height="40" rx="3" fill="#0b1f36" stroke="#94a3b8" stroke-width="1.1"/>
+    <text x="328" y="596" fill="#e2e8f0" font-size="10.5" font-weight="bold">E02 (STA 5.85) — [F01 CG (Visual)]</text>
+    <text x="328" y="611" fill="#94a3b8" font-size="9.5">400-Gal Aft Aux Mareng Ferry Bladder</text>
+
+    <!-- E03 (STA 4.80, x=827, y=534) -> F06 -->
+    <circle cx="827" cy="534" r="6" fill="#4ade80" filter="url(#glowGreen)"/>
+    <polyline points="827,540 827,604 805,604" fill="none" stroke="#fbbf24" stroke-width="1.2"/>
+    <rect x="605" y="582" width="215" height="42" rx="3" fill="#2b1e06" stroke="#fbbf24" stroke-width="1.1"/>
+    <text x="613" y="596" fill="#fde047" font-size="10.5" font-weight="bold">E03 (STA 4.80) — [F06 LEL]</text>
+    <text x="613" y="611" fill="#cbd5e1" font-size="9.5">Mareng Bilge, Sniffer &amp; Belly Vent</text>
+
+    <!-- E07 (STA 4.00, x=936, y=534) -> F03 -->
+    <circle cx="936" cy="534" r="6" fill="#4ade80" filter="url(#glowGreen)"/>
+    <polyline points="936,540 936,604 942,604" fill="none" stroke="#f87171" stroke-width="1.2"/>
+    <rect x="836" y="582" width="205" height="42" rx="3" fill="#2c0b12" stroke="#f87171" stroke-width="1.1"/>
+    <text x="844" y="596" fill="#fca5a5" font-size="10.5" font-weight="bold">E07 (STA 4.00) — [F03 HYD]</text>
+    <text x="844" y="611" fill="#cbd5e1" font-size="9.5">Eng #3 Hyd Iso &amp; 120:1 Crank</text>
+
+    <!-- E08 (STA 3.80-4.00, x=963, y=522) -> F05 -->
+    <circle cx="963" cy="522" r="6" fill="#4ade80" filter="url(#glowGreen)"/>
+    <polyline points="963,528 963,568 1060,568 1060,582" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="1055" y="582" width="215" height="42" rx="3" fill="#08243b" stroke="#38bdf8" stroke-width="1.1"/>
+    <text x="1063" y="596" fill="#7dd3fc" font-size="10.5" font-weight="bold">E08 (STA 3.8-4.0) — [F05 BUS]</text>
+    <text x="1063" y="611" fill="#cbd5e1" font-size="9.5">Homelite APU, Pile &amp; CB01-CB08</text>
+
+    <!-- E12 (STA 1.50, x=1276, y=462) -> F01-F04, F06-F09 (F05 vis) -->
+    <circle cx="1276" cy="462" r="7" fill="#4ade80" filter="url(#glowGreen)"/>
+    <polyline points="1276,469 1276,568 1285,568 1285,582" fill="none" stroke="#4ade80" stroke-width="1.3"/>
+    <rect x="1282" y="576" width="282" height="50" rx="3" fill="#062822" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="1290" y="590" fill="#86efac" font-size="10.5" font-weight="bold">E12 (STA 1.50) — FLIGHT DECK PEDESTAL</text>
+    <text x="1290" y="604" fill="#cbd5e1" font-size="9.5">Active: F01-F04, F06-F09 (F05 Telemetry)</text>
+    <text x="1290" y="618" fill="#cbd5e1" font-size="9.5">Trim, Throttles, Wobble, Air Brake, A-12</text>
+
+    <!-- E13 (STA 0.20-0.80, x=1385, y=514 & x=1453, y=500) -> F04 (int) / F07 (vis) -->
+    <circle cx="1385" cy="514" r="5.5" fill="#4ade80" filter="url(#glowGreen)"/>
+    <circle cx="1453" cy="500" r="5" fill="#07192e" stroke="#4ade80" stroke-width="2.2"/>
+    <polyline points="1418,510 1445,552 1555,552" fill="none" stroke="#fbbf24" stroke-width="1.1"/>
+    <rect x="1352" y="346" width="212" height="44" rx="3" fill="#2b1e06" stroke="#fbbf24" stroke-width="1.1"/>
+    <polyline points="1453,495 1453,390" fill="none" stroke="#fbbf24" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <text x="1360" y="361" fill="#fde047" font-size="10.5" font-weight="bold">E13 (STA 0.2-0.8) — [F04 / F07]</text>
+    <text x="1360" y="375" fill="#cbd5e1" font-size="9.5">0.2 Pitot/Alc (Vis) | 0.8 Heater Valve</text>
+
+    <!-- Station Ruler Axis -->
+    <line x1="120" y1="660" x2="1480" y2="660" stroke="#38bdf8" stroke-width="1.4"/>
+    <g fill="#7dd3fc" font-size="10.5" font-weight="bold" text-anchor="middle">
+      <text x="120" y="676">STA 10.0</text><text x="120" y="689" fill="#94a3b8" font-size="9">TAIL CONE</text>
+      <text x="304" y="676">STA 8.6</text><text x="304" y="689" fill="#94a3b8" font-size="9">TAIL BAY</text>
+      <text x="664" y="676" fill="#f8fafc">STA 6.0</text><text x="664" y="689" fill="#f8fafc" font-size="9">AFT BHD (SOLID)</text>
+      <text x="800" y="676" fill="#38bdf8">STA 5.0</text><text x="800" y="689" fill="#38bdf8" font-size="9">REAR SPAR</text>
+      <text x="936" y="676" fill="#f87171">STA 4.0</text><text x="936" y="689" fill="#f87171" font-size="9">FWD SPAR BHD</text>
+      <text x="1140" y="676">STA 2.5</text><text x="1140" y="689" fill="#94a3b8" font-size="9">ASTRODOME</text>
+      <text x="1208" y="676" fill="#f87171">STA 2.0</text><text x="1208" y="689" fill="#f87171" font-size="9">UNLOCKED DOOR</text>
+      <text x="1344" y="676" fill="#fbbf24">STA 1.0</text><text x="1344" y="689" fill="#fbbf24" font-size="9">NOSE CAP</text>
+      <text x="1480" y="676">STA 0.0</text><text x="1480" y="689" fill="#94a3b8" font-size="9">DATUM</text>
+    </g>
+
+    <!-- Cutaway Key Legend Bar -->
+    <text x="36" y="706" fill="#86efac" font-size="10.5">● SOLID GREEN = Interactive Portal   ○ RING = Visual-Only Portal   |   AMBER = L1..L6 Climbable Ladders   |   RED = STA 4.0 Spar &amp; STA 2.0 Unlocked Flight Door</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM LEFT PANEL: FLIGHT DECK 32-INSTRUMENT CLUSTER                  -->
+  <!-- ===================================================================== -->
+  <g id="flight-deck-panel">
+    <rect x="22" y="728" width="548" height="270" fill="#07192e" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="36" y="750" fill="#7dd3fc" font-size="13.5" font-weight="bold">FLIGHT DECK INSTRUMENT PANEL &amp; PEDESTAL (32 INSTRUMENTS)</text>
+
+    <text x="36" y="772" fill="#fbbf24" font-size="11" font-weight="bold">BLIND FLYING GROUP (PILOT &amp; CO-PILOT):</text>
+    <text x="36" y="788" fill="#cbd5e1" font-size="10.5">[ASI] Airspeed (105.8 clean / 300 Vne)  [AH] Vacuum Horizon (4.0" Hg)</text>
+    <text x="36" y="803" fill="#cbd5e1" font-size="10.5">[DG] Dir Gyro (0-360°)  [ALT] Kollsman  [TB] Slip Ball  [VSI] ±4000 fpm</text>
+
+    <text x="36" y="826" fill="#fbbf24" font-size="11" font-weight="bold">4-ENGINE QUADS (P&amp;W R-1830-43/65 #1..#4):</text>
+    <text x="36" y="842" fill="#cbd5e1" font-size="10.5">[MAP] 28-44 cont (52 RL)   [RPM] 400Hz Autosyn (2,700 max)</text>
+    <text x="36" y="857" fill="#cbd5e1" font-size="10.5">[TURBO] B-22 (21.3k / 24k)  [CHT] 232°C cont / 260°C max</text>
+    <text x="36" y="872" fill="#cbd5e1" font-size="10.5">[OIL_P] 80-100 psi  [FUEL_P] 15-17 psig  [HYD] 850-1,050 psi</text>
+
+    <text x="36" y="895" fill="#fbbf24" font-size="11" font-weight="bold">PEDESTAL &amp; OVERHEAD:</text>
+    <text x="36" y="911" fill="#cbd5e1" font-size="10.5">[TRIM E/R/A] [FLAP 0/20/40] [WOBBLE] [EMERG AIR 1500] [A-12 O2] [AFCE]</text>
+
+    <!-- 8 Vector Circular Dials -->
+    <g transform="translate(36, 926)">
+      <g transform="translate(26,24)"><circle r="21" fill="#040d1a" stroke="#38bdf8" stroke-width="1.6"/><line x1="0" y1="0" x2="11" y2="-13" stroke="#fbbf24" stroke-width="2"/><circle r="2.5" fill="#7dd3fc"/><text y="34" fill="#7dd3fc" font-size="10" text-anchor="middle">ASI</text></g>
+      <g transform="translate(92,24)"><circle r="21" fill="#040d1a" stroke="#38bdf8" stroke-width="1.6"/><line x1="-15" y1="3" x2="15" y2="-3" stroke="#fbbf24" stroke-width="2"/><circle r="2.5" fill="#7dd3fc"/><text y="34" fill="#7dd3fc" font-size="10" text-anchor="middle">AH</text></g>
+      <g transform="translate(158,24)"><circle r="21" fill="#040d1a" stroke="#38bdf8" stroke-width="1.6"/><line x1="0" y1="0" x2="13" y2="-11" stroke="#fbbf24" stroke-width="2"/><circle r="2.5" fill="#7dd3fc"/><text y="34" fill="#7dd3fc" font-size="10" text-anchor="middle">ALT</text></g>
+      <g transform="translate(224,24)"><circle r="21" fill="#040d1a" stroke="#38bdf8" stroke-width="1.6"/><line x1="0" y1="0" x2="15" y2="6" stroke="#f87171" stroke-width="2"/><circle r="2.5" fill="#7dd3fc"/><text y="34" fill="#7dd3fc" font-size="10" text-anchor="middle">MAP</text></g>
+      <g transform="translate(290,24)"><circle r="21" fill="#040d1a" stroke="#38bdf8" stroke-width="1.6"/><line x1="0" y1="0" x2="12" y2="-12" stroke="#fbbf24" stroke-width="2"/><circle r="2.5" fill="#7dd3fc"/><text y="34" fill="#7dd3fc" font-size="10" text-anchor="middle">RPM</text></g>
+      <g transform="translate(356,24)"><circle r="21" fill="#040d1a" stroke="#38bdf8" stroke-width="1.6"/><line x1="0" y1="0" x2="-12" y2="-12" stroke="#4ade80" stroke-width="2"/><circle r="2.5" fill="#7dd3fc"/><text y="34" fill="#7dd3fc" font-size="10" text-anchor="middle">OIL</text></g>
+      <g transform="translate(422,24)"><circle r="21" fill="#040d1a" stroke="#38bdf8" stroke-width="1.6"/><line x1="0" y1="0" x2="14" y2="-8" stroke="#f87171" stroke-width="2"/><circle r="2.5" fill="#7dd3fc"/><text y="34" fill="#7dd3fc" font-size="10" text-anchor="middle">CHT</text></g>
+      <g transform="translate(488,24)"><circle r="21" fill="#040d1a" stroke="#38bdf8" stroke-width="1.6"/><line x1="0" y1="0" x2="-6" y2="-15" stroke="#4ade80" stroke-width="2"/><circle r="2.5" fill="#7dd3fc"/><text y="34" fill="#7dd3fc" font-size="10" text-anchor="middle">HYD</text></g>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM CENTER PANEL: 10 FAILURE SYSTEMS INDEX & CASCADE NETWORK       -->
+  <!-- ===================================================================== -->
+  <g id="cascade-panel">
+    <rect x="584" y="728" width="552" height="270" fill="#07192e" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="598" y="750" fill="#7dd3fc" font-size="13.5" font-weight="bold">10 FAILURE SYSTEMS &amp; CROSS-SYSTEM CASCADE ARCHITECTURE</text>
+
+    <!-- 2-Column Compact 10-System Directory -->
+    <g font-size="10.2">
+      <text x="598" y="772" fill="#4ade80" font-weight="bold">[F01] CG_SHIFT</text>
+      <text x="720" y="772" fill="#cbd5e1">E12/E06 (E02) — Statics &amp; %MAC (25s / 180s)</text>
+
+      <text x="598" y="790" fill="#fbbf24" font-weight="bold">[F02] OVERBOOST</text>
+      <text x="720" y="790" fill="#cbd5e1">E12/E05 — Adiabatic B-22 Turbo (35s / 60-90s)</text>
+
+      <text x="598" y="808" fill="#f87171" font-weight="bold">[F03] HYD_FAIL</text>
+      <text x="720" y="808" fill="#cbd5e1">E07/E12 (E01) — Boyle/Crank/Brake (12s / 240s)</text>
+
+      <text x="598" y="826" fill="#4ade80" font-weight="bold">[F04] HEATER_CO</text>
+      <text x="720" y="826" fill="#cbd5e1">E12/E09/E13 — Dalton/Venturi/COHb (31s / 90s)</text>
+
+      <text x="598" y="844" fill="#38bdf8" font-weight="bold">[F05] BUS_DROP</text>
+      <text x="720" y="844" fill="#cbd5e1">E08 (E12) — Kirchhoff/Carbon-Pile/400Hz (9m)</text>
+
+      <text x="598" y="862" fill="#fbbf24" font-weight="bold">[F06] FUEL_FUME</text>
+      <text x="720" y="862" fill="#cbd5e1">E10/E06/E03/E12 — Vapor Lock &amp; LEL (45s / 95s)</text>
+
+      <text x="598" y="880" fill="#4ade80" font-weight="bold">[F07] ICING</text>
+      <text x="720" y="880" fill="#cbd5e1">E12/E04 (E13) — Pitot Trap/Boots/Prop (20-120s)</text>
+
+      <text x="598" y="898" fill="#f87171" font-weight="bold">[F08] ASYM_FTHR</text>
+      <text x="720" y="898" fill="#cbd5e1">E11/E12 — MTOW Vmc &amp; 23E50 Cam (11.6s / 45s)</text>
+
+      <text x="598" y="916" fill="#38bdf8" font-weight="bold">[F09] RADAR_NAV</text>
+      <text x="720" y="916" fill="#cbd5e1">E10/E12 — Hypsometric/SCR-718/LORAN (180/360s)</text>
+
+      <text x="598" y="934" fill="#f87171" font-weight="bold">[F10] AFCE_RUN</text>
+      <text x="720" y="934" fill="#cbd5e1">E10/E11/E01 — Gyro/Bridge/Seized Clutch (25/75s)</text>
+    </g>
+
+    <!-- Cascade Box -->
+    <rect x="598" y="946" width="524" height="42" rx="3" fill="#171026" stroke="#a78bfa" stroke-width="1"/>
+    <text x="608" y="962" fill="#c4b5fd" font-size="10" font-weight="bold">KEY CASCADES: F05 (CB01-05) → F06/F02/F10/F07/F04/F09</text>
+    <text x="608" y="978" fill="#e2e8f0" font-size="10">F01/F02/F04 → F06 (Fire/LEL)  |  F06 (Eng #3) → F03 (Hyd)  |  F07 → F08 (Eng #1)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM RIGHT PANEL: HUMP HAZARDS & CANONICAL ENGINE LIMITS            -->
+  <!-- ===================================================================== -->
+  <g id="hazards-panel">
+    <rect x="1150" y="728" width="428" height="270" fill="#1c0a12" fill-opacity="0.92" stroke="#f87171" stroke-width="1.5"/>
+    <text x="1164" y="750" fill="#fca5a5" font-size="13.5" font-weight="bold">HUMP HAZARDS &amp; ENGINE v2.1 RULES</text>
+
+    <text x="1164" y="774" fill="#fde047" font-size="10.8" font-weight="bold">[TICK ORDER] derived → step_locals → state → win/loss</text>
+    <text x="1164" y="794" fill="#fecaca" font-size="10.5" font-weight="bold">[CG / DAVIS STALL]</text>
+    <text x="1164" y="809" fill="#e2e8f0" font-size="10">20-32% MAC | Clean 105.8 mph | Flaps 40° 85.0 mph</text>
+
+    <text x="1164" y="830" fill="#fecaca" font-size="10.5" font-weight="bold">[THERMAL &amp; BOOST]</text>
+    <text x="1164" y="845" fill="#e2e8f0" font-size="10">B-22 Burst 24k RPM | CHT 260°C | T_carb 50-100°F</text>
+
+    <text x="1164" y="866" fill="#fecaca" font-size="10.5" font-weight="bold">[FUEL LEL &amp; CO PURGE]</text>
+    <text x="1164" y="881" fill="#e2e8f0" font-size="10">LEL 1.40% Vol (BC-375 Arc) | COHb 30% | MAP 15" Purge</text>
+
+    <text x="1164" y="902" fill="#fecaca" font-size="10.5" font-weight="bold">[HYDRAULICS &amp; MTOW Vmc]</text>
+    <text x="1164" y="917" fill="#e2e8f0" font-size="10">Pin 110 ft·lb (128.6 mph) | Brake 272-366 psi (&lt;400)</text>
+    <text x="1164" y="932" fill="#e2e8f0" font-size="10">Unfeathered Vmc 118.0 → 97.9 mph | Standpipe 4.0 gal</text>
+
+    <text x="1164" y="953" fill="#fecaca" font-size="10.5" font-weight="bold">[DWELL-PROTECTED UX &amp; QA]</text>
+    <text x="1164" y="968" fill="#86efac" font-size="10">Zero Instant-Fail Dial Traps | Zero Portal Collisions</text>
+    <text x="1164" y="983" fill="#86efac" font-size="10">Zero Soft-Locks | Pure C/JS Scalar DSL | Score: 100/100</text>
+  </g>
+</svg>

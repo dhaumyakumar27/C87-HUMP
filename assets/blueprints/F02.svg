@@ -1,0 +1,384 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980">
+  <defs>
+  <pattern id="bpGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#184778" stroke-width="0.9" />
+  </pattern>
+  <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#6ee2ff" />
+  </marker>
+  <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#fad656" />
+  </marker>
+  <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#fad656" />
+  </marker>
+  <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#60e28e" />
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#ff6e58" />
+  </marker>
+  <style>
+    .bg-base { fill: #071933; stroke: none; }
+    .bg-grid { fill: url(#bpGrid); stroke: none; }
+    .outer-frame { fill: none; stroke: #8cd8ff; stroke-width: 2.5; }
+    .title-bar { fill: rgba(10, 44, 86, 0.92); stroke: #8cd8ff; stroke-width: 2; }
+    rect, path, circle, ellipse, polygon, polyline {
+      fill: rgba(12, 42, 82, 0.42);
+      stroke: #6ec4f2;
+      stroke-width: 1.5;
+    }
+    line { stroke: #6ec4f2; stroke-width: 1.5; fill: none; }
+    text {
+      fill: #dff4ff;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</defs><rect width="1600" height="980" class="bg-base" />
+  <rect width="1600" height="980" class="bg-grid" />
+  <rect x="10" y="10" width="1580" height="960" class="outer-frame" />
+
+  
+  
+  
+  <rect x="22" y="20" width="1556" height="58" class="title-bar" />
+  <text x="38" y="45">SUBSYSTEM BLUEPRINT 02/10 — [F02] TURBO_OVERBOOST: GE TYPE B-22 TURBO, HONEYWELL TYPE B &amp; INTERCOOLER</text>
+  <text x="38" y="66">DWG NO: C87-F02-V2.1  |  PORTALS: E12 (STA 1.50 INT), E05 (STA 4.20 INT)  |  LADDERS: L4, L6  |  ENG #2 @ 21,000 FT (-40°F, 13.20 inHg)</text>
+  <rect x="1352" y="31" width="212" height="36" rx="4" />
+  <text x="1458" y="47" text-anchor="middle">SCHEMA v2.1-PRODUCTION</text>
+  <text x="1458" y="61" text-anchor="middle">400Hz DEPENDENCY: F05 CB02</text>
+
+  
+  
+  
+  <g id="control-electronics-panel">
+    <rect x="22" y="92" width="510" height="474" style="fill:rgba(8,28,58,0.62);stroke:#4e9ad4;stroke-width:1.6" />
+    <text x="36" y="114">1. PEDESTAL [E12] (STA 1.50) &amp; HONEYWELL TYPE B AMP [E05] (STA 4.20)</text>
+
+    
+    <rect x="38" y="128" width="478" height="176" rx="4" style="fill:rgba(8,28,58,0.62);stroke:#4e9ad4;stroke-width:1.6" />
+    <text x="50" y="146">[A][B] FLIGHT DECK PEDESTAL [E12] (STA 1.50 | 0s ACCESS)</text>
+
+    
+    <rect x="50" y="156" width="136" height="136" rx="3" />
+    <text x="118" y="172" text-anchor="middle">[A] MIX_2 LEVER</text>
+    <rect x="62" y="182" width="112" height="22" rx="2" />
+    <text x="118" y="197" text-anchor="middle">FULL_RICH (0.67x)</text>
+    <rect x="62" y="208" width="112" height="20" rx="2" />
+    <text x="118" y="222" text-anchor="middle">AUTO_RICH (Start)</text>
+    <text x="118" y="244" text-anchor="middle">AUTO_LEAN</text>
+    <text x="118" y="260" text-anchor="middle">IDLE_CUTOFF (Loss)</text>
+    <text x="118" y="282" text-anchor="middle">60s → 90s Deton. Margin</text>
+
+    
+    <rect x="198" y="156" width="132" height="136" rx="3" />
+    <text x="264" y="172" text-anchor="middle">[B] IC_SHUTTER_2</text>
+    <circle cx="264" cy="222" r="34" />
+    
+    <path d="M 278,191 A 34,34 0 0 1 296,232" />
+    <line x1="264" y1="222" x2="292" y2="210" />
+    <circle cx="264" cy="222" r="4" />
+    <text x="264" y="272" text-anchor="middle">OPT: 71% (55-87%)</text>
+    <text x="264" y="285" text-anchor="middle">Start: 10% | 24V DC</text>
+
+    
+    <rect x="342" y="156" width="164" height="136" rx="3" />
+    <text x="424" y="172" text-anchor="middle">RUNAWAY SIGNATURES</text>
+    <text x="352" y="192">MAP:   54.02" (&gt;52 RL)</text>
+    <text x="352" y="210">TURBO: 24,500 (&gt;24k!)</text>
+    <text x="352" y="228">CARB:  +222.4°F (!)</text>
+    <text x="352" y="246">CHT:   245°C ↑ (260°C)</text>
+    <line x1="350" y1="256" x2="498" y2="256" />
+    <text x="352" y="271">RESTORED: 42.0" / 75°F</text>
+    <text x="352" y="284">20,587 RPM / 1,085 BHP</text>
+
+    
+    <rect x="38" y="320" width="478" height="232" rx="4" style="fill:rgba(8,28,58,0.62);stroke:#4e9ad4;stroke-width:1.6" />
+    <text x="50" y="339">[C][X] HONEYWELL TYPE B AMPLIFIER RACK [E05] (STA 4.20 | VIA L4)</text>
+    <text x="50" y="353">115V 400Hz AC (F05 CB02) | 7F7/7N7 Dual-Triode Wheatstone Bridge</text>
+
+    
+    <rect x="50" y="366" width="166" height="172" rx="3" />
+    <text x="133" y="383" text-anchor="middle">[F] G303A PRESSURETROL</text>
+    <text x="133" y="396" text-anchor="middle">Sylphon Bronze Bellows</text>
+    
+    <polyline points="82,412 110,418 82,426 110,434 82,442 110,450 82,458" />
+    <line x1="110" y1="435" x2="152" y2="435" />
+    
+    <rect x="152" y="408" width="16" height="58" />
+    <path d="M 168,424 L 194,424 L 194,452 L 168,452" />
+    <text x="133" y="484" text-anchor="middle">ICE SHORT: PINS 4-5!</text>
+    <text x="133" y="499" text-anchor="middle">Drives Bridge Full-Scale</text>
+    <text x="133" y="512" text-anchor="middle">Slams Wastegate → 0.0°</text>
+    <text x="133" y="528" text-anchor="middle">Sense Tap: P2 Discharge</text>
+
+    
+    <line x1="216" y1="435" x2="246" y2="435" />
+    <rect x="248" y="366" width="256" height="172" rx="3" style="fill:rgba(8,28,58,0.62);stroke:#4e9ad4;stroke-width:1.6" />
+    <text x="376" y="384" text-anchor="middle">[X] BRIDGE_ISOLATE_2 &amp; MANUAL VERNIER</text>
+
+    
+    <rect x="262" y="396" width="102" height="56" rx="3" />
+    <text x="313" y="413" text-anchor="middle">STEP 1: ISOLATE</text>
+    <text x="313" y="428" text-anchor="middle">DISCONNECT</text>
+    <text x="313" y="442" text-anchor="middle">PINS 4-5 SHORT</text>
+
+    
+    <circle cx="436" cy="436" r="38" />
+    
+    <path d="M 458,405 A 38,38 0 0 1 468,418" />
+    <line x1="436" y1="436" x2="464" y2="412" />
+    <circle cx="436" cy="436" r="4" />
+    <text x="436" y="489" text-anchor="middle">WASTEGATE_ANGLE_2</text>
+    <text x="436" y="503" text-anchor="middle">OPT: 38.5° (35.0-42.5°)</text>
+    <text x="436" y="517" text-anchor="middle">0.5° Vernier Steps</text>
+
+    <text x="260" y="476">v2.1 400Hz RULE:</text>
+    <text x="260" y="490">If F05 CB02 drops,</text>
+    <text x="260" y="503">motor freezes at</text>
+    <text x="260" y="516">current angle (no</text>
+    <text x="260" y="529">snap to 24.5k).</text>
+  </g>
+
+  
+  
+  
+  <g id="nacelle-cross-section">
+    <rect x="546" y="92" width="1032" height="474" style="fill:rgba(8,28,58,0.62);stroke:#4e9ad4;stroke-width:1.6" />
+    <text x="560" y="114">2. ENGINE #2 NACELLE THERMODYNAMIC LOOP — GE TYPE B-22 TURBO, WASTEGATE &amp; CROSS-FLOW INTERCOOLER</text>
+
+    
+    <rect x="566" y="218" width="218" height="222" rx="6" />
+    <text x="675" y="238" text-anchor="middle">[I] R-1830-43 &amp; PD-12H2</text>
+    <text x="675" y="253" text-anchor="middle">14-Cyl Twin Wasp | 2,550 RPM | 7.15:1</text>
+
+    
+    <rect x="582" y="264" width="186" height="58" rx="3" />
+    <text x="675" y="281" text-anchor="middle">PD-12H2 INJECTION CARB</text>
+    <text x="675" y="296" text-anchor="middle">T_carb Safe: 50.0 – 100.0°F</text>
+    <text x="675" y="311" text-anchor="middle">&lt;50°F Ice (8s) | &gt;100°F Detonate</text>
+
+    
+    <rect x="582" y="332" width="186" height="94" rx="3" />
+    <text x="675" y="350" text-anchor="middle">[J] CYLINDER &amp; SENSOR TAPS</text>
+    <text x="592" y="368">• CHT Thermocouple: 260°C RL</text>
+    <text x="592" y="384">• MAP Sense Tap: 44.0" Max Cont</text>
+    <text x="592" y="400">• Ridge Floor: ≥ 1,020 BHP</text>
+    <text x="592" y="416">• Restored: 1,085.4 BHP @ 42.0"</text>
+
+    
+    <rect x="850" y="138" width="296" height="142" rx="5" style="fill:rgba(8,28,58,0.62);stroke:#4e9ad4;stroke-width:1.6" />
+    <text x="998" y="158" text-anchor="middle">[K] CROSS-FLOW ALUMINUM INTERCOOLER</text>
+    <text x="998" y="172" text-anchor="middle">Brazed 2S/3S Corrugated Core (60 inHg Burst) | ε = 0.12 + 0.60·u_ic</text>
+    
+    <g>
+      <line x1="876" y1="184" x2="876" y2="246" /><line x1="896" y1="184" x2="896" y2="246" />
+      <line x1="916" y1="184" x2="916" y2="246" /><line x1="936" y1="184" x2="936" y2="246" />
+      <line x1="956" y1="184" x2="956" y2="246" /><line x1="976" y1="184" x2="976" y2="246" />
+      <line x1="996" y1="184" x2="996" y2="246" /><line x1="1016" y1="184" x2="1016" y2="246" />
+      <line x1="1036" y1="184" x2="1036" y2="246" /><line x1="1056" y1="184" x2="1056" y2="246" />
+      <line x1="1076" y1="184" x2="1076" y2="246" /><line x1="1096" y1="184" x2="1096" y2="246" />
+      <line x1="1116" y1="184" x2="1116" y2="246" />
+    </g>
+    
+    <line x1="1142" y1="215" x2="854" y2="215" marker-end="url(#arrAmber)" style="stroke:#fad656;stroke-width:2" />
+    <text x="998" y="266" text-anchor="middle">T_out (213.2°F @ 42") → T_carb (75.0°F @ 71%)</text>
+
+    
+    <line x1="936" y1="316" x2="936" y2="284" marker-end="url(#arrCyan)" style="stroke:#6ee2ff;stroke-width:2" />
+    <line x1="1056" y1="316" x2="1056" y2="284" marker-end="url(#arrCyan)" style="stroke:#6ee2ff;stroke-width:2" />
+    <text x="996" y="330" text-anchor="middle">COLD RAM AIR (-40°F / 419.67°R)</text>
+    
+    <g>
+      <line x1="890" y1="136" x2="914" y2="124" /><line x1="940" y1="136" x2="964" y2="124" />
+      <line x1="990" y1="136" x2="1014" y2="124" /><line x1="1040" y1="136" x2="1064" y2="124" />
+      <line x1="1090" y1="136" x2="1114" y2="124" />
+    </g>
+    <text x="1152" y="133">[L] EXIT SHUTTER LOUVERS (u_ic: 71%)</text>
+
+    
+    <path d="M 850,215 L 810,215 L 810,290 L 788,290" marker-end="url(#arrGreen)" style="stroke:#60e28e;stroke-width:2" />
+    <text x="814" y="206" text-anchor="middle">T_carb</text>
+
+    
+    
+    <path d="M 1244,215 L 1152,215" marker-end="url(#arrRed)" style="stroke:#ff6e58;stroke-width:2" />
+    <text x="1198" y="204" text-anchor="middle">HOT P2 / T_out</text>
+    <text x="1198" y="232" text-anchor="middle">280°F→213°F</text>
+
+    
+    <rect x="1244" y="156" width="194" height="122" rx="6" />
+    <text x="1341" y="176" text-anchor="middle">[H] CENTRIF. IMPELLER</text>
+    <circle cx="1341" cy="222" r="32" />
+    <path d="M 1341,192 L 1341,252 M 1311,222 L 1371,222 M 1319,200 L 1363,244 M 1363,200 L 1319,244" />
+    <text x="1341" y="269" text-anchor="middle">25ST Al (11.5") | η_c = 0.65</text>
+
+    
+    <line x1="1552" y1="222" x2="1444" y2="222" marker-end="url(#arrCyan)" style="stroke:#6ee2ff;stroke-width:2" />
+    <text x="1502" y="206" text-anchor="middle">AMBIENT IN</text>
+    <text x="1502" y="238" text-anchor="middle">P1 = 13.20"</text>
+    <text x="1502" y="252" text-anchor="middle">T1 = -40°F</text>
+
+    
+    <rect x="1333" y="278" width="16" height="58" />
+    <text x="1356" y="311">Common Shaft (AN-VV-O-446 Oil)</text>
+
+    
+    <rect x="1244" y="336" width="194" height="126" rx="6" />
+    <text x="1341" y="356" text-anchor="middle">[G] GE B-22 TURBINE</text>
+    <circle cx="1341" cy="402" r="32" />
+    <circle cx="1341" cy="402" r="14" />
+    <text x="1341" y="446" text-anchor="middle">144 Stellite Buckets (1500°F)</text>
+    <text x="1341" y="458" text-anchor="middle">21.3k Cont | 24.0k BURST!</text>
+
+    
+    <path d="M 784,398 L 1238,398" marker-end="url(#arrRed)" style="stroke:#ff6e58;stroke-width:2" />
+    <text x="900" y="388">1,500°F (815°C) EXHAUST COLLECTOR RING</text>
+
+    
+    <line x1="1038" y1="400" x2="1038" y2="520" marker-end="url(#arrAmber)" style="stroke:#fad656;stroke-width:2" />
+    <circle cx="1038" cy="452" r="22" />
+    
+    <line x1="1024" y1="440" x2="1052" y2="464" />
+    <text x="1038" y="544" text-anchor="middle">OVERBOARD EXHAUST DUMP</text>
+    <text x="1038" y="556" text-anchor="middle">0° Shut (24.5k) | 38.5° Opt (20.6k)</text>
+
+    
+    <rect x="814" y="432" width="186" height="84" rx="4" />
+    <text x="907" y="450" text-anchor="middle">[D] WASTEGATE AC MOTOR</text>
+    <text x="907" y="465" text-anchor="middle">2-Phase 115V 400Hz Drive</text>
+    <text x="907" y="480" text-anchor="middle">[E] Inconel Butterfly (0-90°)</text>
+    <text x="907" y="496" text-anchor="middle">+ Follow-Up Bridge Pot</text>
+    <line x1="1000" y1="452" x2="1016" y2="452" />
+
+    
+    <path d="M 532,468 L 810,468" marker-end="url(#arrGreen)" style="stroke:#60e28e;stroke-width:2" />
+  </g>
+
+  
+  
+  
+  <g id="envelope-charts-panel">
+    <rect x="22" y="580" width="768" height="380" style="fill:rgba(8,28,58,0.62);stroke:#4e9ad4;stroke-width:1.6" />
+    <text x="36" y="603">3. WASTEGATE ANGLE (θ_w) &amp; INTERCOOLER THERMAL OPERATING ENVELOPES</text>
+
+    
+    <text x="54" y="628">A. WASTEGATE BYPASS ANGLE θ_w (21,000 FT | 2,550 RPM | 0.5° VERNIER STEPS):</text>
+    
+    <rect x="60" y="640" width="170" height="46" />
+    <text x="145" y="660" text-anchor="middle">BURST ≥24k RPM</text>
+    <text x="145" y="675" text-anchor="middle">0°=24.5k / 54.0" (35s)</text>
+    
+    <rect x="230" y="640" width="226" height="46" />
+    <text x="343" y="660" text-anchor="middle">OVERBOOST / CREEP (0.25x)</text>
+    <text x="343" y="675" text-anchor="middle">&gt;21.3k RPM OR &gt;44.0" MAP</text>
+    
+    <rect x="456" y="640" width="86" height="46" />
+    <text x="499" y="659" text-anchor="middle">SAFE BAND</text>
+    <text x="499" y="674" text-anchor="middle">35.0–42.5°</text>
+    
+    <rect x="542" y="640" width="208" height="46" />
+    <text x="646" y="660" text-anchor="middle">RIDGE UNDERPOWER (&lt;1,020 BHP)</text>
+    <text x="646" y="675" text-anchor="middle">10.0s Dwell → Santsung Sink</text>
+
+    
+    <line x1="496" y1="636" x2="496" y2="714" />
+    <circle cx="496" cy="663" r="5" />
+    <text x="496" y="728" text-anchor="middle">OPTIMAL θ_w = 38.5° → 20,587 RPM | 42.02 inHg | 1,085.4 BHP</text>
+    <g text-anchor="middle">
+      <text x="60" y="702">0°</text><text x="230" y="702">15.0°</text>
+      <text x="456" y="702">35.0°</text>
+      <text x="542" y="702">42.5°</text>
+      <text x="750" y="702">60°</text>
+    </g>
+
+    
+    <text x="54" y="766">B. CARBURETOR AIR TEMP T_carb &amp; SHUTTER BAND u_ic (@ 42.02 inHg, T_out = 213.2°F):</text>
+    
+    <rect x="60" y="778" width="135" height="48" />
+    <text x="127" y="798" text-anchor="middle">VENTURI ICING</text>
+    <text x="127" y="814" text-anchor="middle">&lt;50°F (&gt;87% | 8s)</text>
+    
+    <rect x="195" y="778" width="165" height="48" />
+    <text x="277" y="798" text-anchor="middle">SAFE T_carb WINDOW</text>
+    <text x="277" y="814" text-anchor="middle">50–100°F (55%–87%)</text>
+    
+    <rect x="360" y="778" width="260" height="48" />
+    <text x="490" y="798" text-anchor="middle">PRE-IGNITION DETONATION ZONE</text>
+    <text x="490" y="814" text-anchor="middle">100–220°F (&lt;55% | CHT→260°C in 60-90s)</text>
+    
+    <rect x="620" y="778" width="130" height="48" />
+    <text x="685" y="798" text-anchor="middle">CATASTROPHIC</text>
+    <text x="685" y="814" text-anchor="middle">≥220°F (Start 222°)</text>
+
+    
+    <circle cx="277" cy="802" r="5" />
+    <line x1="635" y1="826" x2="635" y2="854" />
+    <line x1="631" y1="852" x2="283" y2="852" marker-end="url(#arrGreen)" style="stroke:#60e28e;stroke-width:2" />
+    <text x="458" y="869" text-anchor="middle">OPEN SHUTTERS 10% → 71% (ε: 0.18 → 0.546) | T_carb: 222.4°F → 75.0°F</text>
+
+    
+    <rect x="42" y="886" width="728" height="60" rx="4" />
+    <text x="56" y="906">CRITICAL METALLURGY &amp; SIMULTANEOUS LIMIT PROOF:</text>
+    <text x="56" y="923">• 44.00 inHg MAP cap requires N_turb ≤ 21,282 RPM (&lt; 21,300 RPM cap) → exact lower bound 34.79° → 35.0° stepped.</text>
+    <text x="56" y="938">• Timken 16-25-6 disk + 144 Stellite buckets (1,500°F) | 25ST Al impeller | Inconel 347 wastegate | 2S/3S brazed core.</text>
+  </g>
+
+  
+  
+  
+  <g id="math-timeline-panel">
+    <rect x="804" y="580" width="774" height="380" style="fill:rgba(8,28,58,0.62);stroke:#4e9ad4;stroke-width:1.6" />
+    <text x="818" y="603">4. ADIABATIC EQUATIONS, TRANSIT WORKFLOW &amp; v2.1 LOSS / CASCADE MATRIX</text>
+
+    
+    <rect x="818" y="616" width="746" height="122" rx="4" style="fill:rgba(8,28,58,0.62);stroke:#4e9ad4;stroke-width:1.6" />
+    <text x="830" y="636">CORE THERMODYNAMIC EQUATIONS (γ = 1.40 | η_c = 0.65 | P1 = 13.20 inHg | T1 = 419.67°R):</text>
+    <text x="830" y="656">1) N_turb(θ_w) = 6,500 + 18,000·cos(θ_w)   |   P2 = 13.20 + 6.80·(N_turb / 10,000)²</text>
+    <text x="830" y="675">2) T_out = T_amb · [ 1 + ((P2 / P1)^0.285714 - 1) / 0.65 ]   (280.0°F → 213.2°F)</text>
+    <text x="830" y="694">3) ε_ic = 0.12 + 0.60·u_ic   |   T_carb = T_out - ε_ic·(T_out - T_amb)   (Opt 75.0°F)</text>
+    <text x="830" y="713">4) BHP = 1,100 · (P2 / 42.0) · (RPM / 2,550) · sqrt(520.0 / T_carb,R)   (1,085.4 BHP)</text>
+    <text x="830" y="730">Target Check: 38.5° → 20,587 RPM (42.02 inHg) | 71% Shutters → ε=0.546 (75.0°F) | 1,085.4 BHP</text>
+
+    
+    <rect x="818" y="748" width="746" height="92" rx="4" style="fill:rgba(8,28,58,0.62);stroke:#4e9ad4;stroke-width:1.6" />
+    <text x="830" y="768">VERIFIED WINNING WORKFLOW (33.0 s TOTAL | BEATS 35.0 s BURST &amp; 90.0 s DETONATION):</text>
+
+    <rect x="830" y="778" width="166" height="50" rx="3" />
+    <text x="913" y="796" text-anchor="middle">STEP 1 (t=0→5s | E12)</text>
+    <text x="913" y="810" text-anchor="middle">MIX_2 → FULL_RICH</text>
+    <text x="913" y="822" text-anchor="middle">Pre-open IC → 71%</text>
+
+    <line x1="996" y1="803" x2="1014" y2="803" marker-end="url(#arrGreen)" style="stroke:#60e28e;stroke-width:2" />
+
+    <rect x="1018" y="778" width="168" height="50" rx="3" />
+    <text x="1102" y="796" text-anchor="middle">TRANSIT (t=5→19s)</text>
+    <text x="1102" y="810" text-anchor="middle">E12 → STA 2.0 → L4</text>
+    <text x="1102" y="822" text-anchor="middle">Arrive E05 (14s sprint)</text>
+
+    <line x1="1186" y1="803" x2="1204" y2="803" marker-end="url(#arrGreen)" style="stroke:#60e28e;stroke-width:2" />
+
+    <rect x="1208" y="778" width="176" height="50" rx="3" />
+    <text x="1296" y="796" text-anchor="middle">STEP 2 (t=19s | E05)</text>
+    <text x="1296" y="810" text-anchor="middle">Flip BRIDGE_ISOLATE</text>
+    <text x="1296" y="822" text-anchor="middle">Dial θ_w = 38.5°</text>
+
+    <line x1="1384" y1="803" x2="1402" y2="803" marker-end="url(#arrGreen)" style="stroke:#60e28e;stroke-width:2" />
+
+    <rect x="1406" y="778" width="148" height="50" rx="3" />
+    <text x="1480" y="796" text-anchor="middle">STEP 3 (t=33s | E12)</text>
+    <text x="1480" y="810" text-anchor="middle">Verify 75°F / 42.0"</text>
+    <text x="1480" y="822" text-anchor="middle">1,085 BHP Locked</text>
+
+    
+    <rect x="818" y="850" width="746" height="98" rx="4" style="fill:rgba(8,28,58,0.62);stroke:#4e9ad4;stroke-width:1.6" />
+    <text x="830" y="870">LOSS CONDITIONS &amp; CROSS-SYSTEM CASCADES (v2.1-PRODUCTION):</text>
+    <text x="830" y="889">• TURBINE BURST (→ F06/F08): t_burst ≤ 0s while N_turb &gt; 21,300 RPM (1.0x ≥24k, 0.25x creep 21.3k-24k)</text>
+    <text x="830" y="906">• PISTON DETONATION: t_detonation ≤ 0s (T_carb &gt; 100°F) OR CHT ≥ 260°C (FULL_RICH = 0.6667x drain)</text>
+    <text x="830" y="923">• VENTURI ICING / UNDERPOWER: T_carb &lt; 50°F (8.0s dwell) | BHP &lt; 1,020 (10.0s dwell) OR IDLE_CUTOFF</text>
+    <text x="830" y="940">• F05 CB02 DEPENDENCY: Losing 400Hz AC freezes actuator in place (no runaway snap-back)</text>
+  </g>
+</svg>

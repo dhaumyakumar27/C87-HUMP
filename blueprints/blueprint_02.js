@@ -1,19 +1,15 @@
-// BLUEPRINT 02 // EQUIPMENT ID: EQ_HYDRAULIC_TOWER (1050 PSI Twin Accumulators Schematic)
-// IMPLEMENT CUSTOM BLUEPRINT HERE: Replace drawDefaultBlueprintBridge(...) inside updateAndDraw().
-// ISOLATED WEB BLUEPRINT: Friend's Claude ONLY edits this file to implement Blueprint #2.
-import { BlueprintStatus, BlueprintUI, drawDefaultBlueprintBridge } from './blueprint_api.js';
+// =====================================================================================
+// # BLUEPRINT 02 // F02: B-22 TURBOSUPERCHARGER & WASTEGATE SCHEMATIC (F02.svg + FX.svg)
+// =====================================================================================
+import { C87SvgBlueprintViewer } from './blueprint_api.js';
 
 export class Blueprint02 {
   constructor() {
-    this.reset();
+    this.viewer = new C87SvgBlueprintViewer(2, 'GE B-22 TURBO / TYPE B AMP / INTERCOOLER', [
+      'STEP 1 [E12]: SET MIXTURE FULL_RICH AND INTERCOOLER SHUTTER TO 71% (CARB 75 F).',
+      'STEP 2 [E05]: ISOLATE TYPE B BRIDGE (NEEDS CB02), THEN DIAL WASTEGATE TO 38.5 DEG.',
+    ]);
   }
-
-  reset() {
-    this.initialized = true;
-  }
-
-  updateAndDraw(ctx, g, input) {
-    if (!this.initialized) this.reset();
-    return drawDefaultBlueprintBridge(ctx, g, input, 'blueprints/blueprint_02.js', 'HYDRAULIC CIRCUIT SPEC: PURGE BLEED PETCOCK AIR, SEAL BYPASS, PUMP AN-VV-O-366 TO 850-1050 PSI');
-  }
+  reset() { this.viewer.reset(); }
+  updateAndDraw(ctx, g, input) { return this.viewer.updateAndDraw(ctx, g, input); }
 }

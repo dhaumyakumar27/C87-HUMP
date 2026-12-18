@@ -6,16 +6,16 @@ import { drawWholePalmGlassEmblem, drawWholePalmHand } from './hands.js';
 export const BlackBoxLppStatus = { ACTIVE: 'ACTIVE', SOLVED: 'SOLVED', CANCELLED: 'CANCELLED' };
 
 export const LPP_SUBS = [
-  { code: 'E01', name: 'HOIST WINCH',  demand: 12, maxCap: 15, weight:  6, initLoad: 14 },
-  { code: 'E02', name: 'HYD 1050 TWR', demand: 18, maxCap: 22, weight:  9, initLoad:  8 },
-  { code: 'E03', name: '800A/400 BUS', demand: 20, maxCap: 25, weight: 10, initLoad: 10 },
-  { code: 'E04', name: 'MARENG FUEL',  demand: 10, maxCap: 13, weight:  9, initLoad:  4 },
-  { code: 'E05', name: 'R1830 TURBO',  demand: 24, maxCap: 30, weight: 10, initLoad: 29 },
-  { code: 'E06', name: 'SCR717 RADAR', demand: 14, maxCap: 18, weight:  7, initLoad: 20 },
-  { code: 'E07', name: 'LORAN/GYRO',   demand:  8, maxCap: 11, weight:  8, initLoad:  4 },
-  { code: 'E08', name: 'G-1 O2 RACK',  demand:  6, maxCap:  8, weight:  7, initLoad: 10 },
-  { code: 'E09', name: 'SW HEATER',    demand: 16, maxCap: 20, weight:  6, initLoad: 18 },
-  { code: 'E10', name: 'PITOT/ILS',    demand: 10, maxCap: 14, weight:  8, initLoad:  6 },
+  { code: 'F01', name: 'CG TRIM / XFEED', demand: 12, maxCap: 15, weight:  6, initLoad: 14 },
+  { code: 'F03', name: 'HYD / GEAR / BRK', demand: 18, maxCap: 22, weight:  9, initLoad:  8 },
+  { code: 'F05', name: 'APU / 28V / 400',  demand: 20, maxCap: 25, weight: 10, initLoad: 10 },
+  { code: 'F06', name: 'MARENG / BILGE',   demand: 10, maxCap: 13, weight:  9, initLoad:  4 },
+  { code: 'F02', name: 'B-22 TURBO / IC',  demand: 24, maxCap: 30, weight: 10, initLoad: 29 },
+  { code: 'F09', name: 'SCR718 / LORAN',   demand: 14, maxCap: 18, weight:  7, initLoad: 20 },
+  { code: 'F10', name: 'C-1 AFCE / GYRO',  demand:  8, maxCap: 11, weight:  8, initLoad:  4 },
+  { code: 'F08', name: '23E50 FEATHER',    demand:  6, maxCap:  8, weight:  7, initLoad: 10 },
+  { code: 'F04', name: 'SW HEATER / O2',   demand: 16, maxCap: 20, weight:  6, initLoad: 18 },
+  { code: 'F07', name: 'PITOT / DE-ICE',   demand: 10, maxCap: 14, weight:  8, initLoad:  6 },
 ];
 
 export class BlackBoxLppUI {
@@ -333,9 +333,9 @@ export class BlackBoxLppUI {
     drawBoldText(ctx, 'WHITE=d_i   RED=x_max   GOLD=WASTE', 724, 372, 12, a, { r: 176, g: 198, b: 214 });
 
     drawBoldText(ctx, 'CROSS-CONNECTED CONSTRAINTS:', 720, 444, 14, a, { r: 244, g: 214, b: 108 });
-    drawBoldText(ctx, ev.busLinkOk ? '[OK] E03 BUS >= 20kW -> +12kW HEADROOM' : '[LOCK] RAISE E03 TO 20kW (+12kW BUS)',
+    drawBoldText(ctx, ev.busLinkOk ? '[OK] F05 BUS >= 20kW -> +12kW HEADROOM' : '[LOCK] RAISE F05 TO 20kW (+12kW BUS)',
       720, 470, 13, a, ev.busLinkOk ? { r: 102, g: 242, b: 148 } : { r: 252, g: 168, b: 76 });
-    drawBoldText(ctx, ev.fuelLinkSafe ? '[OK] E04 FUEL SAFE / E09 CLEAR' : '[HAZARD] E09>0 WITH E04 < 10kW!',
+    drawBoldText(ctx, ev.fuelLinkSafe ? '[OK] F06 FUEL SAFE / F04 CLEAR' : '[HAZARD] F04>0 WITH F06 < 10kW!',
       720, 494, 13, a, ev.fuelLinkSafe ? { r: 102, g: 242, b: 148 } : { r: 255, g: 86, b: 74 });
     drawBoldText(ctx, `OVER-FLOOD SURGES: ${ev.surgeCount}   |   WASTE >d_i: ${ev.wasteKw} kW`,
       720, 522, 13, a, ev.surgeCount === 0 ? { r: 186, g: 218, b: 238 } : { r: 255, g: 92, b: 82 });
@@ -343,8 +343,8 @@ export class BlackBoxLppUI {
     const statusMsg = this.verified ? 'VERIFIED! PANELS UNLOCKED!'
       : (ev.solvedReady ? (this.palmOnScanner ? 'SCANNING PALM... HOLD!' : 'LPP OPTIMAL! PRESS [SPACE] FOR PALM')
       : (ev.surgeCount > 0 ? 'LOWER SURGING LOADS <= x_max!'
-      : (!ev.busLinkOk ? 'STABILIZE E03 (>= 20 kW) FOR +12kW BUS!'
-      : (!ev.fuelLinkSafe ? 'SET E04 >= 10 kW OR CUT E09 TO 0!'
+      : (!ev.busLinkOk ? 'STABILIZE F05 (>= 20 kW) FOR +12kW BUS!'
+      : (!ev.fuelLinkSafe ? 'SET F06 >= 10 kW OR CUT F04 TO 0!'
       : (ev.totalAlloc > ev.pAvail ? 'REDUCE TOTAL LOAD <= P_AVAIL!' : 'RAISE PRIORITY TARGETS (Z >= 1000)!')))));
     ctx.fillStyle = rgba(14, 26, 22, a);
     ctx.fillRect(718, 554, 316, 40);

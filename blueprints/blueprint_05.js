@@ -1,19 +1,15 @@
-// BLUEPRINT 05 // EQUIPMENT ID: EQ_TURBO_ASSEMBLY (P&W R-1830 Twin-Row & B-22 Turbo Blueprint)
-// IMPLEMENT CUSTOM BLUEPRINT HERE: Replace drawDefaultBlueprintBridge(...) inside updateAndDraw().
-// ISOLATED WEB BLUEPRINT: Friend's Claude ONLY edits this file to implement Blueprint #5.
-import { BlueprintStatus, BlueprintUI, drawDefaultBlueprintBridge } from './blueprint_api.js';
+// =====================================================================================
+// # BLUEPRINT 05 // F05: 28.5V DC BUS, HOMELITE APU & 400HZ AUTOSYN (F05.svg + FX.svg)
+// =====================================================================================
+import { C87SvgBlueprintViewer } from './blueprint_api.js';
 
 export class Blueprint05 {
   constructor() {
-    this.reset();
+    this.viewer = new C87SvgBlueprintViewer(5, 'HOMELITE HRU-28 APU / CARBON-PILE / CB01-08 LOAD SHED', [
+      'STEP 1 [E08]: PULL CB06, CB07, CB08 (KEEP CB01-05 IN -> 65 A); START APU & CLOSE BUS SW.',
+      'STEP 2 [E08]: DIAL CARBON-PILE SPRING TO 15.0 LB TO HOLD 28.50 V DC (27.5-29.5 V) & 400HZ.',
+    ]);
   }
-
-  reset() {
-    this.initialized = true;
-  }
-
-  updateAndDraw(ctx, g, input) {
-    if (!this.initialized) this.reset();
-    return drawDefaultBlueprintBridge(ctx, g, input, 'blueprints/blueprint_05.js', 'R-1830 FIRING ORDER: 1-10-5-14-9-4-13-8-3-12-7-2-11-6 / MAG BOTH / B-22 WASTEGATE 44-48 INHG');
-  }
+  reset() { this.viewer.reset(); }
+  updateAndDraw(ctx, g, input) { return this.viewer.updateAndDraw(ctx, g, input); }
 }

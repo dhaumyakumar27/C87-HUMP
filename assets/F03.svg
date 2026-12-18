@@ -1,0 +1,384 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" style="background:#05101f;font-family:'Consolas','Courier New',monospace;">
+  <defs>
+    <pattern id="gridMinor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0c2642" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="gridMajor" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#gridMinor)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#133a61" stroke-width="1.2"/>
+    </pattern>
+    <filter id="glowRed" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowGreen" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+  </defs>
+
+  <!-- Background & Outer Frame -->
+  <rect width="1600" height="980" fill="#05101f"/>
+  <rect width="1600" height="980" fill="url(#gridMajor)"/>
+  <rect x="10" y="10" width="1580" height="960" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.85"/>
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER TITLE STRIP                                                -->
+  <!-- ===================================================================== -->
+  <rect x="22" y="20" width="1556" height="58" fill="#0b2440" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="38" y="45" fill="#f0f9ff" font-size="17.5" font-weight="bold" letter-spacing="1.0">SUBSYSTEM BLUEPRINT 03/10 — [F03] HYD_FAIL: ENG #3 HYD LOSS, ACCUMULATOR BLOWDOWN, STA 4.0 CRANK &amp; AIR BRAKE</text>
+  <text x="38" y="66" fill="#7dd3fc" font-size="12">DWG NO: C87-F03-V2.1  |  PORTALS: E07 (STA 4.00 INT), E12 (STA 1.50 INT), E01 (STA 8.50 VIS)  |  LADDERS: L1, L3, L6  |  KUNMING: 3,700 FT ICY</text>
+  <rect x="1352" y="31" width="212" height="36" rx="4" fill="#064e3b" stroke="#4ade80" stroke-width="1.3"/>
+  <text x="1458" y="47" fill="#86efac" font-size="11.5" font-weight="bold" text-anchor="middle">SCHEMA v2.1-PRODUCTION</text>
+  <text x="1458" y="61" fill="#d1fae5" font-size="10" text-anchor="middle">54,000 LB | 105.8→85.0 STALL</text>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 1 (UPPER-LEFT): HYDRAULIC LOOP, 10" ACCUMULATOR & WOBBLE/FLAPS  -->
+  <!-- ===================================================================== -->
+  <g id="hydraulic-circuit-panel">
+    <rect x="22" y="92" width="760" height="474" fill="#07192e" fill-opacity="0.90" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="36" y="114" fill="#7dd3fc" font-size="13.5" font-weight="bold">1. PRIMARY HYDRAULIC CIRCUIT, 10" SPHERICAL ACCUMULATOR [E01] &amp; FLAP WOBBLE LOOP [E12]</text>
+
+    <!-- [A] Engine #3 Pesco 1P-203 Gear Pump (Offline) -->
+    <rect x="38" y="132" width="186" height="96" rx="4" fill="#2c0b12" stroke="#f87171" stroke-width="1.6"/>
+    <text x="131" y="151" fill="#fca5a5" font-size="10.8" font-weight="bold" text-anchor="middle">[A] PESCO 1P-203 PUMP</text>
+    <text x="131" y="166" fill="#fecaca" font-size="9.5" text-anchor="middle">ENG #3 SOLE HYD SOURCE</text>
+    <text x="131" y="182" fill="#f87171" font-size="10" font-weight="bold" text-anchor="middle">OFFLINE / FEATHERED (0 gpm)</text>
+    <text x="131" y="198" fill="#cbd5e1" font-size="8.8" text-anchor="middle">SAE 4620 Gears / Bronze Case</text>
+    <text x="131" y="214" fill="#fde047" font-size="8.8" text-anchor="middle">Upstream: F06 Eng #3 Flameout</text>
+
+    <!-- Cracked AN-818 Flare Leak Line [A] -> [B] -->
+    <line x1="224" y1="180" x2="292" y2="180" stroke="#f87171" stroke-width="4" stroke-dasharray="6,3" marker-end="url(#arrRed)"/>
+    <!-- Leak Spray Icon -->
+    <path d="M 254,180 L 246,204 M 254,180 L 256,208 M 254,180 L 266,204" stroke="#f87171" stroke-width="1.6"/>
+    <text x="256" y="166" fill="#fca5a5" font-size="9" font-weight="bold" text-anchor="middle">CRACKED FLARE</text>
+    <text x="256" y="220" fill="#f87171" font-size="9" font-weight="bold" text-anchor="middle">-2.5 psi/s (-45°C)</text>
+
+    <!-- [B] HYD_ISO_3 Isolation Valve (E07, STA 4.00) -->
+    <rect x="296" y="132" width="188" height="96" rx="4" fill="#09223d" stroke="#4ade80" stroke-width="1.6"/>
+    <text x="390" y="151" fill="#86efac" font-size="10.8" font-weight="bold" text-anchor="middle">[B] HYD_ISO_3 [E07]</text>
+    <text x="390" y="166" fill="#94a3b8" font-size="9" text-anchor="middle">STA 4.00 Bulkhead (Via L3)</text>
+    <circle cx="340" cy="196" r="16" fill="#0f3459" stroke="#4ade80" stroke-width="1.8"/>
+    <line x1="328" y1="196" x2="352" y2="196" stroke="#fde047" stroke-width="3.5"/>
+    <text x="414" y="189" fill="#fde047" font-size="9.5" font-weight="bold" text-anchor="middle">SHUT @ t=12s</text>
+    <text x="414" y="204" fill="#86efac" font-size="9.5" font-weight="bold" text-anchor="middle">TRAPS 820 PSI</text>
+    <text x="414" y="218" fill="#cbd5e1" font-size="8.6" text-anchor="middle">(Start: 850.0 psi)</text>
+
+    <!-- Pressure Line [B] -> [C] Vickers Unloading Valve -->
+    <line x1="484" y1="180" x2="538" y2="180" stroke="#38bdf8" stroke-width="3.5" marker-end="url(#arrCyan)"/>
+
+    <!-- [C] Vickers AA-14300 Unloading Valve (E01, STA 8.50) -->
+    <rect x="542" y="132" width="222" height="96" rx="4" fill="#09223d" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="653" y="151" fill="#7dd3fc" font-size="10.5" font-weight="bold" text-anchor="middle">[C] VICKERS UNLOADING VALVE</text>
+    <text x="653" y="166" fill="#94a3b8" font-size="9" text-anchor="middle">Type AA-14300 | STA 8.50 [E01 Vis]</text>
+    <text x="653" y="185" fill="#e2e8f0" font-size="9.5" text-anchor="middle">Cut-In: 850 psi | Cut-Out: 1,050 psi</text>
+    <text x="653" y="201" fill="#fde047" font-size="9.2" text-anchor="middle">Thermal Relief: 1,200 psi</text>
+    <text x="653" y="217" fill="#cbd5e1" font-size="8.8" text-anchor="middle">3.5-gal AN-VV-O-366 Red Oil Res.</text>
+
+    <!-- [D] 10-Inch Spherical Diaphragm Accumulator Cutaway (E01) -->
+    <line x1="653" y1="228" x2="653" y2="274" stroke="#f87171" stroke-width="4" marker-end="url(#arrRed)"/>
+    <rect x="530" y="264" width="234" height="286" rx="5" fill="#0b223b" stroke="#7dd3fc" stroke-width="1.6"/>
+    <text x="647" y="284" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">[D] 10" SPHERE ACCUMULATOR</text>
+    <text x="647" y="298" fill="#94a3b8" font-size="9" text-anchor="middle">STA 8.50 [E01] | SAE 4130 Chromoly</text>
+
+    <!-- Spherical Cutaway Drawing -->
+    <circle cx="647" cy="382" r="68" fill="#040e1c" stroke="#e0f2fe" stroke-width="2.5"/>
+    <!-- Upper Red AN-VV-O-366 Hydraulic Oil Hemisphere -->
+    <path d="M 581,372 A 67,67 0 0 1 713,372 Q 647,392 581,372 Z" fill="#991b1b" fill-opacity="0.82"/>
+    <!-- Neoprene Diaphragm Curve -->
+    <path d="M 581,372 Q 647,392 713,372" fill="none" stroke="#fbbf24" stroke-width="3.2"/>
+    <!-- Lower Compressed Dry-Air Preload Dome -->
+    <path d="M 581,372 Q 647,392 713,372 A 67,67 0 0 1 581,372 Z" fill="#0c4a6e" fill-opacity="0.55"/>
+    <text x="647" y="346" fill="#fecaca" font-size="9.8" font-weight="bold" text-anchor="middle">AN-VV-O-366 OIL</text>
+    <text x="647" y="360" fill="#fde047" font-size="9.5" font-weight="bold" text-anchor="middle">820 → 500 PSI</text>
+    <text x="647" y="405" fill="#7dd3fc" font-size="9.8" font-weight="bold" text-anchor="middle">DRY AIR / N₂</text>
+    <text x="647" y="420" fill="#bae6fd" font-size="9.5" text-anchor="middle">Pre-charge: 350 psi</text>
+    <text x="647" y="434" fill="#cbd5e1" font-size="8.8" text-anchor="middle">V_sph = 523.60 in³</text>
+
+    <text x="647" y="472" fill="#86efac" font-size="10.2" font-weight="bold" text-anchor="middle">BOYLE'S LAW BLOWDOWN:</text>
+    <text x="647" y="489" fill="#e0f2fe" font-size="10" text-anchor="middle">V_usable @ 820 psi = 143.03 in³</text>
+    <text x="647" y="506" fill="#fde047" font-size="9.8" text-anchor="middle">Flaps on Accum Alone = 23.8°</text>
+    <text x="647" y="523" fill="#fca5a5" font-size="9.2" text-anchor="middle">Deficit for 40° (240 in³): 96.97 in³</text>
+    <text x="647" y="539" fill="#94a3b8" font-size="8.6" text-anchor="middle">Delay costs -3.75 in³/sec leaked</text>
+
+    <!-- Flow from Accumulator [D] Left to Flap Selector [F] -->
+    <path d="M 530,470 L 456,470" fill="none" stroke="#f87171" stroke-width="4" marker-end="url(#arrRed)"/>
+    <text x="492" y="460" fill="#fca5a5" font-size="9" font-weight="bold" text-anchor="middle">143.03 in³</text>
+
+    <!-- [E] Co-Pilot Floor Wobble Pump (E12, STA 1.50) -->
+    <rect x="38" y="264" width="414" height="122" rx="4" fill="#09223d" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="50" y="284" fill="#fde047" font-size="11" font-weight="bold">[E] CO-PILOT FLOOR WOBBLE PUMP [E12] (STA 1.50)</text>
+    <text x="50" y="299" fill="#94a3b8" font-size="9.2">Pesco Type B-3 Double-Acting Hand Pump | 1.50 in³ / stroke</text>
+    <!-- Handle Graphic -->
+    <rect x="56" y="334" width="54" height="36" rx="4" fill="#1e3a5f" stroke="#fbbf24" stroke-width="1.6"/>
+    <line x1="83" y1="334" x2="112" y2="306" stroke="#fde047" stroke-width="4"/>
+    <circle cx="115" cy="303" r="6" fill="#f87171"/>
+    <path d="M 96,306 A 26,26 0 0 1 132,318" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+    <text x="148" y="324" fill="#86efac" font-size="10.5" font-weight="bold">REQUIRED STROKES: ⌈96.97 / 1.50⌉ = 65 STROKES</text>
+    <text x="148" y="342" fill="#e2e8f0" font-size="9.8">Adds +97.50 in³ manual AN-VV-O-366 volume (~35 sec)</text>
+    <text x="148" y="359" fill="#7dd3fc" font-size="9.5">Total Fluid Delivered: 143.03 + 97.50 = 240.53 ≥ 240.0 in³</text>
+    <text x="148" y="375" fill="#fde047" font-size="9.2">UI Binding: WOBBLE_PUMP (increment: +1 stroke/click)</text>
+
+    <!-- Pipe from Wobble [E] Down to Flap Selector [F] -->
+    <line x1="245" y1="386" x2="245" y2="416" stroke="#fbbf24" stroke-width="3.5" marker-end="url(#arrAmber)"/>
+
+    <!-- [F] Fowler Flap Selector & Dynamic Stall Relief Box (E12) -->
+    <rect x="38" y="420" width="414" height="130" rx="4" fill="#062822" stroke="#4ade80" stroke-width="1.6"/>
+    <text x="50" y="440" fill="#86efac" font-size="11" font-weight="bold">[F] FOWLER FLAP SELECTOR [FLAP_SEL] (0° / 20° / 40°)</text>
+    <text x="50" y="457" fill="#e2e8f0" font-size="9.8">Full 40° Extension Demand: V_flaps,40 = 240.0 in³</text>
+    <text x="50" y="476" fill="#7dd3fc" font-size="10" font-weight="bold">DYNAMIC FLAP-COUPLED AERODYNAMICS (54,000 LB):</text>
+    <text x="50" y="494" fill="#fca5a5" font-size="9.8">• 0° Clean:  CLmax=1.80 | Stall 105.8 mph | TD 115.0 mph (23.87M ft·lb!)</text>
+    <text x="50" y="512" fill="#86efac" font-size="9.8" font-weight="bold">• 40° Flaps: CLmax=2.79 | Stall  85.0 mph | TD  95.0 mph (16.29M ft·lb!)</text>
+    <text x="50" y="530" fill="#fde047" font-size="9.5">Why 40° Is Mandatory: Cuts landing E_k by -31.8% so ice braking works!</text>
+    <text x="50" y="544" fill="#a7f3d0" font-size="8.8">Clean 115 mph TD needs 398.3 psi &gt; 366.7 psi ice skid (impossible!)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 2 (UPPER-RIGHT): STA 4.0 GEAR CRANK [E07] & AIR BRAKES [E12]    -->
+  <!-- ===================================================================== -->
+  <g id="crank-brake-panel">
+    <rect x="796" y="92" width="782" height="474" fill="#07192e" fill-opacity="0.90" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="810" y="114" fill="#7dd3fc" font-size="13.5" font-weight="bold">2. STA 4.0 MANUAL GEAR CRANK [E07] &amp; SINGLE-SHOT EXPANDER-TUBE AIR BRAKE [E12]</text>
+
+    <!-- TOP HALF: [G] STATION 4.0 120:1 WORM-GEAR MANUAL CRANK -->
+    <rect x="812" y="130" width="750" height="196" rx="4" fill="#09223d" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="826" y="150" fill="#fde047" font-size="11.5" font-weight="bold">[G] STATION 4.0 WORM-AND-SECTOR MANUAL GEARBOX [E07] (STA 4.00 | VIA L3)</text>
+    <text x="826" y="165" fill="#94a3b8" font-size="9.2">Ratio G_worm = 120:1 | Cold Grease η_gear = 0.42 | 30 Clockwise Turns → 90° Strut Downlock (3-Green)</text>
+
+    <!-- Crank Handle + Brass Shear Pin + Worm Shaft + Bronze Sector Gear Graphic -->
+    <!-- Hand Crank -->
+    <circle cx="878" cy="228" r="30" fill="#040e1c" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,3"/>
+    <line x1="878" y1="228" x2="904" y2="206" stroke="#fde047" stroke-width="4.5"/>
+    <circle cx="906" cy="204" r="6" fill="#4ade80"/>
+    <text x="878" y="274" fill="#fde047" font-size="9.5" font-weight="bold" text-anchor="middle">30 TURNS</text>
+    <text x="878" y="287" fill="#94a3b8" font-size="8.5" text-anchor="middle">(GEAR_CRANK_40)</text>
+
+    <!-- Yellow-Brass Calibrated Shear Pin -->
+    <line x1="908" y1="228" x2="972" y2="228" stroke="#e0f2fe" stroke-width="5"/>
+    <rect x="932" y="210" width="16" height="36" rx="2" fill="#eab308" stroke="#fef08a" stroke-width="1.6"/>
+    <text x="940" y="264" fill="#fde047" font-size="9" font-weight="bold" text-anchor="middle">BRASS PIN</text>
+    <text x="940" y="277" fill="#f87171" font-size="9" font-weight="bold" text-anchor="middle">110.0 ft·lb</text>
+    <text x="940" y="290" fill="#fca5a5" font-size="8.5" text-anchor="middle">SNAP LIMIT!</text>
+
+    <!-- Worm Screw + Bronze Sector Gear -->
+    <rect x="974" y="218" width="84" height="20" fill="#1e4d7a" stroke="#7dd3fc" stroke-width="1.4"/>
+    <g stroke="#38bdf8" stroke-width="1.5">
+      <line x1="984" y1="218" x2="992" y2="238"/><line x1="998" y1="218" x2="1006" y2="238"/>
+      <line x1="1012" y1="218" x2="1020" y2="238"/><line x1="1026" y1="218" x2="1034" y2="238"/>
+      <line x1="1040" y1="218" x2="1048" y2="238"/>
+    </g>
+    <path d="M 990,242 A 44,44 0 0 0 1046,242 L 1018,296 Z" fill="#92400e" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="1018" y="310" fill="#fde047" font-size="9" text-anchor="middle">120:1 BRONZE SECTOR</text>
+
+    <!-- Aerodynamic Load Comparison Box -->
+    <rect x="1086" y="176" width="460" height="136" rx="4" fill="#040e1c" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="1100" y="196" fill="#7dd3fc" font-size="10.5" font-weight="bold">CRANK TORQUE VS. APPROACH IAS (L_cg=3.2ft, CdA=14ft², L_aero=4.5ft):</text>
+    <text x="1100" y="217" fill="#fca5a5" font-size="10" font-weight="bold">• 155.0 mph IAS (Onset):  F_aero = 859.9 lb → τ = 133.9 ft·lb (SNAPS PIN!)</text>
+    <text x="1100" y="236" fill="#fde047" font-size="10" font-weight="bold">• 128.6 mph IAS (Max):    F_aero = 592.0 lb → τ = 110.0 ft·lb (REDLINE)</text>
+    <rect x="1096" y="245" width="440" height="22" rx="2" fill="#064e3b" stroke="#4ade80"/>
+    <text x="1104" y="260" fill="#86efac" font-size="10" font-weight="bold">• 115.0 mph IAS (Safe):   F_aero = 473.4 lb → τ =  99.4 ft·lb (30 TURNS OK)</text>
+    <text x="1100" y="284" fill="#cbd5e1" font-size="9.2">v2.1 Check: Pin only snaps on active crank_delta &gt; 0 while τ &gt; 110.0 ft·lb.</text>
+    <text x="1100" y="300" fill="#a7f3d0" font-size="9.2">Gravity load M_leg·g·L_cg = 900 × 3.20 = 2,880 ft·lb | η·G = 50.4</text>
+
+    <!-- BOTTOM HALF: [H]-[K] EMERGENCY PNEUMATIC EXPANDER-TUBE BRAKE LOOP -->
+    <rect x="812" y="340" width="750" height="212" rx="4" fill="#09223d" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="826" y="360" fill="#86efac" font-size="11.5" font-weight="bold">[H]–[K] SINGLE-SHOT PNEUMATIC EMERGENCY BRAKE SYSTEM [E12] (STA 1.50)</text>
+
+    <!-- [H] 1,500 PSI Steel Air Bottle -->
+    <rect x="826" y="382" width="128" height="148" rx="18" fill="#1e3a5f" stroke="#7dd3fc" stroke-width="2"/>
+    <g stroke="#38bdf8" stroke-width="0.9" opacity="0.6">
+      <line x1="826" y1="414" x2="954" y2="414"/><line x1="826" y1="430" x2="954" y2="430"/>
+      <line x1="826" y1="446" x2="954" y2="446"/><line x1="826" y1="462" x2="954" y2="462"/>
+      <line x1="826" y1="478" x2="954" y2="478"/><line x1="826" y1="494" x2="954" y2="494"/>
+    </g>
+    <text x="890" y="405" fill="#f0f9ff" font-size="10" font-weight="bold" text-anchor="middle">[H] AIR BOTTLE</text>
+    <text x="890" y="445" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">1,500 PSI</text>
+    <text x="890" y="465" fill="#cbd5e1" font-size="9" text-anchor="middle">Wire-Wound Steel</text>
+    <text x="890" y="482" fill="#86efac" font-size="9" text-anchor="middle">Single-Shot</text>
+    <text x="890" y="514" fill="#94a3b8" font-size="8.5" text-anchor="middle">Reserve Air</text>
+
+    <!-- Pipe [H] -> [I] -->
+    <line x1="954" y1="454" x2="990" y2="454" stroke="#7dd3fc" stroke-width="4" marker-end="url(#arrCyan)"/>
+
+    <!-- [I] Metering Regulator + ARM Handle (v2.1) -->
+    <rect x="994" y="376" width="194" height="162" rx="4" fill="#040e1c" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="1091" y="395" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">[I] EMERG_AIR_REG (0-500)</text>
+    <circle cx="1091" cy="434" r="28" fill="#09213c" stroke="#4ade80" stroke-width="1.8"/>
+    <path d="M 1096,407 A 28,28 0 0 1 1118,438" fill="none" stroke="#4ade80" stroke-width="4"/>
+    <line x1="1091" y1="434" x2="1110" y2="418" stroke="#fde047" stroke-width="2.4"/>
+    <text x="1091" y="478" fill="#86efac" font-size="10" font-weight="bold" text-anchor="middle">OPT: 287 PSI (272-366)</text>
+    <rect x="1008" y="486" width="166" height="20" rx="2" fill="#064e3b" stroke="#4ade80"/>
+    <text x="1091" y="500" fill="#f0fdf4" font-size="9.2" font-weight="bold" text-anchor="middle">v2.1: EMERG_AIR_ARM</text>
+    <text x="1091" y="520" fill="#7dd3fc" font-size="8.6" text-anchor="middle">Auto-discharges at TD</text>
+    <text x="1091" y="532" fill="#cbd5e1" font-size="8.4" text-anchor="middle">+ COMMIT_APPROACH btn</text>
+
+    <!-- Pipe [I] -> [J] Shuttle Valve -> [K] Expander Brake -->
+    <line x1="1188" y1="454" x2="1220" y2="454" stroke="#4ade80" stroke-width="4" marker-end="url(#arrGreen)"/>
+    <rect x="1224" y="422" width="76" height="64" rx="4" fill="#0f3459" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="1262" y="446" fill="#7dd3fc" font-size="9.5" font-weight="bold" text-anchor="middle">[J] SHUTTLE</text>
+    <text x="1262" y="460" fill="#cbd5e1" font-size="8.5" text-anchor="middle">VALVE</text>
+    <text x="1262" y="474" fill="#94a3b8" font-size="8" text-anchor="middle">(Isolates Hyd)</text>
+    <line x1="1300" y1="454" x2="1334" y2="454" stroke="#4ade80" stroke-width="4" marker-end="url(#arrGreen)"/>
+
+    <!-- [K] B.F. Goodrich 20-Inch Expander-Tube Brake Cross-Section -->
+    <rect x="1338" y="376" width="212" height="162" rx="4" fill="#040e1c" stroke="#f87171" stroke-width="1.5"/>
+    <text x="1444" y="394" fill="#fca5a5" font-size="10" font-weight="bold" text-anchor="middle">[K] B.F. GOODRICH EXPANDER</text>
+    <!-- Radial Wheel Brake Cutaway -->
+    <circle cx="1444" cy="448" r="46" fill="#1e293b" stroke="#94a3b8" stroke-width="3.5"/>
+    <!-- 36 Friction Blocks Ring -->
+    <circle cx="1444" cy="448" r="37" fill="none" stroke="#fbbf24" stroke-width="6" stroke-dasharray="5,3"/>
+    <!-- Inflatable Neoprene Bladder Tube -->
+    <circle cx="1444" cy="448" r="27" fill="none" stroke="#4ade80" stroke-width="6"/>
+    <!-- Center Axle -->
+    <circle cx="1444" cy="448" r="14" fill="#0f3459" stroke="#7dd3fc" stroke-width="1.5"/>
+    <text x="1444" y="511" fill="#86efac" font-size="9.2" font-weight="bold" text-anchor="middle">36 Blocks × 4.5 in² (16.2 lb/psi)</text>
+    <text x="1444" y="524" fill="#fde047" font-size="8.8" text-anchor="middle">Ice Skid &gt;366.7 | Burst ≥400 psi</text>
+    <text x="1444" y="535" fill="#94a3b8" font-size="8.3" text-anchor="middle">20" Cast-Iron Drum | μ_eff=0.10</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 3 (BOTTOM-LEFT): CRANK SPEED & KUNMING BRAKING ENVELOPES        -->
+  <!-- ===================================================================== -->
+  <g id="envelopes-panel">
+    <rect x="22" y="580" width="760" height="380" fill="#07192e" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="36" y="603" fill="#7dd3fc" font-size="13.5" font-weight="bold">3. GEAR CRANK AIRSPEED CORRIDOR &amp; KUNMING ICY RUNWAY BRAKING ENVELOPE</text>
+
+    <!-- CHART A: APPROACH AIRSPEED & SHEAR-PIN CORRIDOR (75 to 165 mph) -->
+    <text x="48" y="628" fill="#fde047" font-size="11" font-weight="bold">A. MANUAL GEAR CRANK AIRSPEED CORRIDOR (40° FLAPS DEPLOYED FIRST):</text>
+    <!-- <85 mph Flap Stall Red -->
+    <rect x="52" y="640" width="106" height="46" fill="#7f1d1d" fill-opacity="0.78" stroke="#f87171" stroke-width="1.5"/>
+    <text x="105" y="660" fill="#fecaca" font-size="9.5" font-weight="bold" text-anchor="middle">40° STALL</text>
+    <text x="105" y="674" fill="#fca5a5" font-size="8.5" text-anchor="middle">≤85.0 mph (3s)</text>
+    <!-- 85-105.8 mph Clean Stall Warning / Safe Only With Flaps -->
+    <rect x="158" y="640" width="144" height="46" fill="#064e3b" fill-opacity="0.55" stroke="#4ade80" stroke-width="1.4"/>
+    <text x="230" y="659" fill="#86efac" font-size="9.2" font-weight="bold" text-anchor="middle">SAFE W/ 40° FLAPS</text>
+    <text x="230" y="673" fill="#fde047" font-size="8.5" text-anchor="middle">(Clean Stall 105.8!)</text>
+    <!-- 105.8-128.6 mph Clean/Flap Universal Safe Crank Band -->
+    <rect x="302" y="640" width="160" height="46" fill="#064e3b" fill-opacity="0.88" stroke="#4ade80" stroke-width="2"/>
+    <text x="382" y="659" fill="#f0fdf4" font-size="9.8" font-weight="bold" text-anchor="middle">SAFE CRANK BAND</text>
+    <text x="382" y="674" fill="#a7f3d0" font-size="8.8" text-anchor="middle">105.8–128.6 mph</text>
+    <!-- >128.6 mph Shear Pin Snap Red -->
+    <rect x="462" y="640" width="290" height="46" fill="#7f1d1d" fill-opacity="0.72" stroke="#f87171" stroke-width="1.6"/>
+    <text x="607" y="660" fill="#fecaca" font-size="10" font-weight="bold" text-anchor="middle">BRASS SHEAR PIN SNAP ZONE (&gt; 110.0 ft·lb)</text>
+    <text x="607" y="675" fill="#fca5a5" font-size="8.8" text-anchor="middle">Onset 155.0 mph = 133.9 ft·lb → Instant Belly Crash Risk!</text>
+
+    <!-- Optimal 115 mph Marker (x=366) -->
+    <line x1="366" y1="636" x2="366" y2="712" stroke="#4ade80" stroke-width="2.2"/>
+    <circle cx="366" cy="663" r="5" fill="#4ade80" filter="url(#glowGreen)"/>
+    <text x="366" y="727" fill="#86efac" font-size="10.2" font-weight="bold" text-anchor="middle">SLOW 155 → 115.0 MPH IAS: τ_crank = 99.4 ft·lb ≤ 110.0 (30 TURNS SAFE)</text>
+    <g fill="#cbd5e1" font-size="9.2" text-anchor="middle">
+      <text x="158" y="701">85.0</text><text x="302" y="701" fill="#fde047">105.8</text>
+      <text x="462" y="701" fill="#f87171" font-weight="bold">128.6 MAX</text><text x="680" y="701">155.0 ONSET</text>
+    </g>
+
+    <!-- CHART B: KUNMING ICY RUNWAY BRAKING PRESSURE (200 to 440 psi) -->
+    <text x="48" y="766" fill="#7dd3fc" font-size="11" font-weight="bold">B. KUNMING 3,700 FT ICY BRAKING PRESSURE P_air (40° FLAPS @ 95.0 MPH TD):</text>
+    <!-- <271.8 psi Ravine Overrun Red -->
+    <rect x="52" y="778" width="186" height="48" fill="#7f1d1d" fill-opacity="0.75" stroke="#f87171" stroke-width="1.5"/>
+    <text x="145" y="798" fill="#fecaca" font-size="10" font-weight="bold" text-anchor="middle">RAVINE OVERRUN</text>
+    <text x="145" y="814" fill="#fca5a5" font-size="8.8" text-anchor="middle">&lt;271.8 psi (d &gt; 3,700 ft)</text>
+    <!-- 271.8-366.7 psi Safe Stop Green -->
+    <rect x="238" y="778" width="248" height="48" fill="#064e3b" fill-opacity="0.88" stroke="#4ade80" stroke-width="2"/>
+    <text x="362" y="798" fill="#86efac" font-size="10.5" font-weight="bold" text-anchor="middle">SAFE KUNMING STOP BAND</text>
+    <text x="362" y="814" fill="#d1fae5" font-size="9" text-anchor="middle">271.8 – 366.7 psi (272–366 stepped)</text>
+    <!-- 366.7-400.0 psi Ice Skid Amber -->
+    <rect x="486" y="778" width="94" height="48" fill="#78350f" fill-opacity="0.75" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="533" y="798" fill="#fde047" font-size="9.5" font-weight="bold" text-anchor="middle">ICE SKID</text>
+    <text x="533" y="814" fill="#fef08a" font-size="8.5" text-anchor="middle">&gt;5,940 lb</text>
+    <!-- >=400 psi Expander Burst Red -->
+    <rect x="580" y="778" width="172" height="48" fill="#7f1d1d" fill-opacity="0.88" stroke="#f87171" stroke-width="1.8"/>
+    <text x="666" y="798" fill="#fecaca" font-size="10" font-weight="bold" text-anchor="middle">NEOPRENE BLOWOUT</text>
+    <text x="666" y="814" fill="#fca5a5" font-size="8.8" text-anchor="middle">≥400.0 psi (Burst!)</text>
+
+    <!-- Optimal 287.3 psi Marker (x=280) & Clean-Flaps Trap 398.3 psi (x=574) -->
+    <line x1="280" y1="774" x2="280" y2="854" stroke="#4ade80" stroke-width="2.4"/>
+    <circle cx="280" cy="802" r="5.5" fill="#4ade80" filter="url(#glowGreen)"/>
+    <text x="280" y="869" fill="#86efac" font-size="10.2" font-weight="bold" text-anchor="middle">OPT: 287 PSI (3,500 FT STOP | +200 FT BUFFER)</text>
+    <line x1="574" y1="826" x2="574" y2="852" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3,2"/>
+    <text x="615" y="869" fill="#fde047" font-size="9.2" font-weight="bold" text-anchor="middle">0° Flap Trap: 398.3 psi (Skids!)</text>
+
+    <g fill="#cbd5e1" font-size="9.2" text-anchor="middle">
+      <text x="238" y="840" fill="#4ade80" font-weight="bold">271.8</text>
+      <text x="486" y="840" fill="#fbbf24" font-weight="bold">366.7</text>
+      <text x="580" y="840" fill="#f87171" font-weight="bold">400.0</text>
+    </g>
+
+    <!-- Runway Profile Strip -->
+    <rect x="42" y="886" width="720" height="60" rx="4" fill="#09213c" stroke="#1e4d7a"/>
+    <text x="56" y="905" fill="#7dd3fc" font-size="10.2" font-weight="bold">KUNMING WUJIABA AIRFIELD (ELEV 6,200 FT | TOTAL 4,200 FT | μ_ice = 0.11):</text>
+    <rect x="56" y="914" width="84" height="22" fill="#1e3a5f" stroke="#7dd3fc"/>
+    <text x="98" y="929" fill="#bae6fd" font-size="9" text-anchor="middle">500ft FLOAT</text>
+    <rect x="140" y="914" width="540" height="22" fill="#064e3b" stroke="#4ade80"/>
+    <text x="410" y="929" fill="#86efac" font-size="9.5" font-weight="bold" text-anchor="middle">3,500 FT STOPPING ROLL @ 287 PSI (F_brake = 4,649 lb ≤ 5,940 lb ice limit)</text>
+    <rect x="680" y="914" width="72" height="22" fill="#7f1d1d" stroke="#f87171"/>
+    <text x="716" y="929" fill="#fecaca" font-size="8.5" text-anchor="middle">200ft BUF</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 4 (BOTTOM-RIGHT): EQUATIONS, 113s WORKFLOW & v2.1 LOSS MATRIX   -->
+  <!-- ===================================================================== -->
+  <g id="math-timeline-panel">
+    <rect x="796" y="580" width="782" height="380" fill="#07192e" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="810" y="603" fill="#7dd3fc" font-size="13.5" font-weight="bold">4. GOVERNING EQUATIONS, 113s WORKFLOW TIMELINE &amp; v2.1 LOSS MATRIX</text>
+
+    <!-- Governing Equations Box -->
+    <rect x="812" y="616" width="750" height="124" rx="4" fill="#040e1c" stroke="#1e4d7a" stroke-width="1.2"/>
+    <text x="824" y="636" fill="#fde047" font-size="11" font-weight="bold">CORE EQUATIONS (BOYLE BLOWDOWN, WORM TORQUE &amp; KINETIC BRAKING WORK):</text>
+    <text x="824" y="656" fill="#e0f2fe" font-size="10.8">1) V_usable = 523.60·((P_sys - 500) / P_sys)·(350 / 500)   |   N_wobble = ⌈(240 - V_u) / 1.5⌉</text>
+    <text x="824" y="675" fill="#e0f2fe" font-size="10.8">2) CLmax(δ) = 1.80 + 0.99·(δ/40°)   |   V_td = 115 - 20·(δ/40°)   (115 → 95 mph)</text>
+    <text x="824" y="694" fill="#e0f2fe" font-size="10.8">3) τ_crank = [900·3.2 + 0.5·ρ₀·V²·14.0·4.5] / (0.42·120) ≤ 110.0 ft·lb   (N = 30 turns)</text>
+    <text x="824" y="713" fill="#86efac" font-size="10.8">4) E_k = 0.5·(54,000/32.174)·V_td² = 36·0.10·(P_air·4.50)·d_stop   (F_b ≤ 0.11·54,000)</text>
+    <text x="824" y="732" fill="#7dd3fc" font-size="9.8">Optimal Numbers: 820 psi → 143.03 in³ + 65 strokes → 40° | 115 mph → 99.4 ft·lb | 287 psi → 3,500 ft</text>
+
+    <!-- Verified 113-Second Workflow Timeline (< 240s Approach) -->
+    <rect x="812" y="750" width="750" height="90" rx="4" fill="#062822" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="824" y="769" fill="#86efac" font-size="11.2" font-weight="bold">VERIFIED WINNING WORKFLOW (113.0 s TOTAL | +COMMIT_APPROACH FAST-FORWARD):</text>
+
+    <rect x="824" y="778" width="166" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="907" y="795" fill="#f0fdf4" font-size="9.8" font-weight="bold" text-anchor="middle">STEP 1 (t=0→12s)</text>
+    <text x="907" y="809" fill="#fde047" font-size="9.2" text-anchor="middle">Sprint E07 (L3)</text>
+    <text x="907" y="822" fill="#a7f3d0" font-size="8.6" text-anchor="middle">Shut HYD_ISO_3 (820)</text>
+
+    <line x1="990" y1="803" x2="1008" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1012" y="778" width="174" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1099" y="795" fill="#f0fdf4" font-size="9.8" font-weight="bold" text-anchor="middle">STEP 2 (t=24→59s)</text>
+    <text x="1099" y="809" fill="#fde047" font-size="9.2" text-anchor="middle">E12: IAS→115, 40°</text>
+    <text x="1099" y="822" fill="#a7f3d0" font-size="8.6" text-anchor="middle">Pump 65 Wobbles</text>
+
+    <line x1="1186" y1="803" x2="1204" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1208" y="778" width="166" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1291" y="795" fill="#f0fdf4" font-size="9.8" font-weight="bold" text-anchor="middle">STEP 3 (t=71→101s)</text>
+    <text x="1291" y="809" fill="#fde047" font-size="9.2" text-anchor="middle">E07: Crank 30 Turns</text>
+    <text x="1291" y="822" fill="#a7f3d0" font-size="8.6" text-anchor="middle">99.4 ft·lb → 3-Green</text>
+
+    <line x1="1374" y1="803" x2="1392" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1396" y="778" width="156" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1474" y="795" fill="#f0fdf4" font-size="9.8" font-weight="bold" text-anchor="middle">STEP 4 (t=113s)</text>
+    <text x="1474" y="809" fill="#fde047" font-size="9.2" text-anchor="middle">E12: 287 psi + ARM</text>
+    <text x="1474" y="822" fill="#a7f3d0" font-size="8.6" text-anchor="middle">COMMIT_APPROACH!</text>
+
+    <!-- All 7 v2.1 Loss Conditions -->
+    <rect x="812" y="850" width="750" height="98" rx="4" fill="#2c0b12" stroke="#f87171" stroke-width="1.3"/>
+    <text x="824" y="870" fill="#fca5a5" font-size="11.2" font-weight="bold">7 LOSS CONDITIONS &amp; DWELL PROTECTIONS (v2.1-PRODUCTION — ZERO SOFT-LOCKS):</text>
+    <text x="824" y="889" fill="#fecaca" font-size="9.8">• APPROACH STALL (3.0s dwell): IAS ≤ dynamic stall (105.8 clean → 85.0 @ 40° flaps)</text>
+    <text x="824" y="906" fill="#fecaca" font-size="9.8">• SHEAR PIN SNAP / BELLY CRASH: Cranking &gt;128.6 mph (&gt;110 ft·lb) OR TD with gear unlocked</text>
+    <text x="824" y="923" fill="#fecaca" font-size="9.8">• NO-BRAKE OVERRUN (4.0s dwell): Touchdown without EMERG_AIR_ARM engaged</text>
+    <text x="824" y="940" fill="#fde047" font-size="9.8" font-weight="bold">• BRAKE FIRE ERRORS: &lt;271.8 psi Ravine Overrun | &gt;366.7 psi Ice Skid | ≥400.0 psi Tube Burst</text>
+  </g>
+</svg>

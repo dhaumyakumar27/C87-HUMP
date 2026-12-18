@@ -1,5 +1,11 @@
-// C-87 Liberator Express: Complete Responsive HTML5 Web Entry Point
-// 1-to-1 port of game/main.cpp: Intro -> Explore -> Door Lock -> BlackBox LPP -> 10 Portals + 10 Blueprints + 6 Crew Problems + 5-Min Scrub Bar
+// =====================================================================================
+// # C-87 LIBERATOR EXPRESS ("THE HUMP") — RESPONSIVE WEB ENGINE (web/src/main.js)
+//   Flow: 21:9 Typewriter Intro -> Cockpit Door Lock -> Black Box LPP -> 10 C-87 Portals
+//   Features:
+//     - All 10 real C-87 emergencies (F01..F10) solved in any order or simultaneously
+//     - Stored independent 5-min timers per level -> Crew fetches F01..F10 SVG blueprints
+//     - Autonomous crew repair + 5-min cockpit door breach + clean HUD & 5-min scrub bar
+// =====================================================================================
 
 import { drawPixelText, strokeRect, drawLine, rgba } from './font.js';
 import { RetroSoundBank } from './audio.js';
@@ -9,32 +15,30 @@ import { CaptainController } from './captain.js';
 import { SoldierCrowd, DoorBreakStage, DOOR_SAFE_CAPTAIN_X } from './soldiers.js';
 import { CockpitDoorLockUI, DoorLockStatus } from './door_lock.js';
 import { BlackBoxLppUI, BlackBoxLppStatus } from './blackbox_lpp.js';
-import { CrewProblemsUI, HeaterThermalState, SolveOutcome } from './crew_problems.js';
-import { ProblemPortalDispatcher, BlueprintPortalDispatcher, PortalStatus, BlueprintStatus } from './portals.js';
+import { ProblemPortalDispatcher, BlueprintPortalDispatcher, PortalStatus, BlueprintStatus, drawWorldEquipmentRig } from './portals.js';
 
+// === MODAL & LOG REGISTRY ===
 const ModalMode = {
   NONE: 'NONE',
   DOOR_LOCK_MECHANISM: 'DOOR_LOCK_MECHANISM',
   BLACKBOX_LPP: 'BLACKBOX_LPP',
   BLACKBOX_LOG: 'BLACKBOX_LOG',
-  INTERACT_PUZZLE: 'INTERACT_PUZZLE',
   PORTAL_BLOCK: 'PORTAL_BLOCK',
   BLUEPRINT_PORTAL: 'BLUEPRINT_PORTAL',
   MISSION_RESULT: 'MISSION_RESULT',
-  THERMAL_FREEZE_PAUSE: 'THERMAL_FREEZE_PAUSE',
 };
 
 const BLACKBOX_ERRORS = [
-  { code: 'ERR-01', system: 'HOIST CABLE WINCH', detail: 'JAMMED 3:1 SPUR GEAR PAWL & TENSION DRUM' },
-  { code: 'ERR-02', system: 'HYDRAULIC 1050 PSI TWR', detail: 'ACCUMULATOR SPHERES LOW - REOPEN BYPASS' },
-  { code: 'ERR-03', system: '800A DC / 400HZ BUS', detail: 'SWITCHGEAR TRIPPED - CARBON PILE UNBALANCED' },
-  { code: 'ERR-04', system: 'MARENG FUEL MANIFOLD', detail: 'CELL 4 VAPOR LOCK - 4-VALVE CROSSFEED STUCK' },
-  { code: 'ERR-05', system: 'R-1830 & B-22 TURBO', detail: 'EXHAUST WASTEGATE & SCINTILLA MAGS OFF SYNC' },
-  { code: 'ERR-06', system: 'SCR-717 WALL RADAR', detail: 'GREEN PPI DOME UNSYNCED - MAGNETRON T/R OFF' },
-  { code: 'ERR-07', system: 'AN/APN-4 & C-1 GYRO', detail: 'HYPERBOLIC TRACE DRIFT - YAW SERVO OPEN' },
-  { code: 'ERR-08', system: 'TYPE G-1 O2 RACK', detail: 'A-12 REGULATOR FROST LEAK - PRESSURE AT 180' },
-  { code: 'ERR-09', system: 'SOUTH WIND HEATER', detail: 'RAW AVGAS POOLING - 15 INHG SMOKE PURGE REQ' },
-  { code: 'ERR-10', system: 'PITOT & SCS-51 ILS', detail: 'NOSE PROBE ICED - 90/150HZ CROSSHAIR OFF' },
+  { code: 'F01', system: 'CG TRIM / XFEED MANIFOLD', detail: '2500 LB CARGO SHIFT (35.06% MAC) [E12/E06/E02]' },
+  { code: 'F02', system: 'R-1830 & B-22 TURBO', detail: 'WASTEGATE SLAMMED 0 DEG: 24,500 RPM [E05/E12]' },
+  { code: 'F03', system: 'HYDRAULIC 1050 PSI TWR', detail: 'ENG #3 LOST - GEAR CRANK & AIR BRAKE [E07/E12/E01]' },
+  { code: 'F04', system: 'SW 906 HEATER & G-1 O2', detail: 'CO LEAK 1,600 PPM & BANK A BLEED [E12/E09/E13]' },
+  { code: 'F05', system: 'HOMELITE APU & 400HZ BUS', detail: 'GENERATORS OFFLINE: 148A ON BATT [E08/E12]' },
+  { code: 'F06', system: 'MARENG BILGE & VENT', detail: 'AVGAS VAPOR 0.875% LEL & VAPOR LOCK [E10/E06/E03/E12]' },
+  { code: 'F07', system: 'PITOT & DE-ICE BOOTS', detail: 'PITOT FROZEN 202 MPH / 0.5" WING ICE [E12/E04/E13]' },
+  { code: 'F08', system: 'ENG #1 23E50 FEATHER', detail: 'WINDMILLING DRAG AT 150 FT AGL [E11/E12]' },
+  { code: 'F09', system: 'SCR-718 & AN/APN-4B NAV', detail: '-48 C ALTIMETER ERROR & RIDGE 6:00 [E10/E12]' },
+  { code: 'F10', system: 'TYPE C-1 AFCE & CLUTCH', detail: 'NOSE 12 DEG DOWN RUNAWAY TO VNE 300 [E10/E11/E01]' },
 ];
 
 const FIVE_MIN_SECS = 300.0;
@@ -76,6 +80,8 @@ class InputManager {
     this.mouse = { x: 640, y: 360 };
     this.mouseDown = false;
     this.mouseClicked = false;
+    this.wheel = 0;
+    this._wheelNext = 0;
     this._onUnlock = null;
 
     window.addEventListener('keydown', (e) => {
@@ -125,6 +131,11 @@ class InputManager {
     window.addEventListener('pointerup', () => {
       this.mouseDown = false;
     });
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      this._wheelNext += e.deltaY < 0 ? 1 : -1;
+    }, { passive: false });
   }
 
   isDown(code) { return this.down.has(code); }
@@ -132,6 +143,8 @@ class InputManager {
   endFrame() {
     this.pressed.clear();
     this.mouseClicked = false;
+    this.wheel = this._wheelNext;
+    this._wheelNext = 0;
   }
 }
 
@@ -157,18 +170,6 @@ async function loadAllAssets(onProgress) {
     doorLockWall: 'assets/door_lock_wall.png',
     blackboxLppPanel: 'assets/blackbox_lpp_panel.png',
     blackboxWall: 'assets/blackbox_wall.png',
-    p1JumperPanel: 'assets/p1_jumper_panel.png',
-    p1JumperWall: 'assets/p1_jumper_wall.png',
-    p2CargoCgPanel: 'assets/p2_cargo_cg_panel.png',
-    p2CargoCgWall: 'assets/p2_cargo_cg_wall.png',
-    p3HullCrackBg: 'assets/p3_hull_crack_bg.png',
-    p3CrackWall: 'assets/p3_crack_wall.png',
-    p4FlareTorchBg: 'assets/p4_flare_torch_bg.png',
-    p4TorchWall: 'assets/p4_torch_wall.png',
-    p5FuelCgPanel: 'assets/p5_fuel_cg_panel.png',
-    p5FuelCgWall: 'assets/p5_fuel_cg_wall.png',
-    p6HeaterPanel: 'assets/p6_heater_panel.png',
-    p6HeaterWall: 'assets/p6_heater_wall.png',
   };
 
   const keys = Object.keys(imageManifest);
@@ -207,6 +208,11 @@ function resolveTimeScrubTarget(map, cap, soldiers, portal, repairedIds, panelsR
     const pn = parseInt(cap.nearbyStation.prop('problem_num', '0'), 10);
     if (pn >= 1 && pn <= 10 && !repairedIds.has(cap.nearbyStation.name)) activeIdx = pn - 1;
   }
+  if (activeIdx < 0 && portal && typeof portal.phaseOf === 'function') {
+    for (let pn = 1; pn <= 10; pn++) {
+      if (portal.phaseOf(pn) === 'ACTIVE') { activeIdx = pn - 1; break; }
+    }
+  }
   if (activeIdx < 0) {
     let bestPn = 999;
     const eqG = map.findGroup('Equipment_Inspect');
@@ -224,12 +230,12 @@ function resolveTimeScrubTarget(map, cap, soldiers, portal, repairedIds, panelsR
   if (activeIdx < 0) activeIdx = 0;
   return {
     levelMode: activeIdx,
-    tag: `EQ${String(activeIdx + 1).padStart(2, '0')} 5M`,
+    tag: `F${String(activeIdx + 1).padStart(2, '0')} 5M`,
     elapsedSec: Math.max(0, Math.min(300, equipSpentSec[activeIdx])),
   };
 }
 
-function applyTimeScrub(newLevelSec, map, cap, soldiers, thermal, portal, repairedIds, panelsRevealed, stateObj) {
+function applyTimeScrub(newLevelSec, map, cap, soldiers, portal, repairedIds, panelsRevealed, stateObj) {
   newLevelSec = Math.max(0, Math.min(300, newLevelSec));
   const ctx = resolveTimeScrubTarget(map, cap, soldiers, portal, repairedIds, panelsRevealed, stateObj.preBlackboxTimer, stateObj.equipSpentSec);
   const deltaSec = newLevelSec - ctx.elapsedSec;
@@ -265,18 +271,11 @@ function applyTimeScrub(newLevelSec, map, cap, soldiers, thermal, portal, repair
   }
 
   if (deltaSec > 0) {
-    let rem = deltaSec;
-    while (rem > 0.01) {
-      const st = Math.min(2, rem);
-      thermal.stepWorldThermal(st, panelsRevealed);
-      rem -= st;
-    }
     for (const s of soldiers.soldiers) {
-      s.helpAskCooldown = Math.max(0, s.helpAskCooldown - deltaSec);
       if (s.task === 'WORK_REPAIR' && s.assignedFailIdx >= 0 && s.assignedFailIdx < soldiers.failures.length) {
         const f = soldiers.failures[s.assignedFailIdx];
         if (f.helpOwner < 0 && f.progress < 100) {
-          f.progress = Math.min(100, f.progress + deltaSec * (0.28 * s.personalSpeedMult));
+          f.progress = Math.min(100, f.progress + deltaSec * (0.45 * s.personalSpeedMult));
         }
       }
     }
@@ -324,7 +323,7 @@ async function boot() {
   canvas.focus();
 
   const audio = new RetroSoundBank();
-  audio.initMedia('assets/war.mp3', 'assets/intro/intro_audio.ogg');
+  audio.initMedia('assets/war.mp3', null);
 
   const input = new InputManager(canvas);
   input._onUnlock = () => audio.unlock();
@@ -338,8 +337,6 @@ async function boot() {
   const soldiers = new SoldierCrowd(assets.soldierSheet);
   const doorLock = new CockpitDoorLockUI(assets);
   const bbLpp = new BlackBoxLppUI(assets);
-  const crewProblems = new CrewProblemsUI(assets);
-  const thermal = new HeaterThermalState();
   const portal = new ProblemPortalDispatcher();
   const bpPortal = new BlueprintPortalDispatcher();
 
@@ -365,7 +362,6 @@ async function boot() {
   let equipBpUnlocked = new Array(10).fill(false);
   let returnToProblemPortal = false;
   let shakeTimer = 0;
-  let thermalPauseExitTimer = 0;
   let zoomTargetX = 0;
   let zoomTargetY = 0;
   let modalFocusTimer = 0;
@@ -386,11 +382,9 @@ async function boot() {
     gState.equipBpDispatched.fill(false);
     equipBpUnlocked.fill(false);
     returnToProblemPortal = false;
-    thermal.reset();
     doorLock.reset();
     bbLpp.reset();
-    crewProblems.close();
-    portal.close();
+    portal.resetAll();
     bpPortal.close();
     scrubDragging = false;
     zoomedIn = false;
@@ -455,8 +449,9 @@ async function boot() {
 
     drawIceStormWind(ctx, viewRect, uiTime);
     map.drawLayerRange(ctx, 0, 5, viewRect);
-    soldiers.drawFailureFX(ctx, assets.tileset, uiTime, panelsRevealed, thermal);
+    soldiers.drawFailureFX(ctx, assets.tileset, uiTime, panelsRevealed, null);
 
+    // === RENDER 10 C-87 HARDWARE STATIONS ON MAP (F01..F10 + BLACK BOX) ===
     const eqGroup = map.findGroup('Equipment_Inspect');
     if (eqGroup) {
       for (const eq of eqGroup.objects) {
@@ -475,18 +470,18 @@ async function boot() {
         if (isBlackbox) {
           const bc = done ? rgba(88, 214, 141, 180) : rgba(255, 204, 84, Math.floor(140 + 110 * pulse));
           strokeRect(ctx, gfxRect.x, gfxRect.y, gfxRect.w, gfxRect.h, isNear ? 3.5 : 2.5, bc);
-        } else if (done) {
-          strokeRect(ctx, gfxRect.x, gfxRect.y, gfxRect.w, gfxRect.h, 2, rgba(84, 224, 134, 175));
         } else {
-          const blueBorder = isNear ? rgba(122, 226, 255, 240) : rgba(54, 182, 238, 185);
-          strokeRect(ctx, gfxRect.x, gfxRect.y, gfxRect.w, gfxRect.h, isNear ? 2.5 : 2, blueBorder);
+          drawWorldEquipmentRig(ctx, eq, done, isNear, uiTime);
+          const pn = parseInt(eq.prop('problem_num', '0'), 10);
+          if (!done && portal.phaseOf(pn) === 'ACTIVE') {
+            strokeRect(ctx, gfxRect.x - 2, gfxRect.y - 2, gfxRect.w + 4, gfxRect.h + 4, 2, rgba(250, 214, 86, 220));
+          }
         }
       }
     }
 
     bbLpp.drawWorldWallUnit(ctx, panelsRevealed, uiTime);
     doorLock.drawWorldWallUnit(ctx, captain.cockpitDoorUnlocked, uiTime);
-    // Crew 6 small problems removed; only 10 core equipment errors are active.
     soldiers.draw(ctx, captain);
 
     if (!captain.cockpitDoorUnlocked) {
@@ -587,30 +582,23 @@ async function boot() {
 
     drawPixelText(ctx, errStr, cx, hudY + 12, errSolved >= 10 ? { r: 104, g: 238, b: 146 } : { r: 234, g: 242, b: 228 }, 2);
 
-    if (thermal.engaged || thermal.fuelDepletedFreeze) {
-      let thStr = '';
-      if (thermal.fuelDepletedFreeze) thStr = `FREEZING! ${Math.round(thermal.cabinTempC)}C`;
-      else {
-        const rm = Math.floor(thermal.fuelSecRemaining / 60), rs = Math.floor(thermal.fuelSecRemaining) % 60;
-        thStr = `HEAT ${Math.round(thermal.cabinTempC)}C ${String(rm).padStart(2, '0')}:${String(rs).padStart(2, '0')}`;
+    // === TOP-RIGHT RUNNING EMERGENCIES MONITOR (SIMULTANEOUS F01..F10 TRACKER) ===
+    if (panelsRevealed && modalMode === ModalMode.NONE) {
+      const running = [];
+      for (let i = 1; i <= 10; i++) {
+        const ph = portal.phaseOf(i);
+        if (ph === 'ACTIVE') running.push({ num: i, code: `F${String(i).padStart(2, '0')}`, sec: gState.equipSpentSec[i - 1] });
       }
-      const hx = hudX + totalW + 10;
-      const hw = thStr.length * 5 + 22;
-      const thCol = thermal.fuelDepletedFreeze ? { r: 118, g: 212, b: 255 }
-        : (thermal.safeEndurance ? { r: 104, g: 238, b: 146 } : { r: 255, g: 168, b: 72 });
-      ctx.fillStyle = rgba(10, 14, 20, 222); ctx.fillRect(hx, hudY, hw, 34);
-      strokeRect(ctx, hx, hudY, hw, 34, 1, rgba(thCol.r, thCol.g, thCol.b, 255));
-      drawPixelText(ctx, thStr, hx + 10, hudY + 12, thCol, 1);
-    }
-
-    if (thermal.frostAlpha() > 0.01) {
-      const fa = Math.floor(thermal.frostAlpha() * 145);
-      ctx.fillStyle = rgba(140, 214, 255, fa);
-      ctx.fillRect(0, 0, 1280, 46); ctx.fillRect(0, 674, 1280, 46);
-      ctx.fillRect(0, 0, 46, 720); ctx.fillRect(1234, 0, 46, 720);
-      if ((uiTime % 0.8) < 0.55) {
-        drawPixelText(ctx, 'CRITICAL THERMAL ALERT: HEATER EXHAUSTED - LOWER HEAT OR FINISH NOW!',
-          250, 24, { r: 168, g: 232, b: 255 }, 2);
+      if (running.length) {
+        const mw = 236, mh = 26 + running.length * 20, mx = 1280 - mw - 14, my = 12;
+        ctx.fillStyle = rgba(10, 14, 20, 220); ctx.fillRect(mx, my, mw, mh);
+        strokeRect(ctx, mx, my, mw, mh, 1.5, rgba(250, 214, 86, 210));
+        drawPixelText(ctx, `ACTIVE LEVELS (${running.length})`, mx + 10, my + 6, { r: 250, g: 214, b: 86 }, 1);
+        running.forEach((r, idx) => {
+          const yy = my + 24 + idx * 20;
+          drawPixelText(ctx, `${r.code} RUNNING`, mx + 10, yy, { r: 230, g: 242, b: 228 }, 1);
+          drawPixelText(ctx, formatMMSS(r.sec), mx + mw - 52, yy, r.sec >= FIVE_MIN_SECS ? { r: 104, g: 238, b: 146 } : { r: 255, g: 214, b: 120 }, 1);
+        });
       }
     }
 
@@ -651,11 +639,9 @@ async function boot() {
       strokeRect(ctx, knobX - 4, tr.y - 5, 8, tr.h + 10, 1, rgba(16, 22, 26, 255));
     }
 
-    // --- CONTEXTUAL INTERACTIVE PROMPTS ---
+    // === CONTEXTUAL INTERACTIVE PROMPTS ===
     if (modalMode === ModalMode.NONE) {
       let prompt = '';
-      const seekingIdx = soldiers.seekingSoldierIndex();
-      const nearbyAssistIdx = panelsRevealed ? soldiers.nearbyAssistedFailureForCaptain(captain) : -1;
       const bp = panelsRevealed ? soldiers.nearbyDeliveredBlueprint(captain) : { found: false };
 
       if (soldiers.doorBreakStage === DoorBreakStage.TELL_STEP_BACK && !captain.cockpitDoorUnlocked) {
@@ -664,13 +650,6 @@ async function boot() {
           : 'HOLD CLEAR - ALL 3 CREWMEN BREAKING DOOR NOW!';
       } else if (bp.found) {
         prompt = 'CREW: CAPTAIN, HAVE A LOOK!  [TAB] OPEN BLUEPRINT';
-      } else if (seekingIdx >= 0 && soldiers.anySeekingCloseToCaptain(captain)) {
-        prompt = '[TAB] ACCEPT    |    [BACKSPACE] REJECT';
-      } else if (nearbyAssistIdx >= 0) {
-        prompt = `PRESS [ENTER] TO SOLVE WITH CREW: ${soldiers.failures[nearbyAssistIdx].label}`;
-      } else if (panelsRevealed && thermal.engaged && !thermal.safeEndurance && !thermal.fuelDepletedFreeze &&
-        Math.abs(captain.x - 2144) <= 56 && Math.abs(captain.y - 928) <= 32) {
-        prompt = 'HEATER OVERDRIVE ACTIVE! PRESS [ENTER] TO LOWER TEMP FOR >=30M';
       } else if (captain.nearLockedDoor && !captain.cockpitDoorUnlocked) {
         prompt = 'HYDRAULIC DOOR LOCK // PRESS [ENTER] TO CRANK & UNLOCK';
       } else if (captain.nearbyStation && captain.nearbyStation.name === 'EQ_BLACKBOX') {
@@ -694,15 +673,6 @@ async function boot() {
         strokeRect(ctx, px, 616, pw, 38, 1.5, bp.found ? rgba(110, 212, 255, 255) : rgba(244, 198, 78, 255));
         drawPixelText(ctx, prompt, px + 14, 628, bp.found ? { r: 210, g: 245, b: 255 } : { r: 255, g: 236, b: 150 }, 2);
       }
-    } else if (modalMode === ModalMode.THERMAL_FREEZE_PAUSE) {
-      ctx.fillStyle = rgba(12, 24, 38, 215); ctx.fillRect(0, 0, 1280, 720);
-      const mx = 190, my = 195, mw = 900, mh = 300;
-      ctx.fillStyle = rgba(12, 20, 30, 248); ctx.fillRect(mx, my, mw, mh);
-      strokeRect(ctx, mx, my, mw, mh, 3, rgba(124, 218, 255, 255));
-      drawPixelText(ctx, 'CABIN FROZEN // GAME PAUSED - THERMAL SHUTDOWN', mx + 34, my + 34, { r: 148, g: 226, b: 255 }, 2);
-      drawPixelText(ctx, 'HEATER POWER EXHAUSTED BEFORE REPAIRS FINISHED!', mx + 34, my + 90, { r: 255, g: 168, b: 92 }, 2);
-      drawPixelText(ctx, 'TIP: SET A CHILLER DISCOMFORT TEMP (10-16 C) FOR >=30 MIN BATTERY!', mx + 34, my + 136, { r: 216, g: 236, b: 248 }, 1);
-      drawPixelText(ctx, `RETURNING TO START IN ${Math.max(0, Math.ceil(thermalPauseExitTimer))}S   [ENTER] RESTART NOW`, mx + 34, my + 228, { r: 255, g: 236, b: 150 }, 2);
     } else if (modalMode === ModalMode.MISSION_RESULT) {
       const won = errSolved >= 10;
       ctx.fillStyle = rgba(6, 10, 14, 185); ctx.fillRect(0, 0, 1280, 720);
@@ -760,7 +730,7 @@ async function boot() {
     } else {
       audio.updateBgm(0.14);
       if (input.justPressed('F1')) showDebug = !showDebug;
-      if (input.justPressed('KeyZ') && ![ModalMode.INTERACT_PUZZLE, ModalMode.DOOR_LOCK_MECHANISM, ModalMode.BLACKBOX_LPP,
+      if (input.justPressed('KeyZ') && ![ModalMode.DOOR_LOCK_MECHANISM, ModalMode.BLACKBOX_LPP,
       ModalMode.PORTAL_BLOCK, ModalMode.BLUEPRINT_PORTAL].includes(modalMode)) {
         zoomedIn = !zoomedIn;
       }
@@ -783,7 +753,7 @@ async function boot() {
         }
         if (scrubDragging && input.mouseDown) {
           const frac = Math.max(0, Math.min(1, (mp.x - tr.x) / tr.w));
-          applyTimeScrub(frac * 300, map, captain, soldiers, thermal, portal, repairedIds, panelsRevealed, gState);
+          applyTimeScrub(frac * 300, map, captain, soldiers, portal, repairedIds, panelsRevealed, gState);
         } else if (!input.mouseDown) {
           scrubDragging = false;
         }
@@ -795,48 +765,42 @@ async function boot() {
         gState.preBlackboxTimer = Math.min(300, gState.preBlackboxTimer + dt);
       }
 
-      if (modalMode === ModalMode.THERMAL_FREEZE_PAUSE) {
-        thermalPauseExitTimer -= dt;
-        if (thermalPauseExitTimer <= 0 || input.justPressed('Enter')) {
-          state = 'INTRO'; globalT = 0; modalMode = ModalMode.NONE; thermal.reset();
-          cutscene.resetTriggers(); audio.restartIntroAudio();
-          input.endFrame();
-          requestAnimationFrame(frame);
-          return;
-        }
-      } else if (modalMode !== ModalMode.MISSION_RESULT) {
+      if (modalMode !== ModalMode.MISSION_RESULT) {
         gState.missionRemainingSec = Math.max(0, gState.missionRemainingSec - dt);
-        thermal.stepWorldThermal(dt, panelsRevealed);
-        if (thermal.freezePauseTriggered) {
-          modalMode = ModalMode.THERMAL_FREEZE_PAUSE; thermalPauseExitTimer = 4.5;
-          crewProblems.close(); portal.close(); bpPortal.close(); audio.playTone('explosion', 0.7);
-        } else if (errSolved >= 10 && soldiers.repairPercentage() >= 99.9) {
+        if (errSolved >= 10) {
           modalMode = ModalMode.MISSION_RESULT; audio.playTone('radio', 1.35);
         } else if (gState.missionRemainingSec <= 0) {
           modalMode = ModalMode.MISSION_RESULT; audio.playTone('explosion', 0.8);
         }
 
+        // === SIMULTANEOUS F01..F10 PHYSICS + STORED PER-LEVEL 5-MINUTE TIMERS ===
         if (panelsRevealed) {
-          let activeIdx = -1;
-          let activeEqId = '';
-          if (modalMode === ModalMode.PORTAL_BLOCK) {
-            activeIdx = portal.ctx.problemNumber - 1;
-            activeEqId = portal.ctx.eqId;
-          } else if (modalMode === ModalMode.NONE && captain.nearbyStation && captain.nearbyStation.name !== 'EQ_BLACKBOX') {
-            activeIdx = parseInt(captain.nearbyStation.prop('problem_num', '0'), 10) - 1;
-            activeEqId = captain.nearbyStation.name;
+          const eqG = map.findGroup('Equipment_Inspect');
+          if (eqG) {
+            portal.stepBackground(
+              dt,
+              eqG.objects,
+              repairedIds,
+              (eqId) => { repairedIds.add(eqId); audio.playTone('radio', 1.25); },
+              () => { audio.playTone('explosion', 0.6); }
+            );
           }
-          if (activeIdx >= 0 && activeIdx < 10 && !repairedIds.has(activeEqId)) {
-            gState.equipSpentSec[activeIdx] += dt;
-            if (gState.equipSpentSec[activeIdx] >= FIVE_MIN_SECS && !gState.equipBpDispatched[activeIdx]) {
-              let bpLabel = activeEqId;
-              const eqG = map.findGroup('Equipment_Inspect');
-              if (eqG) {
-                const eo = eqG.objects.find((o) => o.name === activeEqId);
-                if (eo) bpLabel = eo.prop('label', activeEqId);
-              }
-              if (soldiers.requestBlueprintDelivery(activeIdx + 1, activeEqId, bpLabel)) {
-                gState.equipBpDispatched[activeIdx] = true;
+
+          let focusedIdx = -1;
+          if (modalMode === ModalMode.PORTAL_BLOCK) focusedIdx = portal.ctx.problemNumber - 1;
+          else if (modalMode === ModalMode.NONE && captain.nearbyStation && captain.nearbyStation.name !== 'EQ_BLACKBOX') {
+            focusedIdx = parseInt(captain.nearbyStation.prop('problem_num', '0'), 10) - 1;
+          }
+
+          for (let idx = 0; idx < 10; idx++) {
+            const pnum = idx + 1;
+            const runningOrFocused = idx === focusedIdx || portal.phaseOf(pnum) === 'ACTIVE';
+            const eo = eqG && eqG.objects.find((o) => parseInt(o.prop('problem_num', '0'), 10) === pnum);
+            if (!runningOrFocused || !eo || repairedIds.has(eo.name)) continue;
+            gState.equipSpentSec[idx] += dt;
+            if (gState.equipSpentSec[idx] >= FIVE_MIN_SECS && !gState.equipBpDispatched[idx]) {
+              if (soldiers.requestBlueprintDelivery(pnum, eo.name, eo.prop('label', eo.name))) {
+                gState.equipBpDispatched[idx] = true;
                 audio.playTone('radio', 1.1);
               }
             }
@@ -866,28 +830,14 @@ async function boot() {
 
         if (bpDeliv.found && input.justPressed('Tab')) {
           openBlueprintByNum(bpDeliv.eqNum, false);
-        } else if (soldiers.seekingSoldierIndex() >= 0 && soldiers.anySeekingCloseToCaptain(captain)) {
-          if (input.justPressed('Tab')) { soldiers.acceptSeekingNpc(); audio.playTone('radio', 1.2); }
-          else if (input.justPressed('Backspace')) { soldiers.rejectSeekingNpc(); audio.playTone('step', 0.85); }
         } else if (panelsRevealed && captain.nearbyStation && captain.nearbyStation.name !== 'EQ_BLACKBOX' && input.justPressed('Tab')) {
           const pnum = parseInt(captain.nearbyStation.prop('problem_num', '0'), 10);
           if (pnum >= 1 && pnum <= 10 && equipBpUnlocked[pnum - 1]) openBlueprintByNum(pnum, false);
         }
 
         if (modalMode === ModalMode.NONE && input.justPressed('Enter')) {
-          const nearAssistIdx = panelsRevealed ? soldiers.nearbyAssistedFailureForCaptain(captain) : -1;
           if (captain.nearLockedDoor && !captain.cockpitDoorUnlocked) {
             doorLock.reset(); beginZoomModal(ModalMode.DOOR_LOCK_MECHANISM, 2040, 748); audio.playTone('radio', 1.05);
-          } else if (nearAssistIdx >= 0) {
-            const fn = soldiers.failures[nearAssistIdx];
-            crewProblems.open(nearAssistIdx, fn.label, fn.puzzleType, soldiers.worldCargo, thermal);
-            const zc = CrewProblemsUI.worldToolZoomCenter(fn.puzzleType, nearAssistIdx);
-            beginZoomModal(ModalMode.INTERACT_PUZZLE, zc.x, zc.y); audio.playTone('radio', 1.05);
-          } else if (panelsRevealed && thermal.engaged && !thermal.safeEndurance && !thermal.fuelDepletedFreeze &&
-            Math.abs(captain.x - 2144) <= 56 && Math.abs(captain.y - 928) <= 32) {
-            crewProblems.open(5, 'Heater Power Management', 'HEATER_POWER', soldiers.worldCargo, thermal);
-            const zc = CrewProblemsUI.worldToolZoomCenter('HEATER_POWER', 5);
-            beginZoomModal(ModalMode.INTERACT_PUZZLE, zc.x, zc.y); audio.playTone('radio', 1.05);
           } else if (captain.nearbyStation) {
             if (captain.nearbyStation.name === 'EQ_BLACKBOX') {
               if (panelsRevealed) modalMode = ModalMode.BLACKBOX_LOG;
@@ -916,9 +866,9 @@ async function boot() {
         if (bpReady && input.justPressed('Tab')) {
           openBlueprintByNum(bpDeliv.found && bpDeliv.eqNum >= 1 ? bpDeliv.eqNum : curEqNum, true);
         }
-      } else if ([ModalMode.DOOR_LOCK_MECHANISM, ModalMode.BLACKBOX_LPP, ModalMode.BLUEPRINT_PORTAL, ModalMode.INTERACT_PUZZLE].includes(modalMode)) {
+      } else if ([ModalMode.DOOR_LOCK_MECHANISM, ModalMode.BLACKBOX_LPP, ModalMode.BLUEPRINT_PORTAL].includes(modalMode)) {
         soldiers.update(dt, captain, map, panelsRevealed, errSolved);
-      } else if (modalMode !== ModalMode.MISSION_RESULT && modalMode !== ModalMode.THERMAL_FREEZE_PAUSE) {
+      } else if (modalMode !== ModalMode.MISSION_RESULT) {
         soldiers.update(dt, captain, map, panelsRevealed, errSolved);
         if (input.justPressed('Enter') || input.justPressed('Escape')) {
           modalMode = ModalMode.NONE;
@@ -926,7 +876,7 @@ async function boot() {
         }
       }
 
-      const isZoomedModal = [ModalMode.INTERACT_PUZZLE, ModalMode.DOOR_LOCK_MECHANISM, ModalMode.BLACKBOX_LPP,
+      const isZoomedModal = [ModalMode.DOOR_LOCK_MECHANISM, ModalMode.BLACKBOX_LPP,
       ModalMode.PORTAL_BLOCK, ModalMode.BLUEPRINT_PORTAL].includes(modalMode);
       if (isZoomedModal) {
         modalFocusTimer += dt;
@@ -937,7 +887,7 @@ async function boot() {
       }
 
       const targetZoom = modalMode === ModalMode.DOOR_LOCK_MECHANISM ? 5.2
-        : ((modalMode === ModalMode.BLACKBOX_LPP || modalMode === ModalMode.INTERACT_PUZZLE) ? 5.0
+        : (modalMode === ModalMode.BLACKBOX_LPP ? 5.0
           : (modalMode === ModalMode.BLUEPRINT_PORTAL ? 2.15
             : (isZoomedModal ? 2.65 : (zoomedIn ? 1.35 : 1.0))));
       cam.zoom += (targetZoom - cam.zoom) * Math.min(1, dt * (isZoomedModal ? 2.75 : 3.8));
@@ -964,25 +914,13 @@ async function boot() {
       drawExploreScene(liveScrubCtx);
 
       if (isZoomedModal && modalFocusTimer < 0.45) {
-        if (modalMode !== ModalMode.INTERACT_PUZZLE) {
-          ctx.fillStyle = rgba(10, 14, 18, 220); ctx.fillRect(430, 650, 420, 34);
-          strokeRect(ctx, 430, 650, 420, 34, 1.5, rgba(244, 198, 78, 235));
-          drawPixelText(ctx, 'FOCUSING OPTICS...   [ESC] CANCEL', 454, 661, { r: 255, g: 236, b: 160 }, 1);
-        }
+        ctx.fillStyle = rgba(10, 14, 18, 220); ctx.fillRect(430, 650, 420, 34);
+        strokeRect(ctx, 430, 650, 420, 34, 1.5, rgba(244, 198, 78, 235));
+        drawPixelText(ctx, 'FOCUSING OPTICS...   [ESC] CANCEL', 454, 661, { r: 255, g: 236, b: 160 }, 1);
         if (input.justPressed('Escape')) {
           if (modalMode === ModalMode.PORTAL_BLOCK) portal.close();
           if (modalMode === ModalMode.BLUEPRINT_PORTAL) bpPortal.close();
-          if (modalMode === ModalMode.INTERACT_PUZZLE) crewProblems.close();
           modalMode = ModalMode.NONE;
-        }
-      } else if (modalMode === ModalMode.INTERACT_PUZZLE) {
-        const cout = crewProblems.updateAndDraw(ctx, dt, input, modalOverlayAlpha);
-        if (cout === SolveOutcome.SOLVED_CLEAN || cout === SolveOutcome.SOLVED_HEATER_RISKY) {
-          crewProblems.commitToWorld(soldiers.worldCargo, thermal, soldiers.flareEffect);
-          if (crewProblems.assistFailIdx >= 0) soldiers.completeAssistedFailure(crewProblems.assistFailIdx);
-          crewProblems.close(); modalMode = ModalMode.NONE; audio.playTone('radio', 1.3);
-        } else if (cout === SolveOutcome.CANCELLED) {
-          crewProblems.close(); modalMode = ModalMode.NONE;
         }
       } else if (modalMode === ModalMode.DOOR_LOCK_MECHANISM) {
         const dlst = doorLock.updateAndDraw(ctx, dt, input, modalOverlayAlpha);

@@ -1,19 +1,15 @@
-// BLUEPRINT 06 // EQUIPMENT ID: EQ_RADAR_DOME (SCR-717 S-Band Waveguide & PPI Blueprint)
-// IMPLEMENT CUSTOM BLUEPRINT HERE: Replace drawDefaultBlueprintBridge(...) inside updateAndDraw().
-// ISOLATED WEB BLUEPRINT: Friend's Claude ONLY edits this file to implement Blueprint #6.
-import { BlueprintStatus, BlueprintUI, drawDefaultBlueprintBridge } from './blueprint_api.js';
+// =====================================================================================
+// # BLUEPRINT 06 // F06: SUB-FLOOR FUEL FUMES, LEL PURGE & NPSH BOOSTER (F06.svg + FX.svg)
+// =====================================================================================
+import { C87SvgBlueprintViewer } from './blueprint_api.js';
 
 export class Blueprint06 {
   constructor() {
-    this.reset();
+    this.viewer = new C87SvgBlueprintViewer(6, 'MARENG BILGE LEL / BC-375 INHIBIT / BELLY VENT & BOOSTER', [
+      'STEP 1 [E10+E06]: ENABLE TX INHIBIT (<0:45) AND SHUT XFEED ISO VALVE.',
+      'STEP 2 [E03+E12]: SET BELLY VENT 60% (50-75%) UNTIL LEL <= 0.35%, BOOSTER 10.7 PSI (CARB 16).',
+    ]);
   }
-
-  reset() {
-    this.initialized = true;
-  }
-
-  updateAndDraw(ctx, g, input) {
-    if (!this.initialized) this.reset();
-    return drawDefaultBlueprintBridge(ctx, g, input, 'blueprints/blueprint_06.js', 'SCR-717 WAVEGUIDE SPEC: TUNE S-BAND MAGNETRON 3000-3300 MHZ & LOCK SELSYN AZIMUTH 270 DEG');
-  }
+  reset() { this.viewer.reset(); }
+  updateAndDraw(ctx, g, input) { return this.viewer.updateAndDraw(ctx, g, input); }
 }

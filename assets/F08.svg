@@ -1,0 +1,367 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" style="background:#05101f;font-family:'Consolas','Courier New',monospace;">
+  <defs>
+    <pattern id="gridMinor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0c2642" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="gridMajor" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#gridMinor)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#133a61" stroke-width="1.2"/>
+    </pattern>
+    <filter id="glowRed" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowGreen" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+  </defs>
+
+  <!-- Background & Outer Frame -->
+  <rect width="1600" height="980" fill="#05101f"/>
+  <rect width="1600" height="980" fill="url(#gridMajor)"/>
+  <rect x="10" y="10" width="1580" height="960" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.85"/>
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER TITLE STRIP                                                -->
+  <!-- ===================================================================== -->
+  <rect x="22" y="20" width="1556" height="58" fill="#0b2440" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="38" y="45" fill="#f0f9ff" font-size="17.5" font-weight="bold" letter-spacing="1.0">SUBSYSTEM BLUEPRINT 08/10 — [F08] ASYM_FEATHER: ENG #1 MTOW FAILURE, 23E50 HYDROMATIC DOME &amp; Vmc</text>
+  <text x="38" y="66" fill="#7dd3fc" font-size="12">DWG NO: C87-F08-V2.1  |  PORTALS: E11 (STA 1.50 INT), E12 (STA 1.50 INT) [0.0 s TRANSIT]  |  MTOW: 58,000 LB (20° FLAPS, 150 FT AGL)</text>
+  <rect x="1352" y="31" width="212" height="36" rx="4" fill="#064e3b" stroke="#4ade80" stroke-width="1.3"/>
+  <text x="1458" y="47" fill="#86efac" font-size="11.5" font-weight="bold" text-anchor="middle">SCHEMA v2.1-PRODUCTION</text>
+  <text x="1458" y="61" fill="#d1fae5" font-size="10" text-anchor="middle">Vmc: 118.0 → 97.9 MPH</text>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 1 (UPPER-LEFT): STANDPIPE TANK, PESCO PUMP & 23E50 DOME CUTAWAY -->
+  <!-- ===================================================================== -->
+  <g id="hydromatic-dome-panel">
+    <rect x="22" y="92" width="760" height="474" fill="#07192e" fill-opacity="0.90" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="36" y="114" fill="#7dd3fc" font-size="13.5" font-weight="bold">1. ENG #1 STANDPIPE OIL TANK, PESCO 1E-777 PUMP &amp; HAMILTON STANDARD 23E50 DOME</text>
+
+    <!-- [A][B] 33-Gal Welded Aluminum Oil Tank w/ Internal Standpipe (Left) -->
+    <rect x="38" y="132" width="224" height="236" rx="6" fill="#0b2847" stroke="#fbbf24" stroke-width="1.8"/>
+    <text x="150" y="152" fill="#fde047" font-size="10.6" font-weight="bold" text-anchor="middle">[A] 33-GAL OIL TANK (ENG #1)</text>
+    <text x="150" y="166" fill="#94a3b8" font-size="8.8" text-anchor="middle">Welded Al | AN-VV-O-446 Gr 1120</text>
+
+    <!-- Upper Drained Cavity (29 Gal Dumped via Master-Rod Hole) -->
+    <rect x="54" y="176" width="192" height="106" fill="#1c0a12" stroke="#f87171" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <text x="150" y="200" fill="#fca5a5" font-size="9.8" font-weight="bold" text-anchor="middle">UPPER 29 GAL: DUMPED!</text>
+    <text x="150" y="216" fill="#f87171" font-size="9.5" font-weight="bold" text-anchor="middle">MAIN OIL_P = 0.0 PSI</text>
+    <text x="150" y="232" fill="#cbd5e1" font-size="8.5" text-anchor="middle">(Fractured Master Rod Holed Sump)</text>
+    <!-- [B] Vertical Seamless 52SO Standpipe Inside Tank -->
+    <rect x="104" y="246" width="14" height="108" fill="#475569" stroke="#e0f2fe" stroke-width="1.4"/>
+    <text x="178" y="264" fill="#fde047" font-size="8.8" font-weight="bold" text-anchor="middle">[B] STANDPIPE</text>
+    <text x="178" y="276" fill="#cbd5e1" font-size="8.2" text-anchor="middle">(4.2" Rim Height)</text>
+
+    <!-- Bottom Isolated 4.00 Gal Standpipe Reserve -->
+    <rect x="54" y="282" width="192" height="72" fill="#92400e" fill-opacity="0.72" stroke="#4ade80" stroke-width="1.6"/>
+    <text x="166" y="306" fill="#fef08a" font-size="11.5" font-weight="bold" text-anchor="middle">4.00 US GAL</text>
+    <text x="166" y="322" fill="#86efac" font-size="9.2" font-weight="bold" text-anchor="middle">ISOLATED RESERVE</text>
+    <text x="166" y="338" fill="#e2e8f0" font-size="8.4" text-anchor="middle">(924.0 in³ Feather Only!)</text>
+
+    <!-- Bottom Suction Line [A] -> [H] Pesco 1E-777 Pump -->
+    <path d="M 150,368 L 150,418 L 280,418" fill="none" stroke="#fbbf24" stroke-width="4.5" marker-end="url(#arrAmber)"/>
+    <text x="150" y="396" fill="#fde047" font-size="9" font-weight="bold" text-anchor="middle">BOTTOM SUCTION</text>
+
+    <!-- [G] Overhead Feathering Panel (E11, STA 1.50) -->
+    <rect x="284" y="132" width="234" height="236" rx="5" fill="#09223d" stroke="#f87171" stroke-width="1.6"/>
+    <text x="401" y="152" fill="#fca5a5" font-size="10.6" font-weight="bold" text-anchor="middle">[G] OVERHEAD FEATHER [E11]</text>
+    <text x="401" y="166" fill="#94a3b8" font-size="8.8" text-anchor="middle">STA 1.50 (0.0 s Immediate Reach)</text>
+
+    <!-- ENG1_MIX_CUTOFF -->
+    <rect x="298" y="176" width="206" height="36" rx="3" fill="#062822" stroke="#4ade80"/>
+    <text x="401" y="191" fill="#86efac" font-size="9.5" font-weight="bold" text-anchor="middle">1. ENG1_MIX_CUTOFF → SHUT</text>
+    <text x="401" y="205" fill="#cbd5e1" font-size="8.4" text-anchor="middle">(Required before Feather Button!)</text>
+
+    <!-- FEATHER_RELIEF_PSI Cutout Dial -->
+    <rect x="298" y="220" width="206" height="72" rx="3" fill="#040e1c" stroke="#fbbf24"/>
+    <text x="401" y="237" fill="#fde047" font-size="9.5" font-weight="bold" text-anchor="middle">2. FEATHER_RELIEF_PSI</text>
+    <text x="401" y="253" fill="#f87171" font-size="9" font-weight="bold" text-anchor="middle">Drifted: 500 psi (STALLS @ 31°!)</text>
+    <text x="401" y="269" fill="#86efac" font-size="9.5" font-weight="bold" text-anchor="middle">OPT: 700 PSI (600–800 Safe)</text>
+    <text x="401" y="284" fill="#fca5a5" font-size="8.4" text-anchor="middle">Min CTM: 582.8 | Blow: ≥850 (3s)</text>
+
+    <!-- Red Guarded Pushbutton -->
+    <rect x="298" y="300" width="206" height="56" rx="4" fill="#7f1d1d" stroke="#f87171" stroke-width="1.8"/>
+    <circle cx="332" cy="328" r="16" fill="#ef4444" stroke="#fef2f2" stroke-width="2" filter="url(#glowRed)"/>
+    <text x="418" y="324" fill="#fef2f2" font-size="9.8" font-weight="bold" text-anchor="middle">3. PROP1_FEATHER</text>
+    <text x="418" y="339" fill="#fde047" font-size="8.6" text-anchor="middle">24V Holding Coil (250A)</text>
+    <text x="418" y="351" fill="#fecaca" font-size="8.2" text-anchor="middle">Strokes 22°→88° (~7.0s)</text>
+
+    <!-- [H] Pesco 1E-777 Electric Feathering Pump -->
+    <line x1="401" y1="368" x2="401" y2="394" stroke="#4ade80" stroke-width="3" stroke-dasharray="4,2" marker-end="url(#arrGreen)"/>
+    <rect x="284" y="398" width="234" height="152" rx="5" fill="#09223d" stroke="#4ade80" stroke-width="1.6"/>
+    <text x="401" y="418" fill="#86efac" font-size="10.6" font-weight="bold" text-anchor="middle">[H] PESCO 1E-777 FEATHER PUMP</text>
+    <text x="401" y="434" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">OUTPUT: 700 PSI → 4,345 ft·lb</text>
+    <text x="401" y="452" fill="#e2e8f0" font-size="9" text-anchor="middle">Standpipe Oil Budget (~7.0–7.5 s):</text>
+    <text x="401" y="468" fill="#cbd5e1" font-size="8.8" text-anchor="middle">• Line Prime Fill: 1.10 US gal</text>
+    <text x="401" y="483" fill="#cbd5e1" font-size="8.8" text-anchor="middle">• Piston Swept (3.86"): 0.476 gal</text>
+    <text x="401" y="498" fill="#cbd5e1" font-size="8.8" text-anchor="middle">• Cold Bypass Flow: ~0.90 gal</text>
+    <text x="401" y="516" fill="#86efac" font-size="9.5" font-weight="bold" text-anchor="middle">TOTAL: ~2.48 ≤ 4.00 GAL (PASS!)</text>
+    <text x="401" y="534" fill="#f87171" font-size="8.6" text-anchor="middle">At 500 psi: Drains dry in 15.3 s!</text>
+
+    <!-- High-Pressure Oil Line [H] -> [C] 23E50 Hydromatic Dome -->
+    <path d="M 518,452 L 542,452 L 542,250 L 552,250" fill="none" stroke="#4ade80" stroke-width="4.5" marker-end="url(#arrGreen)"/>
+
+    <!-- [C][D][E] Hamilton Standard 23E50-473 Hydromatic Dome Cutaway (Right) -->
+    <rect x="556" y="132" width="210" height="418" rx="6" fill="#09223d" stroke="#7dd3fc" stroke-width="1.8"/>
+    <text x="661" y="152" fill="#7dd3fc" font-size="10.4" font-weight="bold" text-anchor="middle">[C]–[E] 23E50 HYDROMATIC</text>
+    <text x="661" y="166" fill="#94a3b8" font-size="8.6" text-anchor="middle">11'7" 3-Blade 6353A-18 Prop</text>
+
+    <!-- Nose Dome + Double-Acting Piston Graphic -->
+    <path d="M 594,244 Q 594,180 661,180 Q 728,180 728,244 Z" fill="#10365c" stroke="#e0f2fe" stroke-width="2"/>
+    <rect x="606" y="232" width="110" height="24" rx="2" fill="#fbbf24" stroke="#fef08a" stroke-width="1.6"/>
+    <text x="661" y="216" fill="#86efac" font-size="9" font-weight="bold" text-anchor="middle">700 PSI OIL</text>
+    <text x="661" y="248" fill="#05101f" font-size="9" font-weight="bold" text-anchor="middle">PISTON 28.5 in²</text>
+    <line x1="661" y1="256" x2="661" y2="282" stroke="#4ade80" stroke-width="3" marker-end="url(#arrGreen)"/>
+    <text x="720" y="274" fill="#fde047" font-size="8.5" font-weight="bold">3.860"</text>
+
+    <!-- [D] Coaxial Helical Cam Cylinder & 1.60:1 Bevel Gear -->
+    <rect x="606" y="286" width="110" height="72" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+    <path d="M 616,352 Q 661,322 706,292" fill="none" stroke="#fbbf24" stroke-width="4"/>
+    <circle cx="661" cy="322" r="6" fill="#e0f2fe" stroke="#f87171" stroke-width="1.5"/>
+    <text x="661" y="374" fill="#7dd3fc" font-size="9" font-weight="bold" text-anchor="middle">[D] HELICAL CAM (α=65°)</text>
+    <text x="661" y="388" fill="#cbd5e1" font-size="8.4" text-anchor="middle">r=2.50" | G=1.60 | η=0.78</text>
+    <text x="661" y="402" fill="#86efac" font-size="8.6" font-weight="bold" text-anchor="middle">K_τ = 6.2073 ft·lb/psi</text>
+
+    <!-- [E] Blade Pitch Comparison Box -->
+    <rect x="570" y="416" width="182" height="122" rx="4" fill="#040e1c" stroke="#4ade80"/>
+    <text x="661" y="434" fill="#fde047" font-size="9.5" font-weight="bold" text-anchor="middle">[E] BLADE ROTATION (Δβ=66°)</text>
+    <text x="580" y="454" fill="#fca5a5" font-size="9" font-weight="bold">• 22.0° Windmilling:</text>
+    <text x="580" y="468" fill="#fecaca" font-size="8.8">  2,400 RPM | D1 = 1,400 lb!</text>
+    <line x1="578" y1="478" x2="744" y2="478" stroke="#1e4d7a"/>
+    <text x="580" y="496" fill="#86efac" font-size="9" font-weight="bold">• 88.0° Feathered:</text>
+    <text x="580" y="510" fill="#a7f3d0" font-size="8.8">  0 RPM | D1 = 90 lb (-93.6%!)</text>
+    <text x="580" y="528" fill="#7dd3fc" font-size="8.6">  Vmc drops 118.0 → 97.9 mph!</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 2 (UPPER-RIGHT): ASYMMETRIC YAW PLANFORM & RIGHT BANK BALANCE   -->
+  <!-- ===================================================================== -->
+  <g id="yaw-bank-panel">
+    <rect x="796" y="92" width="782" height="474" fill="#07192e" fill-opacity="0.90" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="810" y="114" fill="#7dd3fc" font-size="13.5" font-weight="bold">2. 3D ASYMMETRIC YAW MOMENT BALANCE, TWIN RUDDERS [F] &amp; ZERO-SIDESLIP RIGHT BANK [I][J]</text>
+
+    <!-- TOP-DOWN ASYMMETRIC THRUST / DRAG / RUDDER VECTOR DIAGRAM (Left Sub-Box) -->
+    <rect x="812" y="132" width="466" height="418" rx="5" fill="#040e1c" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="1045" y="152" fill="#7dd3fc" font-size="10.8" font-weight="bold" text-anchor="middle">TOP-DOWN YAW EQUILIBRIUM (ΣN_yaw = 0 | l_v = 34.82 FT)</text>
+
+    <!-- Centerline Axis -->
+    <line x1="1045" y1="166" x2="1045" y2="536" stroke="#334155" stroke-width="1.2" stroke-dasharray="6,4"/>
+    <!-- Fuselage Planform (Nose UP, Tail DOWN) -->
+    <rect x="1028" y="190" width="34" height="300" rx="14" fill="#0f3459" stroke="#e0f2fe" stroke-width="1.8"/>
+    <!-- Davis Wing Planform -->
+    <polygon points="846,282 1028,266 1062,266 1244,282 1244,302 1062,318 1028,318 846,302" fill="#0e3256" stroke="#7dd3fc" stroke-width="1.8"/>
+    <!-- Twin Tail Stabilizer & Rudders [F] -->
+    <rect x="965" y="468" width="160" height="18" rx="3" fill="#0e3256" stroke="#7dd3fc" stroke-width="1.5"/>
+    <rect x="961" y="456" width="10" height="42" rx="2" fill="#4ade80"/>
+    <rect x="1119" y="456" width="10" height="42" rx="2" fill="#4ade80"/>
+
+    <!-- ENG #1 PORT OUTBOARD (y=-18.5 ft) — DEAD DRAG AFT -->
+    <rect x="892" y="256" width="18" height="30" fill="#7f1d1d" stroke="#f87171" stroke-width="1.6"/>
+    <line x1="901" y1="286" x2="901" y2="366" stroke="#f87171" stroke-width="4.5" marker-end="url(#arrRed)"/>
+    <text x="898" y="246" fill="#fca5a5" font-size="9.5" font-weight="bold" text-anchor="middle">ENG #1 (DEAD)</text>
+    <text x="898" y="384" fill="#f87171" font-size="9.5" font-weight="bold" text-anchor="middle">D1: 1,400 lb</text>
+    <text x="898" y="397" fill="#86efac" font-size="9" font-weight="bold" text-anchor="middle">→ 90 lb (Fthr)</text>
+    <text x="898" y="411" fill="#94a3b8" font-size="8.5" text-anchor="middle">y1 = -18.5 ft</text>
+
+    <!-- ENG #2 PORT INBOARD (y=-11.5 ft) — LIVE +2,800 lb -->
+    <rect x="954" y="254" width="18" height="30" fill="#064e3b" stroke="#4ade80" stroke-width="1.5"/>
+    <line x1="963" y1="254" x2="963" y2="196" stroke="#4ade80" stroke-width="3.5" marker-end="url(#arrGreen)"/>
+    <text x="963" y="188" fill="#86efac" font-size="8.8" text-anchor="middle">#2 +2800</text>
+
+    <!-- ENG #3 STBD INBOARD (y=+11.5 ft) — LIVE +2,800 lb (Cancels #2) -->
+    <rect x="1118" y="254" width="18" height="30" fill="#064e3b" stroke="#4ade80" stroke-width="1.5"/>
+    <line x1="1127" y1="254" x2="1127" y2="196" stroke="#4ade80" stroke-width="3.5" marker-end="url(#arrGreen)"/>
+    <text x="1127" y="188" fill="#86efac" font-size="8.8" text-anchor="middle">#3 +2800</text>
+    <text x="1045" y="178" fill="#94a3b8" font-size="8.2" text-anchor="middle">(#2 &amp; #3 Cancel)</text>
+
+    <!-- ENG #4 STBD OUTBOARD (y=+18.5 ft) — LIVE +2,800 lb ASYM TORQUE -->
+    <rect x="1180" y="256" width="18" height="30" fill="#064e3b" stroke="#4ade80" stroke-width="1.8"/>
+    <line x1="1189" y1="256" x2="1189" y2="178" stroke="#4ade80" stroke-width="4.5" marker-end="url(#arrGreen)"/>
+    <text x="1194" y="171" fill="#86efac" font-size="9.5" font-weight="bold" text-anchor="middle">ENG #4 LIVE</text>
+    <text x="1194" y="330" fill="#86efac" font-size="9.5" font-weight="bold" text-anchor="middle">T4 = +2,800 lb</text>
+    <text x="1194" y="344" fill="#94a3b8" font-size="8.5" text-anchor="middle">y4 = +18.5 ft</text>
+
+    <!-- Curved CCW Left Yaw Moment Arrow -->
+    <path d="M 1106,374 A 72,72 0 0 1 984,374" fill="none" stroke="#f87171" stroke-width="2.6" stroke-dasharray="5,3" marker-end="url(#arrRed)"/>
+    <text x="1045" y="366" fill="#fca5a5" font-size="9.5" font-weight="bold" text-anchor="middle">N_asym LEFT YAW:</text>
+    <text x="1045" y="381" fill="#fde047" font-size="9.2" font-weight="bold" text-anchor="middle">77,700 → 53,465 ft·lb</text>
+
+    <!-- [F] Leftward Tail Side Force F_Y_rudder -->
+    <line x1="960" y1="477" x2="862" y2="477" stroke="#fbbf24" stroke-width="4" marker-end="url(#arrAmber)"/>
+    <text x="898" y="466" fill="#fde047" font-size="9.2" font-weight="bold" text-anchor="middle">F_Y_rudder</text>
+    <text x="898" y="494" fill="#fde047" font-size="8.8" text-anchor="middle">2,232 → 1,536 lb</text>
+    <text x="1045" y="516" fill="#86efac" font-size="9.5" font-weight="bold" text-anchor="middle">[F] TWIN RUDDERS (S_v=124.2 ft² | ±25°)</text>
+    <text x="1045" y="532" fill="#cbd5e1" font-size="8.8" text-anchor="middle">Unfeathered @122: +23.4° R | Feathered @130: +14.2° R</text>
+
+    <!-- RIGHT SUB-COLUMN: ZERO-SIDESLIP RIGHT BANK & PEDESTAL CONTROLS [I][J] -->
+    <!-- Rear-View Bank Diagram -->
+    <rect x="1292" y="132" width="270" height="206" rx="5" fill="#09223d" stroke="#4ade80" stroke-width="1.6"/>
+    <text x="1427" y="152" fill="#86efac" font-size="10.4" font-weight="bold" text-anchor="middle">ZERO-SIDESLIP RIGHT BANK (φ)</text>
+    <text x="1427" y="166" fill="#94a3b8" font-size="8.6" text-anchor="middle">Rear View: Raise Dead Eng #1 Into Live Wing</text>
+
+    <!-- Banked Wing Silhouette (+2.0 deg Right Wing Down) -->
+    <line x1="1324" y1="224" x2="1530" y2="246" stroke="#7dd3fc" stroke-width="4"/>
+    <circle cx="1427" cy="235" r="14" fill="#10365c" stroke="#e0f2fe" stroke-width="1.8"/>
+    <circle cx="1352" cy="227" r="6" fill="#f87171"/>
+    <text x="1352" y="214" fill="#fca5a5" font-size="8.4" text-anchor="middle">DEAD #1 UP</text>
+    <!-- Tilted Lift Vector W & Horizontal Right Component W*sin(phi) -->
+    <line x1="1427" y1="221" x2="1446" y2="178" stroke="#4ade80" stroke-width="3" marker-end="url(#arrGreen)"/>
+    <line x1="1427" y1="235" x2="1496" y2="235" stroke="#4ade80" stroke-width="2.4" stroke-dasharray="4,2" marker-end="url(#arrGreen)"/>
+    <line x1="1427" y1="235" x2="1364" y2="235" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#arrAmber)"/>
+    <text x="1496" y="226" fill="#86efac" font-size="8.5" font-weight="bold" text-anchor="middle">W·sin(φ)</text>
+    <text x="1364" y="252" fill="#fde047" font-size="8.5" font-weight="bold" text-anchor="middle">F_Y_rud</text>
+
+    <text x="1427" y="278" fill="#f0fdf4" font-size="9.5" font-weight="bold" text-anchor="middle">Exact Feathered φ = +1.52° RIGHT</text>
+    <text x="1427" y="294" fill="#86efac" font-size="9.2" text-anchor="middle">USAAF Safe Band: +1.5° to +5.0° R</text>
+    <text x="1427" y="310" fill="#fde047" font-size="8.8" text-anchor="middle">Centers TB Slip Ball (+220 fpm Climb)</text>
+    <text x="1427" y="326" fill="#f87171" font-size="8.6" font-weight="bold" text-anchor="middle">LOSS: ≤ -2.0° Left OR ≥ +8.0° (4s)</text>
+
+    <!-- [I][J] Pedestal Flight Controls Box (E12) -->
+    <rect x="1292" y="350" width="270" height="200" rx="5" fill="#040e1c" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="1427" y="370" fill="#fde047" font-size="10.4" font-weight="bold" text-anchor="middle">[I][J] PEDESTAL CONTROLS [E12]</text>
+    <text x="1306" y="392" fill="#86efac" font-size="9.4" font-weight="bold">• TRIM_RUD (-25° to +25°, 0.2°):</text>
+    <text x="1314" y="407" fill="#cbd5e1" font-size="8.8">v2.1 Reflex Start: +18.0° (11.6s grace)</text>
+    <text x="1314" y="421" fill="#fde047" font-size="8.8">Liftoff: +23.4° → Feathered: +14.2° R</text>
+    <text x="1314" y="435" fill="#86efac" font-size="8.6">Final Safe Band: +12.5° to +16.0° R</text>
+
+    <text x="1306" y="458" fill="#7dd3fc" font-size="9.4" font-weight="bold">• BANK_CMD (-10° to +10°, 0.5°):</text>
+    <text x="1314" y="473" fill="#86efac" font-size="8.8">OPT: +2.0° Right (+1.5° to +5.0°)</text>
+
+    <text x="1306" y="496" fill="#7dd3fc" font-size="9.4" font-weight="bold">• IAS_CMD (95 to 150 mph, 1.0):</text>
+    <text x="1314" y="511" fill="#fca5a5" font-size="8.8">Start: 122.0 mph (-0.35/s unfeathered)</text>
+    <text x="1314" y="526" fill="#86efac" font-size="8.8" font-weight="bold">OPT Climb: 130.0 mph (≥ 125.0 mph)</text>
+    <text x="1314" y="541" fill="#94a3b8" font-size="8.4">MTOW 20° Stall: 97.1 mph | Clean: 109.7</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 3 (BOTTOM-LEFT): 23E50 CTM TORQUE CURVE & MTOW Vmc MARGIN BAR   -->
+  <!-- ===================================================================== -->
+  <g id="ctm-vmc-charts">
+    <rect x="22" y="580" width="760" height="380" fill="#07192e" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="36" y="603" fill="#7dd3fc" font-size="13.5" font-weight="bold">3. 23E50 CENTRIFUGAL TWISTING (CTM) PEAK &amp; MTOW Vmc AIRSPEED MARGIN</text>
+
+    <!-- CHART A: BLADE ANGLE 22°->88° VS CTM RESISTING TORQUE -->
+    <rect x="40" y="618" width="724" height="172" rx="4" fill="#040e1c" stroke="#1e4d7a" stroke-width="1.2"/>
+    <text x="54" y="637" fill="#fde047" font-size="10.8" font-weight="bold">A. 23E50 RESISTING TORQUE τ_resist(β) VS. PUMP CUTOUT PRESSURE (v2.1 ANTI-BYPASS):</text>
+    <!-- Axes -->
+    <line x1="88" y1="652" x2="88" y2="764" stroke="#64748b" stroke-width="1.4"/>
+    <line x1="88" y1="764" x2="736" y2="764" stroke="#64748b" stroke-width="1.4"/>
+    <!-- 700 psi Green Optimal Torque Line (4,345 ft-lb, y=664) -->
+    <line x1="88" y1="664" x2="736" y2="664" stroke="#4ade80" stroke-width="2.4"/>
+    <text x="732" y="659" fill="#86efac" font-size="9" font-weight="bold" text-anchor="end">700 PSI OPTIMAL = 4,345 ft·lb (+727 MARGIN! ~7.0s)</text>
+    <!-- 582.8 psi Min Clearance Threshold (3,618 ft-lb, y=684) -->
+    <line x1="88" y1="684" x2="736" y2="684" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="5,3"/>
+    <text x="732" y="679" fill="#fde047" font-size="8.6" text-anchor="end">582.8 PSI MIN CTM PEAK (3,618 ft·lb)</text>
+    <!-- 500 psi Faulted Cutout Line (3,104 ft-lb, y=700) -->
+    <line x1="88" y1="700" x2="736" y2="700" stroke="#f87171" stroke-width="2" stroke-dasharray="6,3"/>
+    <text x="732" y="713" fill="#fca5a5" font-size="8.8" font-weight="bold" text-anchor="end">500 PSI DRIFTED = 3,104 ft·lb → STALLS @ ~31° (15.3s DRY!)</text>
+    <!-- Resisting Torque Bell Curve (22° -> peak @ 45° -> 88° tail) -->
+    <path d="M 94,712 Q 240,664 316,684 T 540,742 L 728,748" fill="none" stroke="#38bdf8" stroke-width="3.2"/>
+    <circle cx="176" cy="700" r="5.5" fill="#f87171" filter="url(#glowRed)"/>
+    <circle cx="290" cy="684" r="5" fill="#fde047"/>
+    <text x="176" y="724" fill="#f87171" font-size="8.8" font-weight="bold" text-anchor="middle">STALL ~31°</text>
+    <text x="290" y="738" fill="#7dd3fc" font-size="8.8" font-weight="bold" text-anchor="middle">45° CTM PEAK (2,365–2,400 RPM)</text>
+    <g fill="#cbd5e1" font-size="8.8" text-anchor="middle">
+      <text x="94" y="779">22° (Low)</text><text x="290" y="779" fill="#fde047">45° (sin2β=1)</text><text x="724" y="779" fill="#4ade80" font-weight="bold">88° (Feathered)</text>
+    </g>
+
+    <!-- CHART B: MTOW AIRSPEED & Vmc MARGIN BAR (90 to 145 mph IAS) -->
+    <text x="48" y="814" fill="#7dd3fc" font-size="10.8" font-weight="bold">B. MTOW (58,000 LB, 20° FLAPS) STALL &amp; Vmc CONTROL MARGIN STRIP:</text>
+    <!-- <=97.1 mph Takeoff Stall Red -->
+    <rect x="52" y="826" width="114" height="46" fill="#7f1d1d" fill-opacity="0.82" stroke="#f87171" stroke-width="1.6"/>
+    <text x="109" y="845" fill="#fecaca" font-size="9.5" font-weight="bold" text-anchor="middle">20° STALL</text>
+    <text x="109" y="860" fill="#fca5a5" font-size="8.4" text-anchor="middle">≤97.1 mph (3s)</text>
+    <!-- 97.1-118.0 mph Unfeathered Vmc Roll-Over Danger Zone -->
+    <rect x="166" y="826" width="246" height="46" fill="#78350f" fill-opacity="0.72" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="289" y="845" fill="#fde047" font-size="9.6" font-weight="bold" text-anchor="middle">UNFEATHERED Vmc ROLL-OVER ZONE</text>
+    <text x="289" y="860" fill="#fef08a" font-size="8.6" text-anchor="middle">Feathered Vmc = 97.9 ← SAFE ONCE FEATHERED!</text>
+    <!-- 118.0-125.0 mph Marginal Liftoff Window -->
+    <rect x="412" y="826" width="88" height="46" fill="#0c4a6e" stroke="#38bdf8"/>
+    <text x="456" y="845" fill="#7dd3fc" font-size="9" font-weight="bold" text-anchor="middle">LIFTOFF</text>
+    <text x="456" y="860" fill="#bae6fd" font-size="8.4" text-anchor="middle">122↓ (-0.35/s)</text>
+    <!-- >=125.0 mph Safe 3-Engine Climb Corridor -->
+    <rect x="500" y="826" width="252" height="46" fill="#064e3b" fill-opacity="0.9" stroke="#4ade80" stroke-width="2"/>
+    <text x="626" y="845" fill="#86efac" font-size="10" font-weight="bold" text-anchor="middle">SAFE 3-ENGINE CLIMB (≥125 MPH)</text>
+    <text x="626" y="860" fill="#d1fae5" font-size="8.8" text-anchor="middle">OPT 130.0 MPH (+32.1 mph over Feath Vmc!)</text>
+
+    <g fill="#cbd5e1" font-size="8.8" text-anchor="middle">
+      <text x="166" y="886" fill="#f87171" font-weight="bold">97.1 / 97.9</text>
+      <text x="412" y="886" fill="#f87171" font-weight="bold">118.0 Vmc</text>
+      <text x="500" y="886" fill="#4ade80" font-weight="bold">125.0</text>
+      <text x="580" y="886" fill="#4ade80" font-weight="bold">130.0 OPT</text>
+    </g>
+
+    <rect x="52" y="898" width="700" height="48" rx="4" fill="#09213c" stroke="#1e4d7a"/>
+    <text x="66" y="917" fill="#86efac" font-size="9.6" font-weight="bold">v2.1 NO-SPAWN-KILL &amp; NONLINEAR WINDMILLING PHYSICS:</text>
+    <text x="66" y="934" fill="#cbd5e1" font-size="9">• Starts w/ +18.0° reflexive rudder (11.6s grace untouched) | RPM_tgt = 2400·(1-u⁴) holds ~2,365 RPM across 45° CTM peak!</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 4 (BOTTOM-RIGHT): VIRTUAL-WORK EQUATIONS, WORKFLOW & LOSS MATRIX-->
+  <!-- ===================================================================== -->
+  <g id="math-timeline-panel">
+    <rect x="796" y="580" width="782" height="380" fill="#07192e" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="810" y="603" fill="#7dd3fc" font-size="13.5" font-weight="bold">4. VIRTUAL-WORK EQUATIONS, 0-TRANSIT WORKFLOW &amp; v2.1 LOSS MATRIX</text>
+
+    <!-- Equations Box -->
+    <rect x="812" y="616" width="750" height="124" rx="4" fill="#040e1c" stroke="#1e4d7a" stroke-width="1.2"/>
+    <text x="824" y="636" fill="#fde047" font-size="11" font-weight="bold">CORE EQUATIONS (3D YAW/BANK &amp; CORRECTED 23E50 VIRTUAL-WORK CAM MECHANICS):</text>
+    <text x="824" y="656" fill="#e0f2fe" font-size="10.6">1) N_asym = (2,800 + D1)·18.5 | Vmc = sqrt(2·N_asym / (ρ0·S_v·l_v·C_Yδr·25°)) (118 → 97.9)</text>
+    <text x="824" y="675" fill="#e0f2fe" font-size="10.6">2) φ_zero-slip = arcsin(N_asym / (58,000·34.82))   (2.20° unfeathered → 1.52° feathered)</text>
+    <text x="824" y="694" fill="#e0f2fe" font-size="10.6">3) x_stroke = Δβ·(r_cam·tan65°)/1.60 = 3.860" | τ_hyd = η·P·A·L_cam &gt; K_ctm·ω²·sin(2β)+720</text>
+    <text x="824" y="713" fill="#86efac" font-size="10.6">4) V_oil = (28.5·3.860)/231 + 1.10 + Q_byp·t_f ≈ 2.48 ≤ 4.00 US gal Standpipe Reserve</text>
+    <text x="824" y="732" fill="#7dd3fc" font-size="9.6">Numbers: K_τ=6.2073 ft·lb/psi | Peak 3,618 ft·lb → 582.8 psi min | 700 psi = 4,345 ft·lb (+727 margin)</text>
+
+    <!-- Verified Zero-Transit Flight Deck Workflow -->
+    <rect x="812" y="750" width="750" height="90" rx="4" fill="#062822" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="824" y="769" fill="#86efac" font-size="11.2" font-weight="bold">VERIFIED ZERO-TRANSIT WORKFLOW (ALL AT E11/E12 | ~10 s TOTAL &lt; 11.6 s Vmc &amp; 45 s OBSTACLE):</text>
+
+    <rect x="824" y="778" width="174" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="911" y="795" fill="#f0fdf4" font-size="9.6" font-weight="bold" text-anchor="middle">STEP 1 (t=0→3s | E12)</text>
+    <text x="911" y="809" fill="#fde047" font-size="9" text-anchor="middle">TRIM_RUD → +23.4° R</text>
+    <text x="911" y="822" fill="#a7f3d0" font-size="8.5" text-anchor="middle">IAS → 130 | BANK +2°</text>
+
+    <line x1="998" y1="803" x2="1016" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1020" y="778" width="176" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1108" y="795" fill="#f0fdf4" font-size="9.6" font-weight="bold" text-anchor="middle">STEP 2 (t=3→5s | E11)</text>
+    <text x="1108" y="809" fill="#fde047" font-size="9" text-anchor="middle">ENG1_MIX_CUTOFF</text>
+    <text x="1108" y="822" fill="#a7f3d0" font-size="8.5" text-anchor="middle">RELIEF_PSI → 700 psi</text>
+
+    <line x1="1196" y1="803" x2="1214" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1218" y="778" width="166" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1301" y="795" fill="#f0fdf4" font-size="9.6" font-weight="bold" text-anchor="middle">STEP 3 (t=5→12s)</text>
+    <text x="1301" y="809" fill="#fde047" font-size="9" text-anchor="middle">PROP1_FEATHER_BTN</text>
+    <text x="1301" y="822" fill="#a7f3d0" font-size="8.5" text-anchor="middle">22°→88° (~7.0s, 2.4g)</text>
+
+    <line x1="1384" y1="803" x2="1402" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1406" y="778" width="146" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1479" y="795" fill="#f0fdf4" font-size="9.6" font-weight="bold" text-anchor="middle">STEP 4 (TRIMMED)</text>
+    <text x="1479" y="809" fill="#fde047" font-size="9" text-anchor="middle">TRIM_RUD → +14.2°</text>
+    <text x="1479" y="822" fill="#86efac" font-size="8.5" text-anchor="middle">130 mph | +2.0° R</text>
+
+    <!-- All 6 Loss Conditions & Upstream Cascade -->
+    <rect x="812" y="850" width="750" height="98" rx="4" fill="#2c0b12" stroke="#f87171" stroke-width="1.3"/>
+    <text x="824" y="870" fill="#fca5a5" font-size="11.2" font-weight="bold">6 LOSS CONDITIONS &amp; UPSTREAM CASCADE (v2.1-PRODUCTION):</text>
+    <text x="824" y="889" fill="#fecaca" font-size="9.8">• Vmc INVERSION (4.0s dwell): IAS ≤ Vmc (118.0→97.9) OR |yaw_net| &gt; 18k | STALL (3s): IAS ≤ 97.1</text>
+    <text x="824" y="906" fill="#fecaca" font-size="9.8">• STANDPIPE EMPTY / OVERPRESSURE: oil_standpipe ≤ 0 gal (500 psi stall) OR ≥850 psi (3.0s fuse blow)</text>
+    <text x="824" y="923" fill="#fecaca" font-size="9.8">• TERRAIN SINK / ADVERSE BANK: Unfeathered @ 45.0s OR Bank ≤ -2.0° Left / ≥ +8.0° (4.0s dwell)</text>
+    <text x="824" y="940" fill="#fde047" font-size="9.8" font-weight="bold">• UPSTREAM CASCADE: F07 Engine #1 Prop-Ice Mount Tear escalates directly into [F08] ASYM_FEATHER</text>
+  </g>
+</svg>

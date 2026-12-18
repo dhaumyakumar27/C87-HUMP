@@ -993,7 +993,7 @@ export class SoldierCrowd {
         const fn = this.failures[s.assignedFailIdx];
         s.workTimer += dt;
         const helpedCnt = this.countHelpedAssisted();
-        const baseRate = (fn.rejectedByCaptain || helpedCnt === 0) ? 0.042 : 0.34;
+        const baseRate = 0.55;
         const rate = baseRate * s.personalSpeedMult * this.guidanceGlobalMult;
         const capPct = (fn.helpOwner >= 0 && fn.rejectedByCaptain && !fn.helpedByCaptain) ? 70 : 100;
         fn.progress = Math.min(capPct, fn.progress + rate * dt);
@@ -1051,8 +1051,8 @@ export class SoldierCrowd {
     const hx = 2132, hy = 892;
     ctx.fillStyle = rgba(54, 62, 52, 245); ctx.fillRect(hx, hy, 24, 34);
     strokeRect(ctx, hx, hy, 24, 34, 1, rgba(118, 128, 108, 255));
-    const ember = thermal.fuelDepletedFreeze ? rgba(112, 206, 255, 255)
-      : (thermal.engaged ? (thermal.safeEndurance ? rgba(96, 212, 255, 255) : rgba(255, 138, 48, 255)) : rgba(84, 52, 42, 200));
+    const ember = thermal && thermal.fuelDepletedFreeze ? rgba(112, 206, 255, 255)
+      : (thermal && thermal.engaged ? (thermal.safeEndurance ? rgba(96, 212, 255, 255) : rgba(255, 138, 48, 255)) : rgba(84, 52, 42, 200));
     ctx.fillStyle = ember; ctx.beginPath(); ctx.arc(hx + 12, hy + 16, 6, 0, Math.PI * 2); ctx.fill();
 
     if (!blackboxRevealed) return;

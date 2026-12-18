@@ -1,19 +1,15 @@
-// BLUEPRINT 09 // EQUIPMENT ID: EQ_THERMAL_HEATER (Stewart-Warner South Wind Combustion Blueprint)
-// IMPLEMENT CUSTOM BLUEPRINT HERE: Replace drawDefaultBlueprintBridge(...) inside updateAndDraw().
-// ISOLATED WEB BLUEPRINT: Friend's Claude ONLY edits this file to implement Blueprint #9.
-import { BlueprintStatus, BlueprintUI, drawDefaultBlueprintBridge } from './blueprint_api.js';
+// =====================================================================================
+// # BLUEPRINT 09 // F09: ARCTIC ALTIMETRY, SCR-718 J-SCOPE & LORAN-A FIX (F09.svg + FX.svg)
+// =====================================================================================
+import { C87SvgBlueprintViewer } from './blueprint_api.js';
 
 export class Blueprint09 {
   constructor() {
-    this.reset();
+    this.viewer = new C87SvgBlueprintViewer(9, 'SCR-718-C ALTIMETER / AN-APN-4B LORAN HYPERBOLIC FIX', [
+      'STEP 1 [E10]: SET SCR-718 TO HIGH_50K, MATCH LORAN 2503.1 & 1536.8 US -> PLOT FIX (60, 80).',
+      'STEP 2 [E12]: CLIMB ALT IND TO 21,000 FT (20,800-22,000) & STEER HDG 053.1 DEG BEFORE 6:00.',
+    ]);
   }
-
-  reset() {
-    this.initialized = true;
-  }
-
-  updateAndDraw(ctx, g, input) {
-    if (!this.initialized) this.reset();
-    return drawDefaultBlueprintBridge(ctx, g, input, 'blueprints/blueprint_09.js', 'SOUTH WIND PROTOCOL: 1-FUEL SOLENOID OFF / 2-PURGE 15 INHG TO 0 PCT VAPOR / 3-IGNITE COIL / 4-RUN');
-  }
+  reset() { this.viewer.reset(); }
+  updateAndDraw(ctx, g, input) { return this.viewer.updateAndDraw(ctx, g, input); }
 }

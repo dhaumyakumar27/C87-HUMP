@@ -1,0 +1,344 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" style="background:#05101f;font-family:'Consolas','Courier New',monospace;">
+  <defs>
+    <pattern id="gridMinor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0c2642" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="gridMajor" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#gridMinor)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#133a61" stroke-width="1.2"/>
+    </pattern>
+    <filter id="glowRed" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowGreen" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+  </defs>
+
+  <!-- Background & Outer Frame -->
+  <rect width="1600" height="980" fill="#05101f"/>
+  <rect width="1600" height="980" fill="url(#gridMajor)"/>
+  <rect x="10" y="10" width="1580" height="960" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.85"/>
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER TITLE STRIP                                                -->
+  <!-- ===================================================================== -->
+  <rect x="22" y="20" width="1556" height="58" fill="#0b2440" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="38" y="45" fill="#f0f9ff" font-size="17.5" font-weight="bold" letter-spacing="1.0">SUBSYSTEM BLUEPRINT 04/10 — [F04] HEATER_SMOKE: STEWART-WARNER 906-A, 15" MAP PURGE &amp; G-1 / A-12 OXYGEN</text>
+  <text x="38" y="66" fill="#7dd3fc" font-size="12">DWG NO: C87-F04-V2.1  |  PORTALS: E12 (STA 1.50 INT), E09 (STA 3.80 INT), E13 (STA 0.80 INT)  |  LADDERS: L5, L6  |  ALT: 24,000 FT (294.7 mmHg)</text>
+  <rect x="1352" y="31" width="212" height="36" rx="4" fill="#064e3b" stroke="#4ade80" stroke-width="1.3"/>
+  <text x="1458" y="47" fill="#86efac" font-size="11.5" font-weight="bold" text-anchor="middle">SCHEMA v2.1-PRODUCTION</text>
+  <text x="1458" y="61" fill="#d1fae5" font-size="10" text-anchor="middle">5 CREW | 228.0 MIN TRANSIT</text>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 1 (UPPER-LEFT): NOSE HEATER [E13], CABIN CO & 15" MAP PURGE     -->
+  <!-- ===================================================================== -->
+  <g id="heater-venturi-panel">
+    <rect x="22" y="92" width="760" height="474" fill="#07192e" fill-opacity="0.90" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="36" y="114" fill="#7dd3fc" font-size="13.5" font-weight="bold">1. STEWART-WARNER 906-A NOSE HEATER [E13] &amp; 15 inHg MAP VENTURI PURGE [E12]</text>
+
+    <!-- [A] Stewart-Warner South Wind 906-A Heater Cutaway (E13, STA 0.80) -->
+    <rect x="38" y="132" width="286" height="236" rx="4" fill="#2c0b12" stroke="#f87171" stroke-width="1.6"/>
+    <text x="181" y="152" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">[A] STEWART-WARNER 906-A [E13]</text>
+    <text x="181" y="166" fill="#cbd5e1" font-size="9" text-anchor="middle">STA 0.80 Nose Bay | 40,000 BTU/hr | 100-Oct</text>
+
+    <!-- Concentric Stainless Combustion Barrel Graphic -->
+    <rect x="56" y="178" width="250" height="70" rx="10" fill="#1c0a12" stroke="#94a3b8" stroke-width="1.8"/>
+    <rect x="78" y="190" width="204" height="46" rx="6" fill="#450a0a" stroke="#fbbf24" stroke-width="1.6"/>
+    <!-- Cracked Weld Seam + Backfire Burst -->
+    <polyline points="172,190 182,178 190,192 200,176" fill="none" stroke="#f87171" stroke-width="2.4" filter="url(#glowRed)"/>
+    <text x="181" y="210" fill="#fde047" font-size="9.5" font-weight="bold" text-anchor="middle">CRACKED INCONEL 321 TUBE</text>
+    <text x="181" y="226" fill="#fecaca" font-size="9" text-anchor="middle">0.014" Jet | Fouled Spark Backfire!</text>
+
+    <!-- [B] Dual Fuel Shutoff Paths (CB04 Solenoid + E13 Manual Fallback) -->
+    <rect x="52" y="260" width="258" height="96" rx="3" fill="#040e1c" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="181" y="278" fill="#86efac" font-size="10" font-weight="bold" text-anchor="middle">[B] DUAL AVGAS SHUTOFF (v2.1 CB04)</text>
+    <text x="62" y="295" fill="#7dd3fc" font-size="9.2">• Remote E12: HEATER_FUEL_CUTOFF (CB04)</text>
+    <text x="62" y="311" fill="#fde047" font-size="9.2">• Manual E13: HEATER_MANUAL_VALVE (8s)</text>
+    <text x="62" y="328" fill="#fca5a5" font-size="9.2" font-weight="bold">• Ongoing CO Inflow: +0.085 ft³/s (+125/s)</text>
+    <text x="62" y="345" fill="#f87171" font-size="9.2" font-weight="bold">• UNSHUT FIRE CASCADE → [F06] @ 90.0 s!</text>
+
+    <!-- CO/Smoke Blast Duct [A] -> [D] Flight Deck Cabin -->
+    <line x1="324" y1="214" x2="394" y2="214" stroke="#f87171" stroke-width="5" stroke-dasharray="7,3" marker-end="url(#arrRed)"/>
+    <text x="359" y="201" fill="#fca5a5" font-size="9.5" font-weight="bold" text-anchor="middle">SMOKE/CO</text>
+    <text x="359" y="232" fill="#fde047" font-size="9" text-anchor="middle">1,600 PPM!</text>
+
+    <!-- [D] Unpressurized Flight Deck Cabin (680 ft^3) -->
+    <rect x="398" y="132" width="368" height="236" rx="5" fill="#18121e" stroke="#fbbf24" stroke-width="1.8"/>
+    <text x="582" y="152" fill="#fde047" font-size="11.5" font-weight="bold" text-anchor="middle">[D] FLIGHT DECK CABIN (V = 680.0 FT³)</text>
+    <text x="582" y="167" fill="#cbd5e1" font-size="9.2" text-anchor="middle">Unpressurized 24,000 ft | -10°C (263.15 K) | ρ = 0.001065 slug/ft³</text>
+
+    <!-- Cabin Telemetry Boxes -->
+    <rect x="414" y="180" width="162" height="84" rx="3" fill="#2c0b12" stroke="#f87171"/>
+    <text x="495" y="198" fill="#fca5a5" font-size="10" font-weight="bold" text-anchor="middle">CO_METER (CABIN)</text>
+    <text x="495" y="220" fill="#f87171" font-size="15" font-weight="bold" text-anchor="middle">1,600 PPM</text>
+    <text x="495" y="238" fill="#fde047" font-size="9" text-anchor="middle">Safe Clear: ≤ 50.0 ppm</text>
+    <text x="495" y="254" fill="#86efac" font-size="8.8" text-anchor="middle">Purge Time: 76.1 s</text>
+
+    <rect x="588" y="180" width="162" height="84" rx="3" fill="#2c0b12" stroke="#f87171"/>
+    <text x="669" y="198" fill="#fca5a5" font-size="10" font-weight="bold" text-anchor="middle">CREW BLOOD COHb</text>
+    <text x="669" y="220" fill="#fde047" font-size="15" font-weight="bold" text-anchor="middle">14.0% ↑</text>
+    <text x="669" y="238" fill="#f87171" font-size="9" font-weight="bold" text-anchor="middle">Blackout: ≥ 30.0%!</text>
+    <text x="669" y="254" fill="#86efac" font-size="8.8" text-anchor="middle">PURE_100 Peaks ~16.8%</text>
+
+    <!-- [E] Sliding Dump Vent Louver (STA 1.20) -->
+    <rect x="414" y="276" width="336" height="78" rx="4" fill="#062822" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="582" y="295" fill="#86efac" font-size="10.8" font-weight="bold" text-anchor="middle">[E] SLIDING DUMP VENT [CABIN_DUMP_VENT]</text>
+    <text x="582" y="311" fill="#e2e8f0" font-size="9.5" text-anchor="middle">Orifice CdA = 0.25 ft² | Slider: 0% → 100% (5% steps)</text>
+    <text x="582" y="328" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">OUTWARD FLOW @ 15.0" MAP: V̇_purge = 30.95 ft³/s</text>
+    <text x="582" y="344" fill="#a7f3d0" font-size="9" text-anchor="middle">Time Constant τ = 21.97 s | Close ≤5% after CO ≤ 50 ppm</text>
+
+    <!-- Venturi Suction Coupling Arrow [C] -> [E] -->
+    <path d="M 582,354 L 582,396" fill="none" stroke="#4ade80" stroke-width="4" marker-end="url(#arrGreen)"/>
+    <text x="666" y="381" fill="#86efac" font-size="9.5" font-weight="bold">ΔP_venturi = 8.16 psf OUT</text>
+
+    <!-- [C] Inboard Engines #2 & #3 MAP Throttle Venturi Controller -->
+    <rect x="38" y="398" width="728" height="152" rx="4" fill="#09223d" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="52" y="418" fill="#7dd3fc" font-size="11.5" font-weight="bold">[C] INBOARD ENGINES #2 &amp; #3 MAP DIFFERENTIAL VENTURI [MAP_ENG_23] (E12)</text>
+
+    <!-- Horizontal MAP Scale Bar (10" to 42" inHg) -->
+    <!-- <14" Shock Cooling Red -->
+    <rect x="56" y="436" width="128" height="44" fill="#7f1d1d" fill-opacity="0.78" stroke="#f87171" stroke-width="1.5"/>
+    <text x="120" y="455" fill="#fecaca" font-size="9.5" font-weight="bold" text-anchor="middle">SHOCK COOL</text>
+    <text x="120" y="470" fill="#fca5a5" font-size="8.6" text-anchor="middle">&lt;14.0" (10s dwell)</text>
+    <!-- 14-17" Optimal Purge Window Green -->
+    <rect x="184" y="436" width="136" height="44" fill="#064e3b" fill-opacity="0.9" stroke="#4ade80" stroke-width="2"/>
+    <text x="252" y="455" fill="#86efac" font-size="10" font-weight="bold" text-anchor="middle">PURGE WINDOW</text>
+    <text x="252" y="470" fill="#fde047" font-size="9" font-weight="bold" text-anchor="middle">14.0–17.0" (OPT 15)</text>
+    <!-- 17-32" Weak Suction Amber -->
+    <rect x="320" y="436" width="234" height="44" fill="#78350f" fill-opacity="0.55" stroke="#fbbf24" stroke-width="1.3"/>
+    <text x="437" y="455" fill="#fde047" font-size="9.8" font-weight="bold" text-anchor="middle">WEAK VENTURI SUCTION (ΔP ↓)</text>
+    <text x="437" y="470" fill="#fef08a" font-size="8.6" text-anchor="middle">ΔP = 0.48·(32.0 - MAP) → Too Slow!</text>
+    <!-- >=32" Cruise Restore / Zero Suction Blue -->
+    <rect x="554" y="436" width="194" height="44" fill="#0c4a6e" fill-opacity="0.7" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="651" y="455" fill="#7dd3fc" font-size="9.8" font-weight="bold" text-anchor="middle">ZERO SUCTION / CRUISE</text>
+    <text x="651" y="470" fill="#bae6fd" font-size="8.8" text-anchor="middle">≥32.0" (Start/Restore 36.0")</text>
+
+    <!-- Optimal 15.0" Pin (x=226) -->
+    <circle cx="226" cy="458" r="5.5" fill="#4ade80" filter="url(#glowGreen)"/>
+    <text x="56" y="502" fill="#e2e8f0" font-size="9.5">Physics: At 36.0" cruise, inboard propwash overpressurizes fuselage cheeks (0 suction). Pulling #2/#3</text>
+    <text x="56" y="518" fill="#86efac" font-size="9.5" font-weight="bold">to 15.0 inHg establishes 8.16 psf outward suction → clears CO ≤ 50 ppm in 76.1 s; then restore ≥ 32.0".</text>
+    <text x="56" y="537" fill="#94a3b8" font-size="8.8">Throttle Range: 10.0 – 42.0 inHg (0.5" steps) | Altitude: 24,000 ft (P_atm = 294.7 mmHg = 5.70 psia)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 2 (UPPER-RIGHT): 18x G-1 OXYGEN BANK [E09] & A-12 REGULATOR     -->
+  <!-- ===================================================================== -->
+  <g id="oxygen-system-panel">
+    <rect x="796" y="92" width="782" height="474" fill="#07192e" fill-opacity="0.90" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="810" y="114" fill="#7dd3fc" font-size="13.5" font-weight="bold">2. 18x TYPE G-1 LOW-PRESSURE OXYGEN BANK [E09] (STA 3.80) &amp; TYPE A-12 REGULATORS [E12]</text>
+
+    <!-- TOP HALF: BANK A (LEAKING) + ISOLATION VALVE + BANK B (INTACT) -->
+    <!-- [H] Bank A Port (9x Cracked G-1) -->
+    <rect x="812" y="132" width="234" height="170" rx="5" fill="#2c0b12" stroke="#f87171" stroke-width="1.6"/>
+    <text x="929" y="152" fill="#fca5a5" font-size="10.8" font-weight="bold" text-anchor="middle">[H] BANK A (9x G-1 PORT)</text>
+    <text x="929" y="166" fill="#fecaca" font-size="9" text-anchor="middle">STA 3.80 [E09] | CRACKED MANIFOLD</text>
+    <!-- 4 Mini Yellow Wire-Wound Bottles -->
+    <g fill="#eab308" stroke="#fef08a" stroke-width="1.2">
+      <rect x="832" y="178" width="32" height="58" rx="8"/><rect x="876" y="178" width="32" height="58" rx="8"/>
+      <rect x="920" y="178" width="32" height="58" rx="8"/><rect x="964" y="178" width="32" height="58" rx="8"/>
+    </g>
+    <text x="929" y="256" fill="#f87171" font-size="10.5" font-weight="bold" text-anchor="middle">LEAK: -0.75 PSI / SEC!</text>
+    <text x="929" y="272" fill="#fde047" font-size="9.2" text-anchor="middle">Start 315.0 psi → Cutoff 291.6 psi</text>
+    <text x="929" y="288" fill="#fecaca" font-size="9" text-anchor="middle">Max Isolation Window: 31.2 sec</text>
+
+    <!-- [I] Cross-Over Brass Isolation Valve (E09) -->
+    <line x1="1046" y1="216" x2="1088" y2="216" stroke="#f87171" stroke-width="4" stroke-dasharray="5,3"/>
+    <rect x="1090" y="154" width="164" height="126" rx="4" fill="#09223d" stroke="#fbbf24" stroke-width="1.8"/>
+    <text x="1172" y="174" fill="#fde047" font-size="10.2" font-weight="bold" text-anchor="middle">[I] O2_BANK_A_ISO</text>
+    <circle cx="1172" cy="212" r="22" fill="#040e1c" stroke="#4ade80" stroke-width="2"/>
+    <line x1="1154" y1="212" x2="1190" y2="212" stroke="#fde047" stroke-width="4"/>
+    <text x="1172" y="250" fill="#86efac" font-size="9.5" font-weight="bold" text-anchor="middle">SHUT @ t=20s (Via L5)</text>
+    <text x="1172" y="266" fill="#7dd3fc" font-size="9.2" text-anchor="middle">Traps 300.0 psi in B</text>
+    <line x1="1254" y1="216" x2="1294" y2="216" stroke="#4ade80" stroke-width="4"/>
+
+    <!-- [J] Bank B Starboard (9x Intact G-1) -->
+    <rect x="1296" y="132" width="266" height="170" rx="5" fill="#062822" stroke="#4ade80" stroke-width="1.8"/>
+    <text x="1429" y="152" fill="#86efac" font-size="10.8" font-weight="bold" text-anchor="middle">[J] BANK B (9x G-1 INTACT)</text>
+    <text x="1429" y="166" fill="#a7f3d0" font-size="9" text-anchor="middle">SAE 4130 Wire-Wound | 34.41 L/ea</text>
+    <g fill="#eab308" stroke="#fef08a" stroke-width="1.2">
+      <rect x="1316" y="178" width="34" height="58" rx="8"/><rect x="1364" y="178" width="34" height="58" rx="8"/>
+      <rect x="1412" y="178" width="34" height="58" rx="8"/><rect x="1460" y="178" width="34" height="58" rx="8"/>
+      <rect x="1508" y="178" width="34" height="58" rx="8"/>
+    </g>
+    <text x="1429" y="254" fill="#fde047" font-size="10.5" font-weight="bold" text-anchor="middle">P_iso = 300.0 PSI (50 PSI FLOOR)</text>
+    <text x="1429" y="271" fill="#f0fdf4" font-size="9.8" font-weight="bold" text-anchor="middle">Usable BTPS Vol: 16,008.9 L</text>
+    <text x="1429" y="288" fill="#a7f3d0" font-size="8.8" text-anchor="middle">T_body 310.15 K / T_cab 263.15 K</text>
+
+    <!-- Pure O2 Copper Manifold Pipe Down from Bank B -> A-12 Regulator -->
+    <path d="M 1429,302 L 1429,340 L 1185,340" fill="none" stroke="#4ade80" stroke-width="4" marker-end="url(#arrGreen)"/>
+    <text x="1340" y="331" fill="#86efac" font-size="9.5" font-weight="bold">PURE AN-O-2 MANIFOLD</text>
+
+    <!-- BOTTOM HALF: [F][G] TYPE A-12 DILUTER-DEMAND REGULATOR (5x CREW) -->
+    <rect x="812" y="324" width="750" height="228" rx="5" fill="#09223d" stroke="#38bdf8" stroke-width="1.6"/>
+    <text x="826" y="344" fill="#7dd3fc" font-size="11.5" font-weight="bold">[F][G] PIONEER / ARO TYPE A-12 DILUTER-DEMAND REGULATOR [E12] (5x CREW @ 15 L/min)</text>
+
+    <!-- Internal Regulator Cutaway Diagram (Left Sub-Box) -->
+    <rect x="826" y="356" width="292" height="182" rx="4" fill="#040e1c" stroke="#7dd3fc" stroke-width="1.3"/>
+    <text x="972" y="374" fill="#e0f2fe" font-size="10" font-weight="bold" text-anchor="middle">A-12 ANEROID &amp; FLAPPER CUTAWAY</text>
+    <!-- Aneroid Bellows -->
+    <polyline points="846,396 876,403 846,410 876,417 846,424 876,431" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
+    <text x="862" y="448" fill="#fde047" font-size="8.5" text-anchor="middle">ANEROID</text>
+    <text x="862" y="459" fill="#94a3b8" font-size="8" text-anchor="middle">(Altitude)</text>
+    <!-- Cabin Air Diluter Flapper -->
+    <rect x="900" y="394" width="84" height="52" rx="3" fill="#1e3a5f" stroke="#4ade80" stroke-width="1.4"/>
+    <line x1="916" y1="406" x2="968" y2="434" stroke="#f87171" stroke-width="3.2"/>
+    <text x="942" y="460" fill="#fca5a5" font-size="8.6" font-weight="bold" text-anchor="middle">DILUTER FLAPPER</text>
+    <text x="942" y="472" fill="#86efac" font-size="8.2" text-anchor="middle">PURE_100 CLAMPS SHUT</text>
+    <!-- Demand Diaphragm & [G] Flow Blinker -->
+    <circle cx="1054" cy="422" r="30" fill="#09213c" stroke="#4ade80" stroke-width="1.8"/>
+    <rect x="1032" y="416" width="44" height="12" fill="#f8fafc"/>
+    <text x="1054" y="468" fill="#86efac" font-size="8.8" font-weight="bold" text-anchor="middle">[G] A-3 BLINKER</text>
+    <text x="972" y="496" fill="#7dd3fc" font-size="9.2" font-weight="bold" text-anchor="middle">AUTO_MIX @ 24,000 ft: 89.8% O₂ / 10.2% Cab</text>
+    <text x="972" y="512" fill="#fca5a5" font-size="8.8" text-anchor="middle">Bank A Leak Penalty: 35% Cab Air = 560 ppm CO!</text>
+    <text x="972" y="528" fill="#a7f3d0" font-size="8.8" text-anchor="middle">Demand Flow = 75.0 L/min (100%) | 67.35 (AUTO)</text>
+
+    <!-- 3-Mode Selector Comparison Table (Right Sub-Box) -->
+    <rect x="1132" y="356" width="416" height="182" rx="4" fill="#040e1c" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="1340" y="375" fill="#86efac" font-size="10.5" font-weight="bold" text-anchor="middle">A12_MODE PHYSICS COMPARISON @ 24,000 FT</text>
+
+    <!-- OFF Row -->
+    <rect x="1144" y="386" width="392" height="40" rx="3" fill="#2c0b12" stroke="#f87171"/>
+    <text x="1154" y="402" fill="#fca5a5" font-size="10" font-weight="bold">OFF (21% O₂)</text>
+    <text x="1256" y="402" fill="#f87171" font-size="10" font-weight="bold">P_AO2 = 2.0 mmHg (&lt;60!)</text>
+    <text x="1154" y="418" fill="#fecaca" font-size="8.8">100% Cabin CO | Fatal Hypoxia Blackout in 15.0 s dwell!</text>
+
+    <!-- PURE_100 Row -->
+    <rect x="1144" y="434" width="392" height="44" rx="3" fill="#0c2d4d" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="1154" y="451" fill="#7dd3fc" font-size="10" font-weight="bold">PURE_100 (100%)</text>
+    <text x="1264" y="451" fill="#86efac" font-size="10" font-weight="bold">P_AO2 = 197.7 mmHg | 0 ppm CO</text>
+    <text x="1154" y="468" fill="#fde047" font-size="8.8">MANDATORY DURING PURGE! | Endurance: 213.5m (&lt;228m!)</text>
+
+    <!-- AUTO_MIX Row -->
+    <rect x="1144" y="486" width="392" height="44" rx="3" fill="#064e3b" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="1154" y="503" fill="#86efac" font-size="10" font-weight="bold">AUTO_MIX (89.8%)</text>
+    <text x="1264" y="503" fill="#f0fdf4" font-size="10" font-weight="bold">P_AO2 = 172.4 mmHg | 236.3m!</text>
+    <text x="1154" y="520" fill="#a7f3d0" font-size="8.8">RETURN HERE ONCE CO ≤ 50 PPM → SURVIVES 228.0 MIN!</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 3 (BOTTOM-LEFT): CO/COHb KINETICS & ENDURANCE TRADE-OFF CHART   -->
+  <!-- ===================================================================== -->
+  <g id="kinetics-endurance-panel">
+    <rect x="22" y="580" width="760" height="380" fill="#07192e" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="36" y="603" fill="#7dd3fc" font-size="13.5" font-weight="bold">3. CO VENTURI WASHOUT, COHb KINETICS &amp; BANK B ENDURANCE TRADE-OFF</text>
+
+    <!-- CHART A: EXPONENTIAL CO PURGE & COHb CURVE -->
+    <rect x="40" y="618" width="724" height="162" rx="4" fill="#040e1c" stroke="#1e4d7a" stroke-width="1.2"/>
+    <text x="54" y="637" fill="#fde047" font-size="10.8" font-weight="bold">A. CABIN CO PURGE @ 15.0" MAP (1,600 → 50 PPM IN 76.1 s) &amp; COHb RESPONSE:</text>
+    <!-- Axes -->
+    <line x1="88" y1="650" x2="88" y2="758" stroke="#64748b" stroke-width="1.4"/>
+    <line x1="88" y1="758" x2="736" y2="758" stroke="#64748b" stroke-width="1.4"/>
+    <!-- 50 ppm Safe Line -->
+    <line x1="88" y1="746" x2="736" y2="746" stroke="#4ade80" stroke-width="1.2" stroke-dasharray="5,3"/>
+    <text x="732" y="741" fill="#4ade80" font-size="8.8" text-anchor="end">50 ppm SAFE RE-ENTRY</text>
+    <!-- Exponential CO Decay Curve (t=0..90s) -->
+    <path d="M 88,656 Q 210,725 360,740 T 620,746 L 736,748" fill="none" stroke="#38bdf8" stroke-width="3"/>
+    <!-- Unsealed AUTO_MIX COHb Rising to 30% Blackout (Red Dashed) -->
+    <path d="M 88,718 L 410,654" fill="none" stroke="#f87171" stroke-width="2.4" stroke-dasharray="6,3"/>
+    <circle cx="410" cy="654" r="5" fill="#f87171"/>
+    <text x="422" y="659" fill="#fca5a5" font-size="9.5" font-weight="bold">30% COHb BLACKOUT (48–57s if unsealed!)</text>
+    <!-- PURE_100 COHb Peak & Washout (Green Solid) -->
+    <path d="M 88,718 L 152,707 L 620,713 L 736,716" fill="none" stroke="#4ade80" stroke-width="2.6"/>
+    <text x="275" y="701" fill="#86efac" font-size="9.5" font-weight="bold">PURE_100 Seals Mask (~16.8% peak → washout)</text>
+    <!-- t=76.1s Latch Marker -->
+    <line x1="600" y1="650" x2="600" y2="758" stroke="#fde047" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <circle cx="600" cy="746" r="5" fill="#fde047"/>
+    <text x="600" y="772" fill="#fde047" font-size="9.5" font-weight="bold" text-anchor="middle">t = 76.1s: CO ≤ 50 ppm (SWITCH → AUTO_MIX)</text>
+    <text x="82" y="660" fill="#7dd3fc" font-size="8.5" text-anchor="end">1600</text>
+    <text x="82" y="720" fill="#fde047" font-size="8.5" text-anchor="end">14%</text>
+    <text x="88" y="772" fill="#94a3b8" font-size="9" text-anchor="middle">0s</text>
+
+    <!-- CHART B: BANK B ENDURANCE SURVIVAL BARS VS 228.0 MIN KUNMING CORRIDOR -->
+    <rect x="40" y="792" width="724" height="156" rx="4" fill="#040e1c" stroke="#1e4d7a" stroke-width="1.2"/>
+    <text x="54" y="812" fill="#7dd3fc" font-size="10.8" font-weight="bold">B. BANK B (9x G-1 @ 300.0 PSI) ENDURANCE VS. 228.0 MIN KUNMING TRANSIT:</text>
+
+    <!-- 228.0 min Required Vertical Threshold Line (x=590) -->
+    <line x1="590" y1="824" x2="590" y2="938" stroke="#fde047" stroke-width="2.4" stroke-dasharray="5,3"/>
+    <text x="590" y="947" fill="#fde047" font-size="9.5" font-weight="bold" text-anchor="middle">228.0 MIN REQUIRED</text>
+
+    <!-- Bar 1: Left on PURE_100 -> 213.5 min (FAIL) -->
+    <text x="54" y="844" fill="#fca5a5" font-size="9.8" font-weight="bold">1) Left on PURE_100 (75.0 L/m):</text>
+    <rect x="268" y="828" width="288" height="24" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+    <text x="412" y="844" fill="#fecaca" font-size="10" font-weight="bold" text-anchor="middle">213.5 MIN — 14.5 MIN SHORT (FAIL!)</text>
+
+    <!-- Bar 2: Switched Back to AUTO_MIX after 76.1s Purge -> 237.6 min total (PASS!) -->
+    <text x="54" y="882" fill="#86efac" font-size="9.8" font-weight="bold">2) Purge + AUTO_MIX (67.35 L/m):</text>
+    <rect x="268" y="866" width="356" height="24" fill="#064e3b" stroke="#4ade80" stroke-width="1.8"/>
+    <text x="446" y="882" fill="#f0fdf4" font-size="10" font-weight="bold" text-anchor="middle">236.3 MIN REM (237.6 TOTAL) — SURVIVES!</text>
+
+    <!-- Bar 3: Late Isolation >31.2s (<291.6 psi) -> Fails even on AUTO_MIX -->
+    <text x="54" y="920" fill="#fde047" font-size="9.8" font-weight="bold">3) Late Iso (&gt;31.2s | &lt;291.6 psi):</text>
+    <rect x="268" y="904" width="256" height="24" fill="#78350f" stroke="#fbbf24" stroke-width="1.4"/>
+    <text x="396" y="920" fill="#fef08a" font-size="9.8" font-weight="bold" text-anchor="middle">&lt; 228.0 MIN EVEN ON AUTO_MIX (FAIL!)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 4 (BOTTOM-RIGHT): EQUATIONS, WORKFLOW & v2.1 LOSS/CASCADE MATRIX-->
+  <!-- ===================================================================== -->
+  <g id="math-timeline-panel">
+    <rect x="796" y="580" width="782" height="380" fill="#07192e" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="810" y="603" fill="#7dd3fc" font-size="13.5" font-weight="bold">4. GOVERNING EQUATIONS, WORKFLOW TIMELINE &amp; v2.1 LOSS / CASCADE MATRIX</text>
+
+    <!-- Equations Box -->
+    <rect x="812" y="616" width="750" height="124" rx="4" fill="#040e1c" stroke="#1e4d7a" stroke-width="1.2"/>
+    <text x="824" y="636" fill="#fde047" font-size="11" font-weight="bold">CORE EQUATIONS (DALTON ALVEOLAR, VENTURI PURGE, COHb &amp; BTPS GAS LAW):</text>
+    <text x="824" y="656" fill="#e0f2fe" font-size="10.6">1) FiO2,auto = 0.21 + 0.79·(760 - 294.7)/(760 - 225.7) = 0.898 | P_AO2 = FiO2·(247.7) - 50</text>
+    <text x="824" y="675" fill="#e0f2fe" font-size="10.6">2) ΔP_v = 0.48·(32.0 - MAP) | V̇_p = 0.25·u_v·sqrt(2ΔP_v/ρ) | t_clr = (680/V̇_p)·ln(1600/50)</text>
+    <text x="824" y="694" fill="#e0f2fe" font-size="10.6">3) d(COHb)/dt = 5e-4·(f_cab·C_CO) - k_clear·COHb   (f_cab = 0 on PURE_100, 0.35 leaking)</text>
+    <text x="824" y="713" fill="#86efac" font-size="10.6">4) t_end = [9·34.41·((P_iso - 50)/5.70)·(310.15/263.15)] / (5·15.0·FiO2) ≥ 228.0 min</text>
+    <text x="824" y="732" fill="#7dd3fc" font-size="9.6">BTPS Factor: 64.035 L/psi | 300 psi → 16,008.9 L | 1.27m Purge uses 95.2 L → 15,913.7 L / 67.35 = 236.3 m</text>
+
+    <!-- Verified Winning Workflow -->
+    <rect x="812" y="750" width="750" height="90" rx="4" fill="#062822" stroke="#4ade80" stroke-width="1.3"/>
+    <text x="824" y="769" fill="#86efac" font-size="11.2" font-weight="bold">VERIFIED WINNING WORKFLOW (ISOLATE ≤ 31.2 s | CLEAR CO @ 86 s | RESTORE AUTO_MIX):</text>
+
+    <rect x="824" y="778" width="176" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="912" y="795" fill="#f0fdf4" font-size="9.6" font-weight="bold" text-anchor="middle">STEP 1 (t=0→10s | E12)</text>
+    <text x="912" y="809" fill="#fde047" font-size="9" text-anchor="middle">Shut Heater + PURE_100</text>
+    <text x="912" y="822" fill="#a7f3d0" font-size="8.5" text-anchor="middle">Vent 100% | MAP 15.0"</text>
+
+    <line x1="1000" y1="803" x2="1016" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1020" y="778" width="170" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1105" y="795" fill="#f0fdf4" font-size="9.6" font-weight="bold" text-anchor="middle">STEP 2 (t=10→20s | E09)</text>
+    <text x="1105" y="809" fill="#fde047" font-size="9" text-anchor="middle">Sprint L5 → Shut Bank A</text>
+    <text x="1105" y="822" fill="#a7f3d0" font-size="8.5" text-anchor="middle">Traps 300.0 psi (&gt;291.6)</text>
+
+    <line x1="1190" y1="803" x2="1206" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1210" y="778" width="166" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1293" y="795" fill="#f0fdf4" font-size="9.6" font-weight="bold" text-anchor="middle">STEP 3 (t=86s PURGE)</text>
+    <text x="1293" y="809" fill="#7dd3fc" font-size="9" text-anchor="middle">Wait 76.1s Venturi Flush</text>
+    <text x="1293" y="822" fill="#a7f3d0" font-size="8.5" text-anchor="middle">CO ≤ 50 ppm Latched</text>
+
+    <line x1="1376" y1="803" x2="1392" y2="803" stroke="#4ade80" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+    <rect x="1396" y="778" width="156" height="50" rx="3" fill="#0b3b2e" stroke="#4ade80"/>
+    <text x="1474" y="795" fill="#f0fdf4" font-size="9.6" font-weight="bold" text-anchor="middle">STEP 4 (E12 RESTORE)</text>
+    <text x="1474" y="809" fill="#fde047" font-size="9" text-anchor="middle">A12 → AUTO_MIX</text>
+    <text x="1474" y="822" fill="#a7f3d0" font-size="8.5" text-anchor="middle">Vent ≤5% | MAP ≥32"</text>
+
+    <!-- All 5 v2.1 Loss Conditions & Cascades -->
+    <rect x="812" y="850" width="750" height="98" rx="4" fill="#2c0b12" stroke="#f87171" stroke-width="1.3"/>
+    <text x="824" y="870" fill="#fca5a5" font-size="11.2" font-weight="bold">5 LOSS CONDITIONS &amp; CROSS-SYSTEM CASCADES (v2.1-PRODUCTION):</text>
+    <text x="824" y="889" fill="#fecaca" font-size="9.8">• COHb BLACKOUT / HYPOXIA: COHb ≥ 30.0% (AUTO_MIX in smoke) OR P_AO2 &lt; 60 mmHg (15.0s dwell)</text>
+    <text x="824" y="906" fill="#fecaca" font-size="9.8">• OXYGEN EXHAUSTED (v2.1 Unconditional): t_endurance_auto_proj &lt; 228.0 min (P_iso &lt; 291.6 psi)</text>
+    <text x="824" y="923" fill="#fecaca" font-size="9.8">• SHOCK COOLING (10s dwell): MAP_ENG_23 &lt; 14.0 inHg | NOSE FIRE (90s → F06): Heater unshut</text>
+    <text x="824" y="940" fill="#fde047" font-size="9.8" font-weight="bold">• F05 CB04 DEPENDENCY: If CB04 off, E12 solenoid locks out → sprint E13 (STA 0.80) manual valve!</text>
+  </g>
+</svg>
