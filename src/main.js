@@ -25,16 +25,16 @@ const ModalMode = {
 };
 
 const BLACKBOX_ERRORS = [
-  { code: 'ERR-01', system: 'HOIST CABLE WINCH',      detail: 'JAMMED 3:1 SPUR GEAR PAWL & TENSION DRUM' },
+  { code: 'ERR-01', system: 'HOIST CABLE WINCH', detail: 'JAMMED 3:1 SPUR GEAR PAWL & TENSION DRUM' },
   { code: 'ERR-02', system: 'HYDRAULIC 1050 PSI TWR', detail: 'ACCUMULATOR SPHERES LOW - REOPEN BYPASS' },
-  { code: 'ERR-03', system: '800A DC / 400HZ BUS',    detail: 'SWITCHGEAR TRIPPED - CARBON PILE UNBALANCED' },
-  { code: 'ERR-04', system: 'MARENG FUEL MANIFOLD',   detail: 'CELL 4 VAPOR LOCK - 4-VALVE CROSSFEED STUCK' },
-  { code: 'ERR-05', system: 'R-1830 & B-22 TURBO',    detail: 'EXHAUST WASTEGATE & SCINTILLA MAGS OFF SYNC' },
-  { code: 'ERR-06', system: 'SCR-717 WALL RADAR',     detail: 'GREEN PPI DOME UNSYNCED - MAGNETRON T/R OFF' },
-  { code: 'ERR-07', system: 'AN/APN-4 & C-1 GYRO',    detail: 'HYPERBOLIC TRACE DRIFT - YAW SERVO OPEN' },
-  { code: 'ERR-08', system: 'TYPE G-1 O2 RACK',       detail: 'A-12 REGULATOR FROST LEAK - PRESSURE AT 180' },
-  { code: 'ERR-09', system: 'SOUTH WIND HEATER',      detail: 'RAW AVGAS POOLING - 15 INHG SMOKE PURGE REQ' },
-  { code: 'ERR-10', system: 'PITOT & SCS-51 ILS',     detail: 'NOSE PROBE ICED - 90/150HZ CROSSHAIR OFF' },
+  { code: 'ERR-03', system: '800A DC / 400HZ BUS', detail: 'SWITCHGEAR TRIPPED - CARBON PILE UNBALANCED' },
+  { code: 'ERR-04', system: 'MARENG FUEL MANIFOLD', detail: 'CELL 4 VAPOR LOCK - 4-VALVE CROSSFEED STUCK' },
+  { code: 'ERR-05', system: 'R-1830 & B-22 TURBO', detail: 'EXHAUST WASTEGATE & SCINTILLA MAGS OFF SYNC' },
+  { code: 'ERR-06', system: 'SCR-717 WALL RADAR', detail: 'GREEN PPI DOME UNSYNCED - MAGNETRON T/R OFF' },
+  { code: 'ERR-07', system: 'AN/APN-4 & C-1 GYRO', detail: 'HYPERBOLIC TRACE DRIFT - YAW SERVO OPEN' },
+  { code: 'ERR-08', system: 'TYPE G-1 O2 RACK', detail: 'A-12 REGULATOR FROST LEAK - PRESSURE AT 180' },
+  { code: 'ERR-09', system: 'SOUTH WIND HEATER', detail: 'RAW AVGAS POOLING - 15 INHG SMOKE PURGE REQ' },
+  { code: 'ERR-10', system: 'PITOT & SCS-51 ILS', detail: 'NOSE PROBE ICED - 90/150HZ CROSSHAIR OFF' },
 ];
 
 const FIVE_MIN_SECS = 300.0;
@@ -535,7 +535,7 @@ async function boot() {
     }
 
     if ([ModalMode.DOOR_LOCK_MECHANISM, ModalMode.BLACKBOX_LPP, ModalMode.PORTAL_BLOCK, ModalMode.BLUEPRINT_PORTAL].includes(modalMode) &&
-        modalOverlayAlpha < 0.92) {
+      modalOverlayAlpha < 0.92) {
       const rad = Math.max(14, 36 - modalFocusTimer * 32);
       const a = Math.floor((1 - modalOverlayAlpha) * 230);
       const rc = (modalMode === ModalMode.BLACKBOX_LPP || modalMode === ModalMode.BLUEPRINT_PORTAL)
@@ -669,7 +669,7 @@ async function boot() {
       } else if (nearbyAssistIdx >= 0) {
         prompt = `PRESS [ENTER] TO SOLVE WITH CREW: ${soldiers.failures[nearbyAssistIdx].label}`;
       } else if (panelsRevealed && thermal.engaged && !thermal.safeEndurance && !thermal.fuelDepletedFreeze &&
-                 Math.abs(captain.x - 2144) <= 56 && Math.abs(captain.y - 928) <= 32) {
+        Math.abs(captain.x - 2144) <= 56 && Math.abs(captain.y - 928) <= 32) {
         prompt = 'HEATER OVERDRIVE ACTIVE! PRESS [ENTER] TO LOWER TEMP FOR >=30M';
       } else if (captain.nearLockedDoor && !captain.cockpitDoorUnlocked) {
         prompt = 'HYDRAULIC DOOR LOCK // PRESS [ENTER] TO CRANK & UNLOCK';
@@ -755,13 +755,13 @@ async function boot() {
       if (input.justPressed('Enter') || input.justPressed('Tab') || input.justPressed('Escape') || globalT >= cutscene.totalDuration) {
         enterExplore();
       } else {
-        cutscene.render(ctx, globalT, tick);
+        cutscene.draw(ctx, globalT);
       }
     } else {
       audio.updateBgm(0.14);
       if (input.justPressed('F1')) showDebug = !showDebug;
       if (input.justPressed('KeyZ') && ![ModalMode.INTERACT_PUZZLE, ModalMode.DOOR_LOCK_MECHANISM, ModalMode.BLACKBOX_LPP,
-                                         ModalMode.PORTAL_BLOCK, ModalMode.BLUEPRINT_PORTAL].includes(modalMode)) {
+      ModalMode.PORTAL_BLOCK, ModalMode.BLUEPRINT_PORTAL].includes(modalMode)) {
         zoomedIn = !zoomedIn;
       }
       if (input.justPressed('F2')) {
@@ -884,7 +884,7 @@ async function boot() {
             const zc = CrewProblemsUI.worldToolZoomCenter(fn.puzzleType, nearAssistIdx);
             beginZoomModal(ModalMode.INTERACT_PUZZLE, zc.x, zc.y); audio.playTone('radio', 1.05);
           } else if (panelsRevealed && thermal.engaged && !thermal.safeEndurance && !thermal.fuelDepletedFreeze &&
-                     Math.abs(captain.x - 2144) <= 56 && Math.abs(captain.y - 928) <= 32) {
+            Math.abs(captain.x - 2144) <= 56 && Math.abs(captain.y - 928) <= 32) {
             crewProblems.open(5, 'Heater Power Management', 'HEATER_POWER', soldiers.worldCargo, thermal);
             const zc = CrewProblemsUI.worldToolZoomCenter('HEATER_POWER', 5);
             beginZoomModal(ModalMode.INTERACT_PUZZLE, zc.x, zc.y); audio.playTone('radio', 1.05);
@@ -927,7 +927,7 @@ async function boot() {
       }
 
       const isZoomedModal = [ModalMode.INTERACT_PUZZLE, ModalMode.DOOR_LOCK_MECHANISM, ModalMode.BLACKBOX_LPP,
-                             ModalMode.PORTAL_BLOCK, ModalMode.BLUEPRINT_PORTAL].includes(modalMode);
+      ModalMode.PORTAL_BLOCK, ModalMode.BLUEPRINT_PORTAL].includes(modalMode);
       if (isZoomedModal) {
         modalFocusTimer += dt;
         modalOverlayAlpha = Math.max(0, Math.min(1, (modalFocusTimer - 0.45) / 0.42));
@@ -938,8 +938,8 @@ async function boot() {
 
       const targetZoom = modalMode === ModalMode.DOOR_LOCK_MECHANISM ? 5.2
         : ((modalMode === ModalMode.BLACKBOX_LPP || modalMode === ModalMode.INTERACT_PUZZLE) ? 5.0
-        : (modalMode === ModalMode.BLUEPRINT_PORTAL ? 2.15
-        : (isZoomedModal ? 2.65 : (zoomedIn ? 1.35 : 1.0))));
+          : (modalMode === ModalMode.BLUEPRINT_PORTAL ? 2.15
+            : (isZoomedModal ? 2.65 : (zoomedIn ? 1.35 : 1.0))));
       cam.zoom += (targetZoom - cam.zoom) * Math.min(1, dt * (isZoomedModal ? 2.75 : 3.8));
 
       const mapW = map.width * map.tileWidth;
