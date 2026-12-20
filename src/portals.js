@@ -34,14 +34,39 @@ import { Blueprint10 } from '../blueprints/blueprint_10.js';
 export { PortalStatus, BlueprintStatus, drawWorldEquipmentRig };
 
 export class ProblemPortalDispatcher {
-  constructor() {
+  constructor(assets = null) {
     this.isOpen = false;
-    this.ctx = { eqId: '', problemNumber: 1, title: '', domain: '', faultCode: '', dt: 1 / 60, elapsed: 0 };
+    this.ctx = { eqId: '', problemNumber: 1, title: '', domain: '', faultCode: '', dt: 1 / 60, elapsed: 0, modalAlpha: 1, panelTex: null };
+    this.worldImgs = [null];
+    this.panelImgs = [null];
+    for (let i = 1; i <= 10; i++) {
+      this.worldImgs.push(assets ? assets[`equipWorld${String(i).padStart(2, '0')}`] || null : null);
+      this.panelImgs.push(null);
+    }
     this.instances = [
       null,
       new Block01(), new Block02(), new Block03(), new Block04(), new Block05(),
       new Block06(), new Block07(), new Block08(), new Block09(), new Block10(),
     ];
+  }
+
+  worldTexFor(problemNumber) {
+    return this.worldImgs[problemNumber] || null;
+  }
+
+  panelTexFor(problemNumber) {
+    if (problemNumber < 1 || problemNumber > 10) return null;
+    if (!this.panelImgs[problemNumber]) {
+      const img = new Image();
+      img.src = `assets/equip/f${String(problemNumber).padStart(2, '0')}_panel.png`;
+      this.panelImgs[problemNumber] = img;
+    }
+    return this.panelImgs[problemNumber];
+  }
+
+  // Non-blocking background warm-up so zoomed olive-steel chassis decode during the intro
+  preloadPanels() {
+    for (let i = 1; i <= 10; i++) this.panelTexFor(i);
   }
 
   // -----------------------------------------------------------------------------------
@@ -61,7 +86,17 @@ export class ProblemPortalDispatcher {
   // Open station modal WITHOUT wiping in-progress READY/ACTIVE state
   open(eqId, problemNumber, label, domain, faultCode) {
     if (eqId === 'EQ_BLACKBOX' || problemNumber < 1 || problemNumber > 10) return false;
-    this.ctx = { eqId, problemNumber, title: label, domain, faultCode, dt: 1 / 60, elapsed: 0 };
+    this.ctx = {
+      eqId,
+      problemNumber,
+      title: label,
+      domain,
+      faultCode,
+      dt: 1 / 60,
+      elapsed: 0,
+      modalAlpha: 1,
+      panelTex: this.panelTexFor(problemNumber),
+    };
     this.isOpen = true;
     return true;
   }
@@ -98,10 +133,12 @@ export class ProblemPortalDispatcher {
     }
   }
 
-  updateAndDraw(canvasCtx, dt, input) {
+  updateAndDraw(canvasCtx, dt, input, modalAlpha = 1) {
     if (!this.isOpen) return PortalStatus.CANCELLED;
     this.ctx.dt = dt;
     this.ctx.elapsed += dt;
+    this.ctx.modalAlpha = modalAlpha;
+    this.ctx.panelTex = this.panelTexFor(this.ctx.problemNumber);
     const inst = this.instances[this.ctx.problemNumber];
     if (!inst) return PortalStatus.CANCELLED;
     return inst.updateAndDraw(canvasCtx, this.ctx, input);

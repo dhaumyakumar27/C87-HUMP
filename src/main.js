@@ -185,6 +185,16 @@ async function loadAllAssets(onProgress) {
     doorLockWall: 'assets/door_lock_wall.png',
     blackboxLppPanel: 'assets/blackbox_lpp_panel.png',
     blackboxWall: 'assets/blackbox_wall.png',
+    equipWorld01: 'assets/equip/f01_world.png',
+    equipWorld02: 'assets/equip/f02_world.png',
+    equipWorld03: 'assets/equip/f03_world.png',
+    equipWorld04: 'assets/equip/f04_world.png',
+    equipWorld05: 'assets/equip/f05_world.png',
+    equipWorld06: 'assets/equip/f06_world.png',
+    equipWorld07: 'assets/equip/f07_world.png',
+    equipWorld08: 'assets/equip/f08_world.png',
+    equipWorld09: 'assets/equip/f09_world.png',
+    equipWorld10: 'assets/equip/f10_world.png',
   };
 
   const keys = Object.keys(imageManifest);
@@ -192,9 +202,13 @@ async function loadAllAssets(onProgress) {
   let loaded = 0;
   const result = {};
 
-  const mapResp = await fetch('assets/c87_interior.tmj');
-  if (!mapResp.ok) throw new Error(`HTTP ${mapResp.status} loading c87_interior.tmj`);
-  result.tmj = await mapResp.json();
+  if (window.EMBEDDED_TMJ) {
+    result.tmj = window.EMBEDDED_TMJ;
+  } else {
+    const mapResp = await fetch('assets/c87_interior.tmj');
+    if (!mapResp.ok) throw new Error(`HTTP ${mapResp.status} loading c87_interior.tmj`);
+    result.tmj = await mapResp.json();
+  }
   loaded++;
   onProgress(loaded / total, 'LOADED FLIGHT DECK MAP...');
 
@@ -328,11 +342,6 @@ async function boot() {
   const loadBar = document.getElementById('load-bar');
   const loadStatus = document.getElementById('load-status');
 
-  if (window.location.protocol === 'file:') {
-    loadStatus.textContent = 'RUN HTTP SERVER: python3 -m http.server -d web 8080 (file:// blocks modules)';
-    return;
-  }
-
   let assets;
   try {
     assets = await loadAllAssets((frac, msg) => {
@@ -361,7 +370,8 @@ async function boot() {
   const soldiers = new SoldierCrowd(assets.soldierSheet);
   const doorLock = new CockpitDoorLockUI(assets);
   const bbLpp = new BlackBoxLppUI(assets);
-  const portal = new ProblemPortalDispatcher();
+  const portal = new ProblemPortalDispatcher(assets);
+  portal.preloadPanels();
   const bpPortal = new BlueprintPortalDispatcher();
 
   let state = 'INTRO';
@@ -506,8 +516,8 @@ async function boot() {
           const bc = done ? rgba(88, 214, 141, 180) : rgba(255, 204, 84, Math.floor(140 + 110 * pulse));
           strokeRect(ctx, gfxRect.x, gfxRect.y, gfxRect.w, gfxRect.h, isNear ? 3.5 : 2.5, bc);
         } else {
-          drawWorldEquipmentRig(ctx, eq, done, isNear, uiTime);
           const pn = parseInt(eq.prop('problem_num', '0'), 10);
+          drawWorldEquipmentRig(ctx, eq, done, isNear, uiTime, portal.worldTexFor(pn));
           if (!done && portal.phaseOf(pn) === 'ACTIVE') {
             strokeRect(ctx, gfxRect.x - 2, gfxRect.y - 2, gfxRect.w + 4, gfxRect.h + 4, 2, rgba(250, 214, 86, 220));
           }
@@ -933,7 +943,8 @@ async function boot() {
       const targetZoom = modalMode === ModalMode.DOOR_LOCK_MECHANISM ? 5.2
         : (modalMode === ModalMode.BLACKBOX_LPP ? 5.0
           : (modalMode === ModalMode.BLUEPRINT_PORTAL ? 2.15
-            : (isZoomedModal ? 2.65 : (zoomedIn ? 1.35 : 1.0))));
+            : (modalMode === ModalMode.PORTAL_BLOCK ? 4.5
+              : (zoomedIn ? 1.35 : 1.0))));
       cam.zoom += (targetZoom - cam.zoom) * Math.min(1, dt * (isZoomedModal ? 2.75 : 3.8));
 
       const mapW = map.width * map.tileWidth;
@@ -982,7 +993,7 @@ async function boot() {
           modalMode = ModalMode.NONE;
         }
       } else if (modalMode === ModalMode.PORTAL_BLOCK) {
-        const pst = portal.updateAndDraw(ctx, dt, input);
+        const pst = portal.updateAndDraw(ctx, dt, input, modalOverlayAlpha);
         const curEqNum = portal.ctx.problemNumber;
         const bpReady = (bpDeliv.found && bpDeliv.eqNum >= 1) || (curEqNum >= 1 && curEqNum <= 10 && equipBpUnlocked[curEqNum - 1]);
         if (bpReady) {
@@ -1020,4 +1031,15 @@ async function boot() {
   requestAnimationFrame(frame);
 }
 
-boot();
+boot().catch((err) => {
+  const msg = err && err.message ? err.message : String(err || 'Unknown boot error');
+  if (typeof window.__showBootError === 'function') {
+    window.__showBootError(msg);
+  } else {
+    const el = document.getElementById('load-status');
+    if (el) {
+      el.textContent = 'BOOT ERROR: ' + msg;
+      el.style.color = '#ff7b6b';
+    }
+  }
+});

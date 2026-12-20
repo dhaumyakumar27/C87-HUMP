@@ -94,6 +94,7 @@
           el.style.color = '#ff7b6b';
         }
       }
+      window.__showBootError = showBootError;
       window.addEventListener('error', function (e) {
         if (e.target !== window && (!e.target || e.target.tagName !== 'SCRIPT')) return;
         showBootError(e.message || (e.target && e.target.src ? 'Failed to load ' + e.target.src : 'Unknown script error'));
@@ -104,6 +105,11 @@
       });
     })();
   </script>
-  <script type="module" src="src/main.js"></script>
+  <script src="game.bundle.js?v=3"></script>
+  <script>
+    if (!window.__C87_BUNDLE_LOADED && typeof window.__showBootError === 'function') {
+      window.__showBootError('game.bundle.js?v=3 failed to execute. Check console (F12).');
+    }
+  </script>
 </body>
 </html>
