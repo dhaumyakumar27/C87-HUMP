@@ -1,4 +1,10 @@
-// Web Audio Synthesizer + Music Controller (matching C++ RetroSoundBank)
+// =====================================================================================
+// # AUDIO SYNTHESIZER & MUSIC ENGINE (web/src/audio.js)
+//   WHAT : Combines Web Audio API procedural sound effects (no SFX files needed) with
+//          HTML5 <audio> playback for looping background music (`assets/war.mp3`).
+//   WHY  : Keeps the GitHub Pages bundle tiny while giving tactile retro feedback for
+//          typewriter blips, radio chimes, footsteps, engine surges, and door impacts.
+// =====================================================================================
 
 export class RetroSoundBank {
   constructor() {
@@ -13,6 +19,12 @@ export class RetroSoundBank {
     this.bgmReady = false;
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## initMedia() — ATTACH OPTIONAL <audio> ELEMENTS
+  //   WHAT : Creates looped background music and optional intro audio elements.
+  //   USES : HTMLAudioElement, `canplaythrough` listener.
+  //   WHY  : Guards on truthy URLs so passing `null` for removed intro audio is safe.
+  // -----------------------------------------------------------------------------------
   initMedia(bgmUrl, introAudioUrl) {
     if (bgmUrl) {
       this.bgmEl = new Audio(bgmUrl);
@@ -30,6 +42,13 @@ export class RetroSoundBank {
     }
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## unlock() — BROWSER AUTOPLAY GATE UNLOCK
+  //   WHAT : Lazily creates and resumes `AudioContext` on the first key/pointer gesture.
+  //   USES : `window.AudioContext || window.webkitAudioContext`, `ctx.resume()`.
+  //   WHY  : Modern browsers suspend audio until the user interacts with the page; calling
+  //          unlock() inside InputManager ensures SFX play immediately on first action.
+  // -----------------------------------------------------------------------------------
   unlock() {
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -43,6 +62,15 @@ export class RetroSoundBank {
     this.unlocked = true;
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## playTone() — PROCEDURAL RETRO SFX GENERATOR
+  //   WHAT : Synthesizes named effects: `blip`, `radio`, `step`, `engineSurge`, `explosion`.
+  //   USES : `ctx.createOscillator()`, `ctx.createGain()`, `ctx.createBuffer()` (noise),
+  //          `ctx.createBiquadFilter()` (low-pass rumble for explosions).
+  //   WHY  : Zero network requests for SFX; pitch multiplier varies repeated sounds.
+  //   HOW  : Schedules frequency/amplitude ramps relative to `ctx.currentTime` and stops
+  //          the node cleanly after its envelope finishes so memory never leaks.
+  // -----------------------------------------------------------------------------------
   playTone(name, pitch = 1.0) {
     if (!this.sfxOn || !this.ctx || this.ctx.state !== 'running') return;
     const ctx = this.ctx;
@@ -109,6 +137,12 @@ export class RetroSoundBank {
     }
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## updateBgm() / updateIntroAudio() / pause / restart / stopLoops()
+  //   WHAT : Safely syncs `<audio>` element volume and play/pause state with `bgmOn`/`sfxOn`.
+  //   USES : `.play().catch(() => {})` so blocked autoplay promises never crash the loop.
+  //   WHY  : Respects user [M] mute toggle and cleanly stops looping tracks on pause/end.
+  // -----------------------------------------------------------------------------------
   updateBgm(bgmVol = 0.14) {
     if (!this.bgmEl) return;
     if (!this.bgmOn || bgmVol <= 0.001) {

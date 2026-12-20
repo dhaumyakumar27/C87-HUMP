@@ -1,5 +1,18 @@
-// Tiled (.tmj) Map Loader, Parallax Glacier Backdrop & Layer 7 Radial Spotlight Mask
+// =====================================================================================
+// # TILED (.tmj) MAP LOADER & LAYERED RENDERER (web/src/map.js)
+//   WHAT : Parses Tiled JSON (`assets/c87_interior.tmj`), slices tiles from
+//          `assets/c87_tileset.png`, exposes collision/ladder/equipment object groups,
+//          and renders the feathered radial hull-panel spotlight reveal.
+//   WHY  : Keeps the plane cutaway data-driven so geometry changes in Tiled (or JSON)
+//          propagate directly to rendering, pathfinding, and collision detection.
+// =====================================================================================
 
+// -------------------------------------------------------------------------------------
+// ## makePropReader() — SAFE TILED CUSTOM PROPERTY ACCESSOR
+//   WHAT : Turns Tiled's `[{ name, value }]` array into a fast `prop(key, fallback)` fn.
+//   USES : JavaScript `Map` for O(1) lookup.
+//   WHY  : Avoids repeating linear scans across `obj.properties` every frame.
+// -------------------------------------------------------------------------------------
 function makePropReader(propsList) {
   const map = new Map();
   if (Array.isArray(propsList)) {
@@ -26,6 +39,12 @@ export class TmxMap {
     this.mctx = this.maskCanvas.getContext('2d');
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## initFromJson() — POPULATE TILE LAYERS & OBJECT GROUPS
+  //   WHAT : Loads map dimensions, tile size, tileset columns, tilelayers, and objectgroups.
+  //   USES : `makePropReader()` to attach `.prop()` lookup onto every parsed object.
+  //   WHY  : Normalizes raw Tiled JSON once at boot so frame updates do zero JSON parsing.
+  // -----------------------------------------------------------------------------------
   initFromJson(tmj, tilesetImg) {
     this.width = tmj.width || 90;
     this.height = tmj.height || 38;
@@ -65,6 +84,13 @@ export class TmxMap {
     return this.objectGroups.get(name) || null;
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## drawLayerRange() — VIEWPORT-CULLED TILE LAYER RENDERER
+  //   WHAT : Draws tile layers `startIdx..endIdx` that overlap `viewRect` onto `ctx`.
+  //   USES : Tiled flip-flag bitmasks (`0x80000000` H-flip, `0x40000000` V-flip,
+  //          `0x1FFFFFFF` GID mask) and `ctx.drawImage()` sub-rect slicing.
+  //   WHY  : Culling to `minC..maxC` and `minR..maxR` skips offscreen tiles for 60 FPS.
+  // -----------------------------------------------------------------------------------
   drawLayerRange(ctx, startIdx, endIdx, viewRect, alphaMul = 1.0) {
     if (!this.tilesetImg || alphaMul <= 0.005) return;
     const minC = Math.max(0, Math.floor(viewRect.x / this.tileWidth));
@@ -109,7 +135,20 @@ export class TmxMap {
     ctx.globalAlpha = prevAlpha;
   }
 
-  // Draws Layer 7 (Cutaway Hull Panel) with feathered radial spotlight reveal around Captain
+  // -----------------------------------------------------------------------------------
+  // ## drawMaskedPanelLayer() — HULL CUTAWAY PANEL WITH RADIAL CAPTAIN SPOTLIGHT
+  //   WHAT : Draws Layer 7 (exterior right-side fuselage skin). When `useSpotlight` is
+  //          true (door open, Black Box not yet solved), punches a feathered circular
+  //          reveal hole around the captain so nearby interior is visible while distant
+  //          sections stay veiled behind hull plating.
+  //   USES : Offscreen `this.maskCanvas` / `this.mctx`, `createRadialGradient()`,
+  //          and `globalCompositeOperation = 'destination-out'`.
+  //   WHY  : Using an offscreen canvas prevents `destination-out` from erasing the
+  //          already-drawn interior decks/background on `mainCtx`.
+  //   HOW  : Matches the exact camera transform on `mctx`, draws Layer 7, carves a
+  //          95px→185px gradient hole centered at `(capX, capY - 42)`, then composites
+  //          the masked result back onto `mainCtx` in screen space.
+  // -----------------------------------------------------------------------------------
   drawMaskedPanelLayer(mainCtx, cam, viewRect, panelAlpha, capX, capY, useSpotlight) {
     if (panelAlpha <= 0.01) return;
     if (!useSpotlight) {
@@ -152,6 +191,11 @@ export class TmxMap {
   }
 }
 
+// -------------------------------------------------------------------------------------
+// ## rectsOverlap() — AXIS-ALIGNED BOUNDING BOX (AABB) TEST
+//   WHAT : Returns true if two `{ x, y, w, h }` rectangles overlap strictly.
+//   USED : Called by CaptainController and SoldierCrowd for walls, doors, and portals.
+// -------------------------------------------------------------------------------------
 export function rectsOverlap(a, b) {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 }

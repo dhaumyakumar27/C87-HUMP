@@ -21,6 +21,13 @@ export const BlueprintUI = {
   rgba,
 };
 
+// -------------------------------------------------------------------------------------
+// ## getSvgImage() — LAZY IN-MEMORY SVG IMAGE CACHE
+//   WHAT : Creates one `Image` element per SVG path (`F01..F10.svg` / `FX.svg`) and caches
+//          it in a `Map` so reopening or switching sheets never re-downloads from GitHub.
+//   USES : `new Image()` with `decoding = 'async'`.
+//   WHY  : Vector SVGs are only ~20 KB each and stay infinitely crisp when zoomed 4.5x.
+// -------------------------------------------------------------------------------------
 const svgCache = new Map();
 function getSvgImage(relPath) {
   if (!svgCache.has(relPath)) {
@@ -39,9 +46,15 @@ export function drawDefaultBlueprintBridge(ctx, g, input, fileHint, summary) {
   return viewer.updateAndDraw(ctx, g, input);
 }
 
-// =====================================================================================
-// ## VECTOR BLUEPRINT VIEWER (PAN, ZOOM, MASTER SHEET TOGGLE, SOLUTION STRIP)
-// =====================================================================================
+// -------------------------------------------------------------------------------------
+// ## C87SvgBlueprintViewer — INTERACTIVE PAN / ZOOM CYANOTYPE VIEWER
+//   WHAT : Displays both the emergency's detailed vector schematic (`assets/blueprints/FXX.svg`)
+//          and the Master C-87 Cutaway (`assets/blueprints/FX.svg`), toggled with `[Q/E]`,
+//          alongside a two-line verified field procedure cheat-sheet from `F01..F10.txt`.
+//   USES : `getSvgImage()`, `drawBoldText()`, `strokeRect()`, `ctx.clip()` viewport crop.
+//   HOW  : Clamps `(px, py)` pan offsets to `(dw - vw) / (2 * scale)` so users can never
+//          drag the blueprint sheet off-screen while zooming between `1.0x` and `4.5x`.
+// -------------------------------------------------------------------------------------
 export class C87SvgBlueprintViewer {
   constructor(num, specTitle, steps = []) {
     this.num = num;

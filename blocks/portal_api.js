@@ -12,6 +12,11 @@
 import { drawPixelText, drawRetroBoldText, drawBoldText, drawRivetedFrame, strokeRect, drawLine, rgba } from '../src/font.js';
 import { drawWholePalmHand, drawWholePalmGlassEmblem } from '../src/hands.js';
 
+// Re-export drawing helpers directly as named exports so block_01..block_10 can import them
+// individually (e.g. `import { drawLine, strokeRect, drawBoldText } from './portal_api.js'`).
+// Without these named exports, ES module static linking throws a SyntaxError before main.js boots.
+export { drawPixelText, drawRetroBoldText, drawBoldText, drawRivetedFrame, strokeRect, drawLine, rgba, drawWholePalmHand, drawWholePalmGlassEmblem };
+
 export const PortalStatus = {
   ACTIVE: 'ACTIVE',
   SOLVED: 'SOLVED',
@@ -30,7 +35,13 @@ export const UI = {
   drawWholePalmGlassEmblem,
 };
 
-// Shared 400Hz / DC electrical bus state updated live by Block05 (F05) when active
+// -------------------------------------------------------------------------------------
+// ## C87Bus — SHARED 28.5V DC / 400HZ BREAKER STATE (CROSS-SYSTEM CASCADE)
+//   WHAT : Live mirror of Block05's 8 circuit breakers (`CB01..CB08`) and main bus power.
+//   USED : Read via `C87Bus.power(cbNum)` by F02 (CB02), F04 (CB04), F06 (CB01), F07 (CB03),
+//          F09 (CB05), and F10 (CB02) so pulling breakers in F05 realistically kills power.
+//   WHY  : Decouples cross-system electrical dependencies without circular ES imports.
+// -------------------------------------------------------------------------------------
 export const C87Bus = {
   cb: [true, true, true, true, true, true, true, true],
   busPowered: true,
@@ -45,9 +56,13 @@ const deg = (r) => (r * 180) / Math.PI;
 const rad = (d) => (d * Math.PI) / 180;
 export const HMath = { clamp, deg, rad };
 
-// =====================================================================================
-// ## STANDARDIZED OLIVE-STEEL CONSOLE SHELL (DOOR-LOCK RETRO THEME)
-// =====================================================================================
+// -------------------------------------------------------------------------------------
+// ## drawDoorLockShell() — OUTER OLIVE-STEEL FRAME FOR ALL F01..F10 CONSOLES
+//   WHAT : Dims the plane cutaway, paints the riveted 1208×676 door-lock console frame,
+//          header banner, and bottom key-hint footer, returning the inner safe rect.
+//   USES : `drawRivetedFrame()`, `drawRetroBoldText()`, `drawBoldText()`, `strokeRect()`.
+//   WHY  : Guarantees uniform theme, spacing, and readability across all 10 problem blocks.
+// -------------------------------------------------------------------------------------
 export function drawDoorLockShell(ctx, title, subtitle, faultCode, domain, footerHint) {
   ctx.fillStyle = rgba(6, 10, 14, 175);
   ctx.fillRect(0, 0, 1280, 720);
@@ -89,9 +104,14 @@ export function drawDefaultPortalBridge(ctx, g, input, fileHint, specSummary) {
   return PortalStatus.ACTIVE;
 }
 
-// =====================================================================================
-// ## INSTRUMENT WIDGET PRIMITIVES (RIVETED PLATES, DIALS, BARS, LAMPS, CONTROLS)
-// =====================================================================================
+// -------------------------------------------------------------------------------------
+// ## INSTRUMENT PRIMITIVES — drawPlate(), drawDial(), drawBar(), drawLamp()
+//   WHAT : Reusable military instrumentation drawing functions (riveted olive sub-plates,
+//          270° swept analog dials with colored safe/danger arcs, vertical bars with
+//          threshold ticks, and illuminated round indicator lamps).
+//   USES : `HMath.clamp()`, `HMath.rad()`, `drawLine()`, `strokeRect()`, `drawBoldText()`.
+//   WHY  : Lets each `block_01..10.js` declare gauges declaratively with zero UI boilerplate.
+// -------------------------------------------------------------------------------------
 function drawPlate(ctx, x, y, w, h, title = '', bg = '#2d372a') {
   ctx.fillStyle = 'rgba(0,0,0,0.42)';
   ctx.fillRect(x + 3, y + 4, w, h);
@@ -183,9 +203,19 @@ export function drawLamp(ctx, x, y, on, label, col = '#4ade80') {
   drawBoldText(ctx, label, x + 13, y - 6, 11, 255, on ? { r: 224, g: 248, b: 230 } : { r: 120, g: 138, b: 128 });
 }
 
-// =====================================================================================
-// ## C87ConsoleRunner — COMPLETE MULTI-PORTAL ENGINE FOR EACH BLOCK_01..BLOCK_10
-// =====================================================================================
+// -------------------------------------------------------------------------------------
+// ## C87ConsoleRunner — SHARED SIMULATION, INPUT & RENDER ENGINE FOR F01..F10
+//   WHAT : Executes any level definition `{ code, stations, init, controls, gauges,
+//          drawSchematic, step, won }` through a deterministic 3-state machine:
+//          `READY` (briefing card) → `ACTIVE` (live physics + dwell alarms) → `SOLVED`.
+//   USES : `C87Bus`, `drawDoorLockShell()`, `drawPlate()`, `drawDial()`, `drawBar()`, `drawLamp()`.
+//   WHY  : Keeps every `block_XX.js` focused purely on real C-87 physics and schematic
+//          drawing while centralizing multi-station tab switching (`[Q/E]`), keyboard
+//          auto-repeat, mouse/touch hits, wheel control, dwell timers, and win-hold logic.
+//   HOW  : `stepBackground(dt)` advances physics every frame even when the modal is closed
+//          (enabling simultaneous emergencies). `updateAndDraw()` handles input and draws
+//          the console; `[ESC]` returns `CANCELLED` WITHOUT calling `reset()`.
+// -------------------------------------------------------------------------------------
 export class C87ConsoleRunner {
   constructor(def) {
     this.def = def;
@@ -623,9 +653,17 @@ export class C87ConsoleRunner {
   }
 }
 
-// =====================================================================================
-// ## WORLD HARDWARE SPRITES — DRAWN DIRECTLY ON THE TILED C-87 CUTAWAY MAP
-// =====================================================================================
+// -------------------------------------------------------------------------------------
+// ## drawWorldEquipmentRig() — ON-MAP C-87 HARDWARE SILHOUETTES (F01..F10)
+//   WHAT : Draws distinct pixel-style physical machinery directly onto the Tiled cutaway
+//          at each station's `(gfx_x, gfx_y, gfx_w, gfx_h)` rectangle (instead of plain
+//          identical boxes): manifold valves, B-22 turbo scroll, twin 10" accumulators,
+//          yellow O2 bottles, Homelite APU breakers, bilge louvers, boot separator, 23E50
+//          feather dome, green J-Scope CRT, and tail servo clutch drum.
+//   USES : `eq.prop()` from TmxMap, `C87Bus.cb` live breaker LEDs, `drawLine()`, `strokeRect()`.
+//   WHY  : Gives each station unmistakable visual identity inside the plane interior,
+//          framed with a calm steady green border (brightening when captain stands near).
+// -------------------------------------------------------------------------------------
 export function drawWorldEquipmentRig(ctx, eq, solved, isNear, uiTime) {
   const gx = parseFloat(eq.prop('gfx_x', String(eq.rect.x)));
   const gy = parseFloat(eq.prop('gfx_y', String(eq.rect.y)));

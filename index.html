@@ -83,6 +83,27 @@
       <div class="load-sub" id="load-status">LOADING FLIGHT DECK SYSTEMS &amp; ARCHIVE...</div>
     </div>
   </div>
+  <script>
+    // Surface any uncaught script, module, or promise error directly on the loading veil
+    // so GitHub Pages / browser issues never hang silently on "LOADING...".
+    (function () {
+      function showBootError(msg) {
+        var el = document.getElementById('load-status');
+        if (el) {
+          el.textContent = 'BOOT ERROR: ' + msg;
+          el.style.color = '#ff7b6b';
+        }
+      }
+      window.addEventListener('error', function (e) {
+        if (e.target !== window && (!e.target || e.target.tagName !== 'SCRIPT')) return;
+        showBootError(e.message || (e.target && e.target.src ? 'Failed to load ' + e.target.src : 'Unknown script error'));
+      }, true);
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e.reason;
+        showBootError(r && r.message ? r.message : String(r || 'Unhandled promise rejection'));
+      });
+    })();
+  </script>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>

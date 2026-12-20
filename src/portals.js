@@ -1,8 +1,10 @@
 // =====================================================================================
 // # PROBLEM & BLUEPRINT DISPATCHER (web/src/portals.js)
-//   Routes the 10 core C-87 emergencies (F01..F10) and their 10 cyanotype SVG blueprints
-//   without resetting active level state when the player leaves with [ESC] — enabling
-//   solving all 10 emergencies in any sequence and even simultaneously.
+//   WHAT : Central registry routing the 10 core C-87 emergencies (`blocks/block_01..10.js`)
+//          and their 10 cyanotype SVG blueprints (`blueprints/blueprint_01..10.js`).
+//   WHY  : Isolates each emergency module behind one uniform API (`open`, `close`,
+//          `stepBackground`, `updateAndDraw`) so players can exit with [ESC], switch to
+//          another station, and run multiple emergencies concurrently without losing state.
 // =====================================================================================
 
 import { PortalStatus, drawWorldEquipmentRig } from '../blocks/portal_api.js';
@@ -42,7 +44,13 @@ export class ProblemPortalDispatcher {
     ];
   }
 
-  // Full mission reset only when restarting the entire mission
+  // -----------------------------------------------------------------------------------
+  // ## resetAll() / open() / phaseOf() — PERSISTENT MULTI-LEVEL LIFECYCLE
+  //   WHAT : `resetAll()` wipes all 10 blocks ONLY on full mission start/restart.
+  //          `open()` sets `this.ctx` metadata WITHOUT resetting the block instance.
+  //          `phaseOf()` reports `'READY' | 'ACTIVE' | 'SOLVED'` for HUD & borders.
+  //   WHY  : Preserving instance state on [ESC] lets players juggle F01..F10 in any order.
+  // -----------------------------------------------------------------------------------
   resetAll() {
     this.isOpen = false;
     for (let i = 1; i <= 10; i++) {
@@ -65,6 +73,14 @@ export class ProblemPortalDispatcher {
     return inst && inst.runner ? inst.runner.phase : 'READY';
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## stepBackground() — CONCURRENT PHYSICS TICK FOR ALL 10 EMERGENCIES
+  //   WHAT : Steps every `block_01..10` each frame even when its console modal is closed.
+  //   USES : `inst.stepBackground(dt)` and compares `prevPhase`/`prevFailT` to detect
+  //          background completions or resets and notify `main.js` callbacks.
+  //   WHY  : Real emergencies don't freeze when you walk between compartments (e.g. pumping
+  //          fuel in F01 or clearing CO in F04 keeps progressing while you check F05/F06).
+  // -----------------------------------------------------------------------------------
   stepBackground(dt, eqObjects, repairedIds, onSolved, onFailed) {
     for (let i = 1; i <= 10; i++) {
       const inst = this.instances[i];
@@ -92,6 +108,12 @@ export class ProblemPortalDispatcher {
   }
 }
 
+// -------------------------------------------------------------------------------------
+// ## BlueprintPortalDispatcher — ROUTES BLUEPRINTS 01..10 (CYANOTYPE SVG VIEWERS)
+//   WHAT : Opens the matching `Blueprint01..10` SVG schematic modal when the captain
+//          presses [TAB] after an NPC delivers a blueprint at the 5:00 mark.
+//   HOW  : Calls `inst.reset()` on open so zoom/pan always starts cleanly fitted.
+// -------------------------------------------------------------------------------------
 export class BlueprintPortalDispatcher {
   constructor() {
     this.isOpen = false;

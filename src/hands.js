@@ -1,8 +1,14 @@
-// Shared Foreground Pilot Arms & Whole-Palm Glove Renderer
-// Matches C++ pilot_hands.hpp geometry: wide sleeves + whole-palm silhouette + emerald scanner emblem
+// =====================================================================================
+// # PILOT ARMS & WHOLE-PALM GLOVE RENDERER (web/src/hands.js)
+//   WHAT : Draws the captain's zoomed foreground flight-jacket sleeves, brass cuffs,
+//          thick leather glove silhouette (wide whole-palm shape), and emerald scanner.
+//   WHY  : Used by Door Lock (`door_lock.js`) and Black Box LPP (`blackbox_lpp.js`) to
+//          give physical hand presence without thin stick-figure fingers or extra PNGs.
+// =====================================================================================
 
 import { rgba } from './font.js';
 
+// Internal vector primitive helpers (round caps keep joints smooth at any arm angle).
 function drawCircle(ctx, x, y, r, fill, stroke = null, lw = 2) {
   ctx.beginPath();
   ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2);
@@ -30,6 +36,12 @@ function drawThickLine(ctx, x1, y1, x2, y2, width, color) {
   ctx.restore();
 }
 
+// -------------------------------------------------------------------------------------
+// ## drawWholePalmGlassEmblem() — BIOMETRIC PALM SCANNER PAD
+//   WHAT : Draws the glowing green scanner glass outline and sweeping horizontal scan bar.
+//   USES : drawRoundedRect(), drawCircle(), drawThickLine(), `Math.sin(t * 2.5)`.
+//   HOW  : When `scanProg > 0.01`, sweep line tracks linear progress; otherwise idles smoothly.
+// -------------------------------------------------------------------------------------
 export function drawWholePalmGlassEmblem(ctx, c, scanProg, verified, handActive, t, alpha = 255) {
   const scaleA = (base) => Math.floor((base * alpha) / 255);
   const fillC = verified
@@ -49,6 +61,13 @@ export function drawWholePalmGlassEmblem(ctx, c, scanProg, verified, handActive,
     verified ? rgba(168, 255, 200, alpha) : rgba(96, 252, 156, scaleA(220)));
 }
 
+// -------------------------------------------------------------------------------------
+// ## drawWideSleeveToWrist() — LAYERED FLIGHT JACKET SLEEVE & CUFF
+//   WHAT : Draws shoulder → elbow → wrist segments with dark outline, shadow, midtone,
+//          highlight rim, and gold flight-jacket wrist cuff.
+//   USES : drawThickLine(), drawCircle(), rgba().
+//   WHY  : Stacking progressively thinner strokes fakes cylindrical leather shading fast.
+// -------------------------------------------------------------------------------------
 export function drawWideSleeveToWrist(ctx, shoulder, elbow, wrist, alpha = 255) {
   const cOut = rgba(24, 19, 15, alpha);
   const cShd = rgba(72, 60, 44, alpha);
@@ -70,6 +89,14 @@ export function drawWideSleeveToWrist(ctx, shoulder, elbow, wrist, alpha = 255) 
   drawCircle(ctx, wrist.x, wrist.y, 20, rgba(42, 34, 28, alpha));
 }
 
+// -------------------------------------------------------------------------------------
+// ## drawWholePalmHand() — COMPLETE ARM + ROTATED WHOLE-PALM GLOVE
+//   WHAT : Connects `shoulder` through an offset `elbow` to `wrist`, then rotates and
+//          draws a wide rounded leather palm + thumb aimed directly at `targetCenter`.
+//   USES : drawWideSleeveToWrist(), `Math.atan2()`, `Math.hypot()`, `ctx.rotate()`.
+//   HOW  : Computes unit axis `dir` and perpendicular `perp` from wrist→target; draws
+//          outline pass before fill pass so palm/thumb merge seamlessly without seams.
+// -------------------------------------------------------------------------------------
 export function drawWholePalmHand(ctx, shoulder, wrist, targetCenter, isLeftSide, wideOpenPalm, pressDip, alpha = 255) {
   const elbowSide = isLeftSide ? -28 : 28;
   const elbow = {

@@ -1,5 +1,19 @@
-// Retro Pixel & Door-Lock Military Stencil Font Helpers + Riveted Chassis Panel
+// =====================================================================================
+// # FONT & RETRO UI PRIMITIVES (web/src/font.js)
+//   WHAT : Zero-asset bitmap fonts (4x5 pixel & 5x7 bold stencil) plus riveted military
+//          panel borders, crisp 1-px aligned strokes, and monospace text helpers.
+//   WHY  : Keeps every text label, HUD number, and equipment frame razor-sharp at
+//          1280x720 logical resolution without external font files or blurry anti-aliasing.
+// =====================================================================================
 
+// -------------------------------------------------------------------------------------
+// ## COLOR HELPERS — rgba() & hexCol()
+//   WHAT : Convert integer (r,g,b,a) channels (0..255) into CSS `rgba(...)` strings.
+//   USES : Called by every text, border, and panel renderer in src/, blocks/, blueprints/.
+//   WHY  : Lets the game store colors as plain `{r,g,b,a}` structs (matching the C++
+//          port) while Canvas 2D expects CSS color strings with 0..1 normalized alpha.
+//   HOW  : Bitwise-OR truncates RGB to integers, clamps alpha to [0..255], divides by 255.
+// -------------------------------------------------------------------------------------
 export function rgba(r, g, b, a = 255) {
   return `rgba(${r | 0},${g | 0},${b | 0},${Math.max(0, Math.min(255, a | 0)) / 255})`;
 }
@@ -9,6 +23,14 @@ export function hexCol(c, alphaOverride) {
   return rgba(c.r, c.g, c.b, a);
 }
 
+// -------------------------------------------------------------------------------------
+// ## BITMAP GLYPH TABLES — GLYPHS_4X5 & GLYPHS_5X7
+//   WHAT : Bitmask dictionaries encoding each ASCII character as 5 rows (4 bits wide)
+//          or 7 rows (5 bits wide).
+//   USED : Read by drawPixelText() (4x5 compact HUD) and drawRetroBoldText() (5x7 titles).
+//   WHY  : Guarantees pixel-perfect retro typography with zero font-loading flicker on
+//          any OS/browser (Windows, Linux, macOS, mobile).
+// -------------------------------------------------------------------------------------
 const GLYPHS_4X5 = {
   ' ': [0, 0, 0, 0, 0],
   A: [0b0110, 0b1001, 0b1111, 0b1001, 0b1001],
@@ -117,6 +139,14 @@ const GLYPHS_5X7 = {
   ':': [0, 0b00100, 0, 0, 0, 0b00100, 0],
 };
 
+// -------------------------------------------------------------------------------------
+// ## drawPixelText() — COMPACT 4x5 BITMAP TEXT (HUD, PROMPTS, TICKERS)
+//   WHAT : Renders uppercase text at (x, y) using GLYPHS_4X5 with an optional 1-px shadow.
+//   USES : GLYPHS_4X5, hexCol(), rgba(), ctx.fillRect().
+//   WHY  : Compact 5*scale advance width packs telemetry cleanly inside narrow HUD boxes.
+//   HOW  : For each character, iterates 5 rows × 4 bits testing mask (8 >> bit); draws
+//          a dark ink drop shadow first (if enabled), then the foreground pixel square.
+// -------------------------------------------------------------------------------------
 export function drawPixelText(ctx, str, x, y, col, scale = 2, shadow = true) {
   let cx = x | 0;
   let cy = y | 0;
@@ -153,6 +183,15 @@ export function drawPixelText(ctx, str, x, y, col, scale = 2, shadow = true) {
   }
 }
 
+// -------------------------------------------------------------------------------------
+// ## retroBoldWidth() & drawRetroBoldText() — 5x7 STENCIL TITLE TEXT
+//   WHAT : Measures pixel width and renders bold 5x7 military stencil titles (e.g.,
+//          "THE HUMP" intro banner and console headers).
+//   USES : GLYPHS_5X7, hexCol(), rgba(), ctx.fillRect().
+//   WHY  : Thicker 5x7 glyphs with 1-px ink offset remain legible over busy backgrounds.
+//   HOW  : Width = (len * 6 - 1) * pxScale (5 glyph cols + 1 spacer col, minus trailing).
+//          Centering uses `x = centerX - retroBoldWidth(str, scale) / 2`.
+// -------------------------------------------------------------------------------------
 export function retroBoldWidth(str, pxScale = 2) {
   if (!str) return 0;
   return (str.length * 6 - 1) * pxScale;
@@ -194,6 +233,15 @@ export function drawRetroBoldText(ctx, str, x, y, col, pxScale = 2, outline = tr
   }
 }
 
+// -------------------------------------------------------------------------------------
+// ## drawRivetedFrame() — OLIVE-STEEL MILITARY CONSOLE BEZEL
+//   WHAT : Draws the signature C-87 door-lock outer frame (bevelled olive steel with
+//          dark ink outline, top highlight, bottom shadow, slate interior, 4 corner rivets).
+//   USES : rgba(), ctx.fillRect().
+//   WHY  : Shared across Door Lock, Black Box, and all 10 F01-F10 portal consoles so
+//          every zoomed instrument looks physically part of the same aircraft fuselage.
+//   HOW  : Layers nested rectangles from outer ink border inward, then stamps 2x2 rivets.
+// -------------------------------------------------------------------------------------
 export function drawRivetedFrame(ctx, x, y, w, h, a = 255) {
   x = Math.round(x);
   y = Math.round(y);
@@ -228,6 +276,14 @@ export function drawRivetedFrame(ctx, x, y, w, h, a = 255) {
   }
 }
 
+// -------------------------------------------------------------------------------------
+// ## drawBoldText() & measureMonoWidth() — MONOSPACE INSTRUMENT LABELS
+//   WHAT : Draws crisp bold Courier/Consolas text with a +2,+2 dark drop shadow and
+//          measures rendered width for alignment/clipping.
+//   USES : rgba(), ctx.font, ctx.fillText(), ctx.measureText().
+//   WHY  : Better readability than 4x5 bitmaps for dense numeric engineering readouts.
+//   HOW  : Saves/restores canvas state so font/align changes never leak to caller code.
+// -------------------------------------------------------------------------------------
 export function drawBoldText(ctx, text, x, y, fontSize, a = 255, tint = { r: 246, g: 244, b: 232 }) {
   ctx.save();
   ctx.font = `bold ${Math.round(fontSize)}px "Courier New", Consolas, monospace`;
@@ -248,6 +304,13 @@ export function measureMonoWidth(ctx, text, fontSize) {
   return w;
 }
 
+// -------------------------------------------------------------------------------------
+// ## strokeRect() & drawLine() — HALF-PIXEL ALIGNED STROKES
+//   WHAT : Safe stroked rectangle and segment helpers accepting CSS strings or `{r,g,b}`.
+//   USES : hexCol(), ctx.strokeRect(), ctx.beginPath()/moveTo()/lineTo()/stroke().
+//   WHY  : Adding +0.5 px places 1-px strokes on exact pixel centers instead of blurring
+//          across two adjacent rows/columns on Canvas 2D.
+// -------------------------------------------------------------------------------------
 export function strokeRect(ctx, x, y, w, h, lineWidth, color) {
   ctx.save();
   ctx.strokeStyle = typeof color === 'string' ? color : hexCol(color);

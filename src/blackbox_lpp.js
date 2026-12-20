@@ -1,10 +1,20 @@
-// C-87 Black Box Flight Recorder: Supply / Demand LPP Allocation Console
+// =====================================================================================
+// # BLACK BOX FLIGHT RECORDER — LPP POWER MATRIX (web/src/blackbox_lpp.js)
+//   WHAT : Supply/Demand Linear Programming Problem (LPP) console that powers the 10
+//          C-87 core subsystems (F01..F10) and unlocks the fuselage cutaway panels.
+//   OBJECTIVE: Maximize Z = Σ w_i * min(x_i, d_i)  (target Z >= 1000, optimal Z = 1048)
+//   CONSTRAINTS:
+//     1) Σ x_i <= P_avail (110 kW base, +12 kW bonus when F05 bus sits in 20..25 kW)
+//     2) x_i <= maxCap_i (no over-flood surges)
+//     3) Cross-link safety: F04 heater = 0 OR F06 fuel manifold in 10..13 kW
+// =====================================================================================
 
 import { drawPixelText, drawBoldText, drawLine, strokeRect, rgba } from './font.js';
 import { drawWholePalmGlassEmblem, drawWholePalmHand } from './hands.js';
 
 export const BlackBoxLppStatus = { ACTIVE: 'ACTIVE', SOLVED: 'SOLVED', CANCELLED: 'CANCELLED' };
 
+// Subsystem load table aligned 1:1 with F01..F10 problems (demand, max surge cap, priority weight).
 export const LPP_SUBS = [
   { code: 'F01', name: 'CG TRIM / XFEED', demand: 12, maxCap: 15, weight:  6, initLoad: 14 },
   { code: 'F03', name: 'HYD / GEAR / BRK', demand: 18, maxCap: 22, weight:  9, initLoad:  8 },
@@ -39,6 +49,14 @@ export class BlackBoxLppUI {
     this.handSliderDip = 0;
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## evaluate() — LPP OBJECTIVE, SURGE & CROSS-CONSTRAINT SOLVER
+  //   WHAT : Computes total allocated kW, effective priority Z, over-flood surges, wasted
+  //          kW above demand, F05 +12kW bus bonus, and F04↔F06 fuel/heater safety flag.
+  //   USES : `LPP_SUBS` table and `this.alloc[0..9]`.
+  //   WHY  : Pure read-only evaluator called by both `stepSimulation()` validation and
+  //          live bar-chart/constraint rendering so UI never drifts from actual math.
+  // -----------------------------------------------------------------------------------
   evaluate() {
     let totalAlloc = 0;
     let objectiveZ = 0;
@@ -74,6 +92,12 @@ export class BlackBoxLppUI {
 
   static palmScannerCenter() { return { x: 1134, y: 525 }; }
 
+  // -----------------------------------------------------------------------------------
+  // ## stepSimulation() — ROW SELECTION, ALLOCATION & PALM VERIFICATION
+  //   WHAT : Moves selected row, adjusts kW clamped to `[0, maxCap + 4]`, runs palm scan
+  //          animation when `ev.solvedReady` holds, and hard-validates/resets on [ENTER].
+  //   USES : `this.evaluate()`, `this.reset()`.
+  // -----------------------------------------------------------------------------------
   stepSimulation(dt, rowDelta, kwDelta, resetPressed, spacePressed, enterPressed = false) {
     this.uiTime += dt;
     if (this.handSliderDip > 0) this.handSliderDip = Math.max(0, this.handSliderDip - dt * 4.5);

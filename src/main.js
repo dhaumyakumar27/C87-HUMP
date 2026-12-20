@@ -71,7 +71,16 @@ function countSolvedErrors(repairedIds) {
   return n;
 }
 
-// --- Input Manager (Keyboard + Responsive Pointer Coords mapped to 1280x720) ---
+// -------------------------------------------------------------------------------------
+// ## InputManager — UNIFIED KEYBOARD, POINTER & WHEEL INPUT STATE
+//   WHAT : Translates DOM keyboard, pointer, and wheel events into frame-polled flags.
+//   USES : `Set` (`this.down` held, `this.pressed` single-frame edges), `toCanvas()`
+//          rect projection (CSS size → logical 1280×720), `this._wheelNext` accumulator.
+//   WHY  : Prevents missed key presses between `requestAnimationFrame` ticks and maps
+//          mouse/touch coordinates identically regardless of browser window scaling.
+//   HOW  : Call `isDown(code)` / `justPressed(code)` anywhere during `frame()`, then
+//          `endFrame()` once at the end of `frame()` to clear edge flags & wheel delta.
+// -------------------------------------------------------------------------------------
 class InputManager {
   constructor(canvas) {
     this.canvas = canvas;
@@ -148,7 +157,13 @@ class InputManager {
   }
 }
 
-// --- Asset Loader ---
+// -------------------------------------------------------------------------------------
+// ## loadImage() & loadAllAssets() — BOOT ASSET PIPELINE
+//   WHAT : Fetches `assets/c87_interior.tmj` JSON and loads every manifest PNG in parallel.
+//   USES : `fetch()`, `Promise.all()`, `loadImage()`, `onProgress(frac, msg)` callback.
+//   WHY  : Loading the JSON first guarantees immediate progress feedback, then parallel
+//          image decoding cuts total GitHub Pages startup wait time drastically.
+// -------------------------------------------------------------------------------------
 function loadImage(url) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -193,7 +208,16 @@ async function loadAllAssets(onProgress) {
   return result;
 }
 
-// --- 5-Minute Time Scrub Helpers ---
+// -------------------------------------------------------------------------------------
+// ## resolveTimeScrubTarget() & applyTimeScrub() — BOTTOM-RIGHT 5-MIN DEBUG/SKIP BAR
+//   WHAT : Picks which 5-minute clock the draggable bar controls (`DOOR 5M`, `BBOX 5M`,
+//          or the active/nearest `F01..F10 5M` timer) and charges skipped time to the
+//          60-minute mission countdown while triggering blueprint dispatch at 300s.
+//   USES : `map.findGroup('Equipment_Inspect')`, `portal.phaseOf()`,
+//          `soldiers.requestBlueprintDelivery()`, `stateObj.equipSpentSec[0..9]`.
+//   WHY  : Lets players and testers fast-forward any 5:00 wait (door breach or blueprint
+//          delivery) cleanly while keeping simulation clocks mathematically consistent.
+// -------------------------------------------------------------------------------------
 function resolveTimeScrubTarget(map, cap, soldiers, portal, repairedIds, panelsRevealed, preBlackboxTimer, equipSpentSec) {
   if (!cap.cockpitDoorUnlocked) {
     return { levelMode: -1, tag: 'DOOR 5M', elapsedSec: Math.max(0, Math.min(300, soldiers.cockpitTrappedTimer)) };
@@ -425,6 +449,17 @@ async function boot() {
     return false;
   };
 
+  // -----------------------------------------------------------------------------------
+  // ## drawExploreScene() — MAIN WORLD, EQUIPMENT, SPOTLIGHT & HUD RENDER PASS
+  //   HOW  : Renders strictly back-to-front:
+  //          1) Parallax Himalayan glacier backdrop + blowing ice-storm wind streaks
+  //          2) Tiled layers 0..5 (hull, structure, ladders, cargo) + ambient sparks
+  //          3) 10 C-87 equipment hardware rigs (`drawWorldEquipmentRig`) + wall units
+  //          4) Soldiers & Captain + foreground Layer 6 props
+  //          5) Layer 7 hull panel mask with captain spotlight (`map.drawMaskedPanelLayer`)
+  //          6) Layer 8 wing/engine overlay, optional F1 debug hitboxes, zoom reticle
+  //          7) Screen-space HUD: bottom-left status, top-right active levels, 5m scrub bar
+  // -----------------------------------------------------------------------------------
   function drawExploreScene(liveScrubCtx) {
     ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = rgba(11, 18, 32, 255);
@@ -706,6 +741,15 @@ async function boot() {
     }
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## frame(now) — FIXED-CLAMPED `requestAnimationFrame` GAME LOOP
+  //   WHAT : Drives either the INTRO cutscene or EXPLORE/MODAL gameplay at up to 60 FPS.
+  //   HOW  : Clamps `dt <= 0.05s` so tab-switching never causes huge physics jumps;
+  //          updates mission clock, runs `portal.stepBackground()` for simultaneous F01..F10
+  //          emergencies, ticks stored `equipSpentSec[0..9]` for 5m blueprint delivery,
+  //          smoothly interpolates camera zoom (`DOOR 5.2x`, `BLACKBOX 5.0x`, `PORTAL 2.65x`),
+  //          draws the world + active modal overlay, then clears edges via `input.endFrame()`.
+  // -----------------------------------------------------------------------------------
   let lastTs = performance.now();
   function frame(now) {
     const dt = Math.min((now - lastTs) / 1000, 0.05);

@@ -1,10 +1,16 @@
 // =====================================================================================
-// # INTRO CUTSCENE — 21:9 static image centered in 16:9 with top/bottom black bars
-//   - Top bar: big 'THE HUMP' title
-//   - Bottom bar: typewriter 'THE HUMP BRIEF STORY' + Roger's C-87 radio call
-//   - Fades to a brief blank screen before starting gameplay
+// # INTRO CUTSCENE CONTROLLER (web/src/intro.js)
+//   WHAT : Lightweight 21:9 letterboxed still-image intro (`assets/intro/intro.png`) with
+//          animated typewriter story text and Roger's radio callout before gameplay.
+//   WHY  : Replaces ~21 MB of legacy video sprite sheets with one 376 KB PNG so GitHub
+//          Pages loads almost instantaneously while keeping a crisp cinematic opening.
+//   TIMELINE:
+//     0.0s → 1.1s : fade in 21:9 image + centered 'THE HUMP' title in top black bar
+//     1.4s → T1   : type brief story line in bottom bar (34 chars/sec + blip SFX)
+//     T2   → T3   : type Roger radio line (triggers radio chime once at T2)
+//     T4   → end  : fade to brief blank black screen, then transition to EXPLORE
 // =====================================================================================
-import { drawRetroBoldText, rgba } from './font.js';
+import { drawRetroBoldText, retroBoldWidth, rgba } from './font.js';
 
 export const INTRO_W = 1280;
 export const INTRO_H = 720;
@@ -12,9 +18,9 @@ export const INTRO_H = 720;
 const STORY = 'THE HUMP BRIEF STORY: IN 1943, WW2: JAPAN VS CHINA AND THE ALLIED FORCES - BATTLE AT SHANGHAI.';
 const RADIO = 'ROGER: WE ARE OUT OF SUPPLIES, WHERE IS OUR C-87?';
 const IMG_W = 1280;
-const IMG_H = Math.round((1280 * 9) / 21); // 549 px (21:9 centered)
-const IMG_Y = Math.round((720 - IMG_H) / 2); // 86 px top & bottom black bars
-const CPS = 34;
+const IMG_H = Math.round((1280 * 9) / 21); // 549 px (exact 21:9 aspect at 1280 wide)
+const IMG_Y = Math.round((720 - IMG_H) / 2); // 86 px top & bottom black letterbox bars
+const CPS = 34;                              // Typewriter characters revealed per second
 const T_STORY = 1.4;
 const T1 = T_STORY + STORY.length / CPS;
 const T2 = T1 + 1.0;
@@ -24,17 +30,26 @@ const FADE = 0.8;
 const BLANK = 0.7;
 
 export class IntroCutsceneController {
+  // Stores the preloaded `assets.introImg` Image reference and computes total runtime.
   constructor(assets) {
     this.img = (assets && assets.introImg) || null;
     this.totalDuration = T4 + FADE + BLANK;
     this.resetTriggers();
   }
 
+  // Resets one-shot audio flags when starting or replaying the intro via [F2].
   resetTriggers() {
     this.lastTypedChars = 0;
     this.radioPlayed = false;
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## stepPhysics() — INTRO AUDIO & TYPEWRITER SOUND TRIGGERS
+  //   WHAT : Advances BGM volume fade-in, fires typewriter key blips on every 2nd new
+  //          character, and plays the radio tone once when Roger's line starts.
+  //   USES : `audio.updateBgm()`, `audio.playTone('blip'|'radio')`.
+  //   WHY  : Driven deterministically from `globalT` so frame drops never skip sounds.
+  // -----------------------------------------------------------------------------------
   stepPhysics(globalT, audio, playing = true) {
     if (!playing) return;
     audio.updateBgm(0.14 * Math.min(1, globalT / 0.8));
@@ -51,6 +66,13 @@ export class IntroCutsceneController {
     }
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## draw() — LETTERBOXED 21:9 RENDER PASS
+  //   WHAT : Clears canvas to black, renders slow push-in 21:9 art clipped to IMG_Y..+IMG_H,
+  //          draws centered 'THE HUMP' in top bar, and typewriter narration in bottom bar.
+  //   USES : `drawRetroBoldText()`, `retroBoldWidth()`, `ctx.clip()`, `ctx.drawImage()`.
+  //   WHY  : Keeps the Shanghai battlefield art unobstructed while using both black bars.
+  // -----------------------------------------------------------------------------------
   draw(ctx, globalT) {
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, INTRO_W, INTRO_H);
@@ -77,8 +99,12 @@ export class IntroCutsceneController {
       ctx.restore();
     }
 
-    // -- // Top black bar: big 'THE HUMP' title
-    drawRetroBoldText(ctx, 'THE HUMP', 640, 22, { r: 244, g: 215, b: 122 }, 5, 6, true);
+    // -- // Top black bar: big centered 'THE HUMP' title using 5x7 retro bitmap font
+    // Uses retroBoldWidth('THE HUMP', 6) so the title sits dead-center on x = 640
+    // inside the 86 px top letterbox bar (y = 22..64).
+    const titleScale = 6;
+    const titleX = Math.round(640 - retroBoldWidth('THE HUMP', titleScale) / 2);
+    drawRetroBoldText(ctx, 'THE HUMP', titleX, 22, { r: 244, g: 215, b: 122 }, titleScale, true);
 
     // -- // Bottom black bar: typewriter story + Roger radio call
     const n1 = Math.max(0, Math.min(STORY.length, Math.floor((globalT - T_STORY) * CPS)));

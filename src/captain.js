@@ -1,5 +1,12 @@
-// Captain Pilot Controller: 4-Dir Idle, 360 Turnaround, Walk, Ladder Climb & Collisions
-// Exact kinematics match C++ captain_controller.hpp (26x82 hitbox, 64x96 sprite frame, headroom jump)
+// =====================================================================================
+// # CAPTAIN PILOT CONTROLLER (web/src/captain.js)
+//   WHAT : Player character physics, 4-direction idle, 360° turnaround spin, walking,
+//          rail-ladder climbing, headroom-checked jump, AABB collision, and station detection.
+//   USES : `rectsOverlap()` from `./map.js`, Tiled object groups (`Collision_Floors`,
+//          `Climbable_Rails`, `Equipment_Inspect`, `Spawn_And_NPCs`), sprite sheet 64×96.
+//   WHY  : Keeps the hitbox (26×82) narrower than the sprite frame (64×96) so the captain
+//          slides smoothly past ladder rails and bulkheads without snagging shoulders.
+// =====================================================================================
 
 import { rectsOverlap } from './map.js';
 
@@ -39,6 +46,13 @@ export class CaptainController {
     this.nearLockedDoor = false;
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## hitbox() & spawnFromMap() — COLLISION BOX & INITIAL COCKPIT PLACEMENT
+  //   WHAT : `hitbox()` returns foot-anchored AABB (x centered, y = feet bottom).
+  //          `spawnFromMap()` resets velocity/flags and places captain on `Flight_Deck`
+  //          at `Captain_Spawn` inside the locked cockpit facing left toward the door.
+  //   USES : `map.findGroup('Collision_Floors')`, `map.findGroup('Spawn_And_NPCs')`.
+  // -----------------------------------------------------------------------------------
   hitbox() {
     return {
       x: this.x - CaptainController.HIT_W * 0.5,
@@ -84,6 +98,15 @@ export class CaptainController {
     this.y = flightDeckY;
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## update() — FIXED-TIMESTEP MOVEMENT, LADDER, COLLISION & PROXIMITY PIPELINE
+  //   HOW  : Runs in 4 sequential stages every frame:
+  //          1) Ladder overlap detection (`Climbable_Rails`) & optional Q/E 360° spin.
+  //          2) Ladder enter/climb loop (clamps Y to `upper_y_tile..lower_y_tile`, centers X).
+  //          3) Ground movement, headroom-checked jump/drop-through, gravity (980 px/s²),
+  //             separate X then Y collision passes (with <=34px step-up onto tail step).
+  //          4) Proximity checks for `nearLockedDoor` and `nearbyStation` (`Equipment_Inspect`).
+  // -----------------------------------------------------------------------------------
   update(dt, input, map, climbSpeed = 165, walkSpeed = 230) {
     const colGroup = map.findGroup('Collision_Floors');
     const railGroup = map.findGroup('Climbable_Rails');
@@ -345,6 +368,12 @@ export class CaptainController {
     }
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## draw() — GROUND SHADOW & SPRITE SHEET FRAME BLIT
+  //   WHAT : Draws an elliptical shadow while grounded, then slices cell `(curCol, curRow)`
+  //          from the 64×96 captain spritesheet anchored at feet `(x, y)`.
+  //   USES : `ctx.ellipse()`, `ctx.drawImage()` 9-argument sub-rect blit.
+  // -----------------------------------------------------------------------------------
   draw(ctx) {
     if (!this.sheet) return;
     const fw = CaptainController.FW;

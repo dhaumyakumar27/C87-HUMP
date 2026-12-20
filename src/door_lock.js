@@ -1,4 +1,12 @@
-// Cockpit Door Emergency Release: Rotational Crank Torque + 9-Pin Resistance Box + Palm Scan + Hard [ENTER] Check
+// =====================================================================================
+// # COCKPIT DOOR EMERGENCY RELEASE LOCK (web/src/door_lock.js)
+//   WHAT : Interactive zoomed hydraulic/electric door lock puzzle on the cockpit door.
+//   WHY  : Since the cockpit has lost bus power, the player must hand-crank a magneto
+//          wheel (rotational torque physics), dial a 9-pin series resistance box to bring
+//          the latch voltage into the safe 21.8–26.2 V band, then pass the palm scan.
+//   PHYSICS: V_load = EMF * R_load / (R_load + R_pins), where R_load = 40 Ω and
+//            PIN_OHMS = [1, 2, 5, 5, 10, 15, 20, 30, 50] Ω toggled via keys [1..9].
+// =====================================================================================
 
 import { drawPixelText, drawBoldText, drawLine, strokeRect, rgba } from './font.js';
 import { drawWholePalmGlassEmblem, drawWholePalmHand } from './hands.js';
@@ -43,6 +51,13 @@ export class CockpitDoorLockUI {
     this.uiTime = 0;
   }
 
+  // -----------------------------------------------------------------------------------
+  // ## totalResistanceOhms() & Screen Layout Anchors
+  //   WHAT : Sums all active resistor pins (Ω) and returns fixed 1280×720 coordinates
+  //          for pins, crank wheel center, and biometric palm scanner pad.
+  //   WHY  : Shared by both `updateAndDraw()` hit-testing and `draw()` rendering so click
+  //          targets always match visual positions exactly.
+  // -----------------------------------------------------------------------------------
   totalResistanceOhms() {
     let r = 0;
     for (let i = 0; i < 9; i++) if (this.pinActive[i]) r += PIN_OHMS[i];
@@ -59,6 +74,16 @@ export class CockpitDoorLockUI {
   static wheelCenterScreen() { return { x: 808 * 1.25, y: 410 * 1.25 }; }
   static palmReaderCenterScreen() { return { x: 172 * 1.25, y: 188 * 1.25 }; }
 
+  // -----------------------------------------------------------------------------------
+  // ## stepSimulation() — CRANK TORQUE, RE-GRIP, EMF & PALM VERIFICATION
+  //   WHAT : Advances rotational crank velocity, resistor pin toggles, voltage divider
+  //          filtering, steady-band timer, automatic palm scan, and hard [ENTER] check.
+  //   HOW  : Projects smoothed arrow-key input vector `(smoothFx, smoothFy)` onto the
+  //          wheel's tangent `(-sin θ, cos θ)` to compute torque alignment; drives omega
+  //          against viscous drag (`1.95*ω + 0.25`); triggers smooth 0.24s hand re-grip
+  //          near `θ = 2π` unless player transitions smoothly into Down/Left arrows.
+  //   USES : `Math.hypot()`, `Math.sin()`, `Math.cos()`, `this.totalResistanceOhms()`.
+  // -----------------------------------------------------------------------------------
   stepSimulation(dt, upHeld, rightHeld, downHeld, leftHeld, pinPressedOneBased, spacePressed, enterPressed = false) {
     this.uiTime += dt;
     if (this.fingerPressAnim > 0) this.fingerPressAnim = Math.max(0, this.fingerPressAnim - dt * 5);
