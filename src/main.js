@@ -7,7 +7,7 @@
 //     - Autonomous crew repair + 5-min cockpit door breach + clean HUD & 5-min scrub bar
 // =====================================================================================
 
-import { drawPixelText, strokeRect, drawLine, rgba } from './font.js';
+import { drawPixelText, drawRivetedFrame, strokeRect, drawLine, rgba } from './font.js';
 import { RetroSoundBank } from './audio.js';
 import { IntroCutsceneController } from './intro.js';
 import { TmxMap } from './map.js';
@@ -493,7 +493,10 @@ async function boot() {
     }
 
     drawIceStormWind(ctx, viewRect, uiTime);
-    map.drawLayerRange(ctx, 0, 5, viewRect);
+    // Draw structural layers 0..3, ONLY ladders (73/74) on Layer 4 behind crew, and Layer 5 cargo
+    map.drawLayerRange(ctx, 0, 3, viewRect);
+    map.drawLayerFiltered(ctx, 4, viewRect, (gid) => gid === 73 || gid === 74);
+    map.drawLayerRange(ctx, 5, 5, viewRect);
     soldiers.drawFailureFX(ctx, assets.tileset, uiTime, panelsRevealed, null);
 
     // === RENDER 10 C-87 HARDWARE STATIONS ON MAP (F01..F10 + BLACK BOX) ===
@@ -548,6 +551,8 @@ async function boot() {
     }
 
     captain.draw(ctx);
+    // Render horizontal catwalk guardrails (70, 71, 72) IN FRONT OF captain & NPCs!
+    map.drawLayerFiltered(ctx, 4, viewRect, (gid) => gid === 70 || gid === 71 || gid === 72);
     map.drawLayerRange(ctx, 6, 6, viewRect);
 
     if (panelAlpha > 0.01) {
@@ -735,20 +740,49 @@ async function boot() {
       }
       drawPixelText(ctx, 'PRESS [F2] TO RESTART MISSION', mx + 26, my + 276, { r: 234, g: 242, b: 228 }, 2);
     } else if (modalMode === ModalMode.BLACKBOX_LOG) {
-      ctx.fillStyle = rgba(6, 10, 14, 175); ctx.fillRect(0, 0, 1280, 720);
-      const mx = 110, my = 80, mw = 1060, mh = 560;
-      ctx.fillStyle = rgba(12, 17, 22, 248); ctx.fillRect(mx, my, mw, mh);
-      strokeRect(ctx, mx, my, mw, mh, 3, rgba(110, 236, 148, 255));
-      drawPixelText(ctx, 'C-87 FLIGHT RECORDER // FULL SYSTEM ERROR LOG - PANELS UNLOCKED', mx + 24, my + 20, { r: 244, g: 198, b: 78 }, 2);
-      drawPixelText(ctx, 'POWER MATRIX AUTHORIZED // HULL PANELS REMOVED - 10 ERRORS ACTIVE', mx + 24, my + 48, { r: 110, g: 236, b: 148 }, 2);
+      // Riveted weathered olive-steel Flight Recorder Error Ledger matching door_lock / equipment theme
+      ctx.fillStyle = rgba(8, 12, 14, 196); ctx.fillRect(0, 0, 1280, 720);
+      const mx = 104, my = 68, mw = 1072, mh = 584;
+      // 3D drop shadow under steel ledger board
+      ctx.fillStyle = rgba(0, 0, 0, 165); ctx.fillRect(mx + 6, my + 8, mw, mh);
+      drawRivetedFrame(ctx, mx, my, mw, mh, 252);
+      // Recessed dark header plaque
+      ctx.fillStyle = rgba(16, 22, 18, 255); ctx.fillRect(mx + 18, my + 16, mw - 36, 56);
+      strokeRect(ctx, mx + 18, my + 16, mw - 36, 56, 1.5, rgba(112, 124, 92, 255));
+      drawPixelText(ctx, 'C-87 FLIGHT RECORDER // SYSTEM FAULT LEDGER', mx + 34, my + 24, { r: 238, g: 222, b: 162 }, 2);
+      ctx.font = 'bold 12px "Courier New", Consolas, monospace';
+      ctx.fillStyle = '#9ec494';
+      ctx.fillText('POWER MATRIX AUTHORIZED  —  HULL PANELS REMOVED  —  10 CRITICAL FAULTS ACTIVE', mx + 34, my + 60);
+
+      // Recessed dark ledger well
+      ctx.fillStyle = rgba(14, 19, 16, 250); ctx.fillRect(mx + 18, my + 84, mw - 36, 444);
+      strokeRect(ctx, mx + 18, my + 84, mw - 36, 444, 1.5, rgba(84, 96, 74, 255));
+
       BLACKBOX_ERRORS.forEach((e, i) => {
-        const ry = my + 90 + i * 40;
-        ctx.fillStyle = rgba(20, 28, 36, 210); ctx.fillRect(mx + 20, ry - 4, mw - 40, 32);
-        drawPixelText(ctx, e.code, mx + 30, ry + 4, { r: 255, g: 120, b: 92 }, 2);
-        drawPixelText(ctx, e.system, mx + 124, ry + 4, { r: 156, g: 216, b: 245 }, 2);
-        drawPixelText(ctx, e.detail, mx + 440, ry + 4, { r: 234, g: 242, b: 228 }, 1);
+        const ry = my + 96 + i * 42;
+        const solved = repairedIds.has(`EQ_${e.code}_${['CG_SHIFT','TURBO','HYDRAULIC','HEATER_O2','BUS_APU','FUEL_FUME','ICING','FEATHER','RADAR_NAV','AFCE'][i]}`);
+        ctx.fillStyle = i % 2 === 0 ? rgba(24, 30, 24, 235) : rgba(18, 24, 20, 235);
+        ctx.fillRect(mx + 26, ry, mw - 52, 36);
+        strokeRect(ctx, mx + 26, ry, mw - 52, 36, 1, rgba(64, 76, 58, 220));
+        // tiny brass/status lamp jewel
+        ctx.fillStyle = solved ? '#5ea86a' : '#c8523e';
+        ctx.beginPath(); ctx.arc(mx + 42, ry + 18, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = 'bold 14px "Courier New", Consolas, monospace';
+        ctx.fillStyle = solved ? '#86c88a' : '#e07a5a';
+        ctx.fillText(e.code, mx + 56, ry + 23);
+        ctx.fillStyle = '#e6dec0';
+        ctx.fillText(e.system, mx + 108, ry + 23);
+        ctx.font = '12px "Courier New", Consolas, monospace';
+        ctx.fillStyle = '#b4c0a4';
+        ctx.fillText(e.detail, mx + 368, ry + 23);
       });
-      drawPixelText(ctx, 'PRESS [ENTER] OR [ESC] TO CLOSE LOG & ZOOM-REPAIR EQUIPMENT', mx + 24, my + mh - 36, { r: 255, g: 236, b: 150 }, 2);
+
+      ctx.fillStyle = rgba(16, 22, 18, 255); ctx.fillRect(mx + 18, my + mh - 46, mw - 36, 30);
+      strokeRect(ctx, mx + 18, my + mh - 46, mw - 36, 30, 1, rgba(102, 114, 86, 255));
+      ctx.font = 'bold 12px "Courier New", Consolas, monospace';
+      ctx.textAlign = 'center'; ctx.fillStyle = '#eedca0';
+      ctx.fillText('PRESS [ENTER] OR [ESC] TO CLOSE LEDGER & ZOOM-REPAIR EQUIPMENT', mx + mw * 0.5, my + mh - 27);
+      ctx.textAlign = 'left';
     }
   }
 

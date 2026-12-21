@@ -234,17 +234,27 @@ export class CockpitDoorLockUI {
 
   drawWorldWallUnit(ctx, doorUnlocked, uiT) {
     const dst = { x: 2018, y: 734, w: 44, h: 25 };
+    ctx.save();
+    // 3D mounting depth shadow + riveted dark steel housing bezel
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.56)';
+    ctx.fillRect(dst.x + 3, dst.y + 4, dst.w + 1, dst.h + 1);
+    ctx.fillStyle = 'rgba(20, 26, 22, 0.96)';
+    ctx.fillRect(dst.x - 2, dst.y - 2, dst.w + 4, dst.h + 4);
     if (this.wallMiniTex) {
+      ctx.imageSmoothingEnabled = false;
       ctx.drawImage(this.wallMiniTex, dst.x, dst.y, dst.w, dst.h);
+      ctx.imageSmoothingEnabled = true;
     } else {
-      ctx.fillStyle = rgba(72, 78, 62, 255);
+      ctx.fillStyle = rgba(68, 76, 58, 255);
       ctx.fillRect(dst.x, dst.y, dst.w, dst.h);
     }
+    drawLine(ctx, dst.x - 1, dst.y - 1, dst.x + dst.w + 1, dst.y - 1, 1, 'rgba(156,168,142,0.55)');
     const pulse = 0.5 + 0.5 * Math.sin(uiT * 5);
-    const led = doorUnlocked ? rgba(88, 240, 140, 255) : rgba(84, 236, 134, Math.floor(140 + 110 * pulse));
-    strokeRect(ctx, dst.x, dst.y, dst.w, dst.h, 1, doorUnlocked ? rgba(84, 224, 134, 180) : rgba(255, 204, 88, 200));
+    const led = doorUnlocked ? rgba(88, 224, 128, 255) : rgba(212, 168, 72, Math.floor(150 + 95 * pulse));
+    strokeRect(ctx, dst.x - 1, dst.y - 1, dst.w + 2, dst.h + 2, 1.2, doorUnlocked ? rgba(92, 198, 126, 200) : rgba(216, 174, 78, 205));
     ctx.fillStyle = led;
     ctx.fillRect(dst.x + 6, dst.y + 6, 6, 5);
+    ctx.restore();
   }
 
   drawFullZoomed(ctx, modalAlpha = 1) {

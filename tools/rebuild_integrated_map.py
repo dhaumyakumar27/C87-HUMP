@@ -52,12 +52,12 @@ LAYOUT = {
     1:  (864,  706, 128,  94,  854, 704, 148,  96),   # Upper-deck Fuel Manifold (Aft Mezzanine)
     2:  (1220, 706, 152, 218, 1212, 704, 168, 224),   # Full 2-Deck Turbo Tower (flush 1216..1376)
     3:  (608,  706,  96, 216,  598, 704, 114, 224),   # Full 2-Deck Hydraulic Spire (flush 608..704)
-    4:  (1704, 834, 168,  94, 1696, 828, 184, 100),   # Lower-deck wide Heater + 4x O2 cylinders
+    4:  (2004, 834, 168,  94, 1996, 828, 184, 100),   # Moved UNDER cockpit (flush on Lower_Main_Deck y=928!)
     5:  (1460, 826, 156, 102, 1452, 820, 172, 108),   # Lower-deck Homelite APU + Breaker Cab
-    6:  (936,  846, 130,  82,  928, 838, 146,  90),   # Lower-deck squat Mareng Sump & Purge Louver
+    6:  (946,  859, 110,  69,  936, 850, 130,  78),   # Shrunk ~16% squat front-facing Mareng Sump & Purge Louver
     7:  (1456, 708, 128,  92, 1448, 704, 144,  96),   # Upper-deck Frosted Sep & 10-Port Spider
     8:  (2058, 718, 114,  82, 2050, 708, 130,  92),   # Cockpit Red Feather Guard & Governor
-    9:  (1676, 710, 122,  90, 1668, 704, 138,  96),   # Upper-deck SCR-718 Radar CRT & LORAN Rack
+    9:  (1686, 725, 102,  75, 1676, 716, 122,  84),   # Shrunk ~16% SCR-718 Radar CRT & LORAN Rack
     10: (452,  838, 146,  90,  444, 830, 156,  98),   # Lower-deck C-1 Brass Drum & Servo Gearbox
 }
 
@@ -265,14 +265,19 @@ def rebuild_tmj():
                    (46, 27), (46, 28), (47, 27), (48, 27), (48, 28), (49, 27), (49, 28),
                    (52, 27), (52, 28), (53, 28), (54, 28), (30, 27), (30, 28)]:
         set_tile(l5, w, tx, ty, 0)
-    # Keep tidy cargo crates/barrels in open non-equipment floor bays for rich atmosphere
+    # Keep tidy weathered cargo crates/barrels in open non-equipment floor bays (incl. old F04 bay!)
     for tx, ty, gid in [
         (23, 28, 81), (24, 28, 85), (23, 27, 82),   # Aft hold crate cluster between F03 & Ladder 1
         (35, 28, 81), (36, 28, 84), (36, 27, 85),   # Mid hold crates left of F02
-        (51, 28, 81), (52, 28, 85),                 # Between F05 & F04
-        (60, 28, 85),                               # Far forward hold
+        (51, 28, 81), (52, 28, 85),                 # Between F05 & cargo bay
+        (54, 28, 81), (55, 28, 82), (55, 27, 85),   # Former F04 bay turned into tidy supply stack
+        (57, 28, 84),                               # Spare wheel beside Ladder 3
     ]:
         set_tile(l5, w, tx, ty, gid)
+    # Clear old stray tiles inside new F04 under-cockpit alcove (x=2004..2172, y=834..928)
+    for ty in (26, 27, 28):
+        for tx in range(62, 69):
+            set_tile(l5, w, tx, ty, 0)
 
     # 3. Layer 6 (Foreground_Props): Remove every prop overlapping F01..F10, Blackbox, or Ladders
     for i, raw in enumerate(l6["data"]):
@@ -289,8 +294,8 @@ def rebuild_tmj():
             l6["data"][i] = 0
 
     # 4. Layer 4 (Rails_And_Ladders): Terminate upper-deck guardrails cleanly at bay edges!
-    #    Clear guardrail tiles (70/71/72) inside upper-deck bays F01 (27..30), F07 (45..49), F09 (52..56), F08 (64..67)
-    clear_rail_cols = set(range(27, 31)) | set(range(45, 50)) | set(range(52, 57)) | set(range(64, 68))
+    #    Clear guardrail tiles (70/71/72) inside upper-deck bays F01 (27..30), F07 (45..49), F09 (53..55), F08 (64..67)
+    clear_rail_cols = set(range(27, 31)) | set(range(45, 50)) | set(range(53, 56)) | set(range(64, 68))
     for tx in clear_rail_cols:
         g = get_tile(l4, w, tx, 24)
         if g in (70, 71, 72):
@@ -408,6 +413,81 @@ def render_preview(tmj):
     print("Saved previews:", full_out, close_out)
 
 
+def make_front_facing_f06(raw_f06_cut: Image.Image) -> Image.Image:
+    """
+    Replace the angled 3/4 left sump box in F06 with a STRICTLY STRAIGHT-ON orthographic
+    front-facing bolted gunmetal inspection hatch, reusing the real glowing amber LEL dome
+    and brass AN-818 union aesthetic so BOTH halves of F06 face directly toward the camera!
+    """
+    w, h = raw_f06_cut.size
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    # Preserve right-hand louvered belly purge vent + linkage + dial completely untouched (x >= 49%)
+    split_x = int(w * 0.49)
+    out.alpha_composite(raw_f06_cut.crop((split_x, 0, w, h)), (split_x, 0))
+
+    d = ImageDraw.Draw(out, "RGBA")
+    # Straight-on flat square bolted gunmetal sump box (x=10%..44%, y=12%..86%)
+    bx0, by0 = int(w * 0.11), int(h * 0.13)
+    bx1, by1 = int(w * 0.43), int(h * 0.85)
+    # Outer dark flanged steel backing rim
+    d.rounded_rectangle([bx0 - 14, by0 - 12, bx1 + 14, by1 + 12], radius=12, fill=(58, 66, 68, 255), outline=(22, 26, 24, 255), width=6)
+    d.rounded_rectangle([bx0 - 4, by0 - 2, bx1 + 4, by1 + 2], radius=8, fill=(76, 84, 86, 255), outline=(22, 26, 24, 255), width=4)
+    # Recessed dark steel inspection hatch cover facing directly forward
+    d.rounded_rectangle([bx0 + 10, by0 + 12, bx1 - 10, by1 - 12], radius=6, fill=(52, 58, 60, 255), outline=(22, 26, 24, 255), width=4)
+    d.line([(bx0 + 14, by0 + 16), (bx1 - 14, by0 + 16)], fill=(116, 126, 124, 255), width=4)
+    d.line([(bx0 + 14, by0 + 16), (bx0 + 14, by1 - 16)], fill=(104, 114, 112, 255), width=4)
+    d.line([(bx0 + 14, by1 - 16), (bx1 - 14, by1 - 16)], fill=(32, 36, 38, 255), width=4)
+    # Subtle rust chips on front steel face
+    for rx, ry, rw, rh in [(bx0 + 28, by0 + 34, 34, 14), (bx1 - 68, by1 - 54, 42, 18), (bx0 + 46, by1 - 38, 26, 12)]:
+        d.ellipse([rx, ry, rx + rw, ry + rh], fill=(106, 60, 36, 195))
+    # Perimeter steel rivets around BOTH flange & cover
+    for ry in range(by0 + 8, by1 - 4, 48):
+        for rx in (bx0 - 6, bx1 + 6):
+            d.ellipse([rx - 5, ry - 5, rx + 5, ry + 5], fill=(22, 26, 24, 255))
+            d.ellipse([rx - 3, ry - 3, rx + 3, ry + 3], fill=(138, 146, 142, 255))
+    for rx in range(bx0 + 22, bx1 - 16, 54):
+        for ry in (by0 + 24, by1 - 24):
+            d.ellipse([rx - 5, ry - 5, rx + 5, ry + 5], fill=(22, 26, 24, 255))
+            d.ellipse([rx - 3, ry - 3, rx + 3, ry + 3], fill=(148, 156, 152, 255))
+
+    # Straight-on protruding brass AN-818 flared pipe union on LEFT edge (horizontal orthographic!)
+    py_mid = (by0 + by1) // 2
+    d.rectangle([int(w * 0.015), py_mid - 20, bx0 - 10, py_mid + 20], fill=(166, 134, 70, 255), outline=(22, 26, 24, 255), width=5)
+    d.rectangle([int(w * 0.042), py_mid - 30, int(w * 0.088), py_mid + 30], fill=(184, 150, 80, 255), outline=(22, 26, 24, 255), width=5)
+    d.line([(int(w * 0.045), py_mid - 22), (int(w * 0.084), py_mid - 22)], fill=(228, 198, 124, 255), width=4)
+    # Tiny amber fuel drip below union
+    d.ellipse([int(w * 0.054), py_mid + 34, int(w * 0.068), py_mid + 58], fill=(214, 148, 42, 255), outline=(22, 26, 24, 255), width=2)
+
+    # Central glowing amber LEL fuel vapor glass dome inside flat circular brass bezel
+    dcx, dcy = (bx0 + bx1) // 2, (by0 + by1) // 2
+    dr = int(min(bx1 - bx0, by1 - by0) * 0.30)
+    d.ellipse([dcx - dr - 18, dcy - dr - 18, dcx + dr + 18, dcy + dr + 18], fill=(156, 124, 62, 255), outline=(22, 26, 24, 255), width=6)
+    d.ellipse([dcx - dr - 10, dcy - dr - 10, dcx + dr + 10, dcy + dr + 10], outline=(218, 186, 108, 255), width=3)
+    for k in range(8):
+        import math
+        a = k * math.pi / 4
+        rx, ry = dcx + int(math.cos(a) * (dr + 10)), dcy + int(math.sin(a) * (dr + 10))
+        d.ellipse([rx - 4, ry - 4, rx + 4, ry + 4], fill=(22, 26, 24, 255))
+        d.ellipse([rx - 2, ry - 2, rx + 2, ry + 2], fill=(224, 194, 120, 255))
+    d.ellipse([dcx - dr, dcy - dr, dcx + dr, dcy + dr], fill=(192, 104, 28, 255), outline=(22, 26, 24, 255), width=4)
+    d.ellipse([dcx - int(dr * 0.8), dcy - int(dr * 0.8), dcx + int(dr * 0.72), dcy + int(dr * 0.72)], fill=(232, 152, 48, 255))
+    d.ellipse([dcx - int(dr * 0.45), dcy - int(dr * 0.52), dcx + int(dr * 0.12), dcy - int(dr * 0.08)], fill=(252, 224, 146, 235))
+
+    # Flat copper sniffer conduit piping neatly from dome right edge to louvered vent!
+    sx0, sy0 = dcx + dr + 16, dcy
+    sx1 = split_x + 28
+    d.line([(sx0, sy0), (sx1, sy0)], fill=(22, 26, 24, 255), width=22)
+    d.line([(sx0, sy0), (sx1, sy0)], fill=(176, 114, 62, 255), width=12)
+    d.line([(sx0, sy0 - 3), (sx1, sy0 - 3)], fill=(224, 166, 102, 255), width=3)
+    # Tight copper coil loop underneath
+    for cy_off in (42, 74):
+        d.rounded_rectangle([sx0 + 10, sy0 + cy_off - 16, sx1 - 12, sy0 + cy_off + 16], radius=14, outline=(22, 26, 24, 255), width=14)
+        d.rounded_rectangle([sx0 + 10, sy0 + cy_off - 16, sx1 - 12, sy0 + cy_off + 16], radius=14, outline=(176, 114, 62, 255), width=7)
+
+    bbox = out.getbbox()
+    return out.crop(bbox) if bbox else out
+
+
 def main():
     # Remove obsolete generic rectangular f01_panel..f10_panel.png
     for i in range(1, 11):
@@ -421,6 +501,8 @@ def main():
         fn, has_plate = SRCS[pn]
         raw = Image.open(os.path.join(ART_DIR, fn))
         cut = diecut_olive_plate(raw, pn) if has_plate else diecut_frameless(raw)
+        if pn == 6:
+            cut = make_front_facing_f06(cut)
         gw, gh = LAYOUT[pn][2], LAYOUT[pn][3]
 
         # World sprite at crisp 2x of TMJ placement

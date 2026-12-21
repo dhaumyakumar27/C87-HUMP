@@ -108,10 +108,10 @@ export const DIRECT_SPOTS = {
     spring:   { u: 0.82, v: 0.70, lbl: 'PILE', kind: 'ring', min: 8, max: 25 },
   },
   F06: {
-    tx:    { u: 0.14, v: 0.27, lbl: 'TX INH', kind: 'switch' },
-    xfeed: { u: 0.08, v: 0.52, lbl: 'XFEED', kind: 'switch' },
-    boost: { u: 0.31, v: 0.52, lbl: 'BOOST', kind: 'ring', min: 0, max: 18 },
-    vent:  { u: 0.74, v: 0.50, lbl: 'VENT', kind: 'bar', min: 0, max: 100 },
+    tx:    { u: 0.25, v: 0.16, lbl: 'TX INH', kind: 'switch' },
+    xfeed: { u: 0.05, v: 0.50, lbl: 'XFEED', kind: 'switch' },
+    boost: { u: 0.26, v: 0.50, lbl: 'BOOST', kind: 'ring', min: 0, max: 18 },
+    vent:  { u: 0.72, v: 0.50, lbl: 'VENT', kind: 'bar', min: 0, max: 100 },
   },
   F07: {
     alc:    { u: 0.23, v: 0.14, lbl: 'ALC', kind: 'ring', min: 0, max: 5 },
@@ -1062,16 +1062,29 @@ export function drawWorldEquipmentRig(ctx, eq, solved, isNear, uiTime, worldTex 
   if (pnum < 1 || pnum > 10) return;
 
   ctx.save();
-  // Draw die-cut physical hardware DIRECTLY onto fuselage wall (NO boxy card background!)
+  // Grounded ambient occlusion shadow pad at base of unit (depth & bolted weight!)
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.52)';
+  ctx.beginPath();
+  ctx.ellipse(gx + gw * 0.5 + 2, gy + gh + 1, gw * 0.48, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Draw die-cut physical hardware DIRECTLY onto fuselage wall with 2-pass 3D depth shadow
   if (worldTex && worldTex.complete && worldTex.naturalWidth > 0) {
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.58)';
-    ctx.shadowBlur = 6;
-    ctx.shadowOffsetX = 2;
-    ctx.shadowOffsetY = 3;
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.78)';
+    ctx.shadowBlur = 11;
+    ctx.shadowOffsetX = 4;
+    ctx.shadowOffsetY = 6;
     ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(worldTex, gx, gy, gw, gh);
+    ctx.shadowBlur = 3;
+    ctx.shadowOffsetX = 1;
+    ctx.shadowOffsetY = 2;
     ctx.drawImage(worldTex, gx, gy, gw, gh);
     ctx.imageSmoothingEnabled = true;
     ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
   } else {
     ctx.fillStyle = 'rgba(62, 72, 54, 0.92)';
     ctx.fillRect(gx, gy, gw, gh);

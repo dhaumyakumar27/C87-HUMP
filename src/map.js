@@ -135,6 +135,50 @@ export class TmxMap {
     ctx.globalAlpha = prevAlpha;
   }
 
+  // Draw a single tile layer keeping only tiles accepted by `allowGid(gid)`.
+  // Used to layer ladders behind crew while drawing catwalk guardrails (70..72) in front.
+  drawLayerFiltered(ctx, layerIdx, viewRect, allowGid, alphaMul = 1.0) {
+    const layer = this.tileLayers[layerIdx];
+    if (!layer || !layer.visible || layer.opacity * alphaMul <= 0.005) return;
+    const minC = Math.max(0, Math.floor(viewRect.x / this.tileWidth) - 1);
+    const maxC = Math.min(this.width - 1, Math.floor((viewRect.x + viewRect.w) / this.tileWidth) + 1);
+    const minR = Math.max(0, Math.floor(viewRect.y / this.tileHeight) - 1);
+    const maxR = Math.min(this.height - 1, Math.floor((viewRect.y + viewRect.h) / this.tileHeight) + 1);
+
+    const prevAlpha = ctx.globalAlpha;
+    ctx.globalAlpha = prevAlpha * layer.opacity * alphaMul;
+    const data = layer.data;
+    const cols = this.columns;
+    const tw = this.tileWidth;
+    const th = this.tileHeight;
+    for (let r = minR; r <= maxR; r++) {
+      const rowOff = r * layer.width;
+      const dy = r * th;
+      for (let c = minC; c <= maxC; c++) {
+        const rawGid = data[rowOff + c] || 0;
+        if (rawGid === 0) continue;
+        const gid = rawGid & 0x1FFFFFFF;
+        if (!allowGid(gid)) continue;
+        const flipH = (rawGid & 0x80000000) !== 0;
+        const flipV = (rawGid & 0x40000000) !== 0;
+        const idx = gid - 1;
+        const sx = (idx % cols) * tw;
+        const sy = Math.floor(idx / cols) * th;
+        const dx = c * tw;
+        if (!flipH && !flipV) {
+          ctx.drawImage(this.tilesetImg, sx, sy, tw, th, dx, dy, tw, th);
+        } else {
+          ctx.save();
+          ctx.translate(dx + (flipH ? tw : 0), dy + (flipV ? th : 0));
+          ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
+          ctx.drawImage(this.tilesetImg, sx, sy, tw, th, 0, 0, tw, th);
+          ctx.restore();
+        }
+      }
+    }
+    ctx.globalAlpha = prevAlpha;
+  }
+
   // -----------------------------------------------------------------------------------
   // ## drawMaskedPanelLayer() — HULL CUTAWAY PANEL WITH RADIAL CAPTAIN SPOTLIGHT
   //   WHAT : Draws Layer 7 (exterior right-side fuselage skin). When `useSpotlight` is
