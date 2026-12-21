@@ -36,12 +36,12 @@ export { PortalStatus, BlueprintStatus, drawWorldEquipmentRig };
 export class ProblemPortalDispatcher {
   constructor(assets = null) {
     this.isOpen = false;
-    this.ctx = { eqId: '', problemNumber: 1, title: '', domain: '', faultCode: '', dt: 1 / 60, elapsed: 0, modalAlpha: 1, panelTex: null };
+    this.ctx = { eqId: '', problemNumber: 1, title: '', domain: '', faultCode: '', dt: 1 / 60, elapsed: 0, modalAlpha: 1, zoomTex: null, worldTex: null };
     this.worldImgs = [null];
-    this.panelImgs = [null];
+    this.zoomImgs = [null];
     for (let i = 1; i <= 10; i++) {
       this.worldImgs.push(assets ? assets[`equipWorld${String(i).padStart(2, '0')}`] || null : null);
-      this.panelImgs.push(null);
+      this.zoomImgs.push(null);
     }
     this.instances = [
       null,
@@ -54,19 +54,19 @@ export class ProblemPortalDispatcher {
     return this.worldImgs[problemNumber] || null;
   }
 
-  panelTexFor(problemNumber) {
+  zoomTexFor(problemNumber) {
     if (problemNumber < 1 || problemNumber > 10) return null;
-    if (!this.panelImgs[problemNumber]) {
+    if (!this.zoomImgs[problemNumber]) {
       const img = new Image();
-      img.src = `assets/equip/f${String(problemNumber).padStart(2, '0')}_panel.png`;
-      this.panelImgs[problemNumber] = img;
+      img.src = `assets/equip/f${String(problemNumber).padStart(2, '0')}_zoom.png`;
+      this.zoomImgs[problemNumber] = img;
     }
-    return this.panelImgs[problemNumber];
+    return this.zoomImgs[problemNumber];
   }
 
-  // Non-blocking background warm-up so zoomed olive-steel chassis decode during the intro
+  // Non-blocking background warm-up so die-cut zoomed equipment sprites decode during intro
   preloadPanels() {
-    for (let i = 1; i <= 10; i++) this.panelTexFor(i);
+    for (let i = 1; i <= 10; i++) this.zoomTexFor(i);
   }
 
   // -----------------------------------------------------------------------------------
@@ -95,7 +95,8 @@ export class ProblemPortalDispatcher {
       dt: 1 / 60,
       elapsed: 0,
       modalAlpha: 1,
-      panelTex: this.panelTexFor(problemNumber),
+      zoomTex: this.zoomTexFor(problemNumber),
+      worldTex: this.worldTexFor(problemNumber),
     };
     this.isOpen = true;
     return true;
@@ -138,7 +139,8 @@ export class ProblemPortalDispatcher {
     this.ctx.dt = dt;
     this.ctx.elapsed += dt;
     this.ctx.modalAlpha = modalAlpha;
-    this.ctx.panelTex = this.panelTexFor(this.ctx.problemNumber);
+    this.ctx.zoomTex = this.zoomTexFor(this.ctx.problemNumber);
+    this.ctx.worldTex = this.worldTexFor(this.ctx.problemNumber);
     const inst = this.instances[this.ctx.problemNumber];
     if (!inst) return PortalStatus.CANCELLED;
     return inst.updateAndDraw(canvasCtx, this.ctx, input);

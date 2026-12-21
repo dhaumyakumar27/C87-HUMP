@@ -519,7 +519,8 @@ async function boot() {
           const pn = parseInt(eq.prop('problem_num', '0'), 10);
           drawWorldEquipmentRig(ctx, eq, done, isNear, uiTime, portal.worldTexFor(pn));
           if (!done && portal.phaseOf(pn) === 'ACTIVE') {
-            strokeRect(ctx, gfxRect.x - 2, gfxRect.y - 2, gfxRect.w + 4, gfxRect.h + 4, 2, rgba(250, 214, 86, 220));
+            ctx.fillStyle = rgba(250, 214, 86, 235);
+            ctx.fillRect(gfxRect.x + 42, gfxRect.y - 12, 8, 8);
           }
         }
       }

@@ -56,8 +56,116 @@ const deg = (r) => (r * 180) / Math.PI;
 const rad = (d) => (d * Math.PI) / 180;
 export const HMath = { clamp, deg, rad };
 
-// Exact pixel-measured inner bay coordinates inside the 1024x576 f01..f10_panel.png plates
-// (scaled 1.25x to the 1280x720 game canvas — measured by web/tools/build_equip_assets.py).
+// -------------------------------------------------------------------------------------
+// ## DIRECT_SPOTS — 1-TO-1 INTERACTIVE HOTSPOT MAP ON EACH f01..f10_zoom.png SILHOUETTE
+//   Each entry maps a block control `id` directly onto its real painted hardware part
+//   using normalized coordinates (u, v) in [0..1] measured from scratch/zoom_coord_grids.png.
+//   This makes the zoomed solving view THE EXACT SAME equipment seen on the cutaway map!
+// -------------------------------------------------------------------------------------
+export const DIRECT_SPOTS = {
+  F01: {
+    valveAft: { u: 0.18, v: 0.18, lbl: 'AFT', kind: 'valve' },
+    valveP:   { u: 0.50, v: 0.18, lbl: 'PORT', kind: 'valve' },
+    valveS:   { u: 0.83, v: 0.18, lbl: 'STBD', kind: 'valve' },
+    trim:     { u: 0.51, v: 0.40, lbl: 'TRIM', kind: 'dial', min: -10, max: 10 },
+    pump:     { u: 0.51, v: 0.73, lbl: 'PUMP', kind: 'lamp' },
+  },
+  F02: {
+    mix:       { u: 0.22, v: 0.26, lbl: 'MIX', kind: 'chip' },
+    bridgeIso: { u: 0.35, v: 0.44, lbl: 'ISO', kind: 'switch' },
+    wgCmd:     { u: 0.31, v: 0.63, lbl: 'WG', kind: 'ring', min: 0, max: 60 },
+    ic:        { u: 0.79, v: 0.52, lbl: 'IC%', kind: 'bar', min: 0, max: 100 },
+  },
+  F03: {
+    iso:     { u: 0.50, v: 0.17, lbl: 'ISO', kind: 'switch' },
+    wobble:  { u: 0.20, v: 0.36, lbl: 'WOBBLE', kind: 'chip' },
+    flapSel: { u: 0.50, v: 0.36, lbl: 'FLAPS', kind: 'chip' },
+    air:     { u: 0.80, v: 0.36, lbl: 'AIR', kind: 'ring', min: 0, max: 500 },
+    iasCmd:  { u: 0.50, v: 0.56, lbl: 'IAS', kind: 'ring', min: 85, max: 160 },
+    arm:     { u: 0.20, v: 0.68, lbl: 'ARM', kind: 'switch' },
+    turns:   { u: 0.50, v: 0.84, lbl: 'CRANK', kind: 'crank', maxV: 30 },
+    commit:  { u: 0.82, v: 0.84, lbl: 'COMMIT', kind: 'commit' },
+  },
+  F04: {
+    vent:    { u: 0.14, v: 0.24, lbl: 'VENT', kind: 'ring', min: 0, max: 100 },
+    cutoff:  { u: 0.29, v: 0.53, lbl: 'CUT', kind: 'burn' },
+    manual:  { u: 0.44, v: 0.53, lbl: 'MAN', kind: 'crank', maxV: 1 },
+    map:     { u: 0.14, v: 0.79, lbl: 'MAP', kind: 'bar', min: 10, max: 42 },
+    bankIso: { u: 0.67, v: 0.17, lbl: 'BANK A', kind: 'switch' },
+    a12:     { u: 0.86, v: 0.26, lbl: 'A-12', kind: 'chip' },
+  },
+  F05: {
+    apuStart: { u: 0.21, v: 0.46, lbl: 'APU', kind: 'lamp' },
+    busSw:    { u: 0.45, v: 0.48, lbl: 'BUS', kind: 'switch' },
+    cb1:      { u: 0.618, v: 0.23, lbl: '1', kind: 'cb' },
+    cb2:      { u: 0.680, v: 0.23, lbl: '2', kind: 'cb' },
+    cb3:      { u: 0.742, v: 0.23, lbl: '3', kind: 'cb' },
+    cb4:      { u: 0.805, v: 0.23, lbl: '4', kind: 'cb' },
+    cb5:      { u: 0.618, v: 0.38, lbl: '5', kind: 'cb' },
+    cb6:      { u: 0.680, v: 0.38, lbl: '6', kind: 'cb' },
+    cb7:      { u: 0.742, v: 0.38, lbl: '7', kind: 'cb' },
+    cb8:      { u: 0.805, v: 0.38, lbl: '8', kind: 'cb' },
+    spring:   { u: 0.82, v: 0.70, lbl: 'PILE', kind: 'ring', min: 8, max: 25 },
+  },
+  F06: {
+    tx:    { u: 0.14, v: 0.27, lbl: 'TX INH', kind: 'switch' },
+    xfeed: { u: 0.08, v: 0.52, lbl: 'XFEED', kind: 'switch' },
+    boost: { u: 0.31, v: 0.52, lbl: 'BOOST', kind: 'ring', min: 0, max: 18 },
+    vent:  { u: 0.74, v: 0.50, lbl: 'VENT', kind: 'bar', min: 0, max: 100 },
+  },
+  F07: {
+    alc:    { u: 0.23, v: 0.14, lbl: 'ALC', kind: 'ring', min: 0, max: 5 },
+    drain:  { u: 0.16, v: 0.46, lbl: 'DRAIN', kind: 'switch' },
+    boot:   { u: 0.47, v: 0.50, lbl: 'BOOT', kind: 'ring', min: 0, max: 15 },
+    cycle:  { u: 0.47, v: 0.76, lbl: 'CYCLE', kind: 'ring', min: 10, max: 70 },
+    pitot:  { u: 0.81, v: 0.23, lbl: 'PITOT', kind: 'chip' },
+    heat:   { u: 0.81, v: 0.43, lbl: 'HEAT', kind: 'switch' },
+    iasCmd: { u: 0.81, v: 0.65, lbl: 'IAS', kind: 'bar', min: 100, max: 180 },
+    rpm:    { u: 0.81, v: 0.83, lbl: 'RPM', kind: 'ring', min: 1500, max: 2400 },
+  },
+  F08: {
+    feather: { u: 0.16, v: 0.48, lbl: 'FEATHER', kind: 'burn' },
+    mixCut:  { u: 0.34, v: 0.48, lbl: 'MIX', kind: 'switch' },
+    relief:  { u: 0.49, v: 0.48, lbl: 'RELIEF', kind: 'dial', min: 400, max: 900 },
+    rudder:  { u: 0.76, v: 0.30, lbl: 'RUDDER', kind: 'ring', min: -25, max: 25 },
+    bank:    { u: 0.76, v: 0.57, lbl: 'BANK', kind: 'ring', min: -10, max: 10 },
+    iasCmd:  { u: 0.76, v: 0.82, lbl: 'IAS', kind: 'bar', min: 95, max: 150 },
+  },
+  F09: {
+    range:  { u: 0.26, v: 0.49, lbl: 'RANGE', kind: 'chip' },
+    altCmd: { u: 0.55, v: 0.22, lbl: 'ALT', kind: 'bar', min: 19000, max: 23000 },
+    plot:   { u: 0.78, v: 0.34, lbl: 'PLOT', kind: 'lamp' },
+    raw1:   { u: 0.70, v: 0.60, lbl: 'L1', kind: 'ring', min: 1000, max: 3000 },
+    raw2:   { u: 0.79, v: 0.60, lbl: 'L2', kind: 'ring', min: 1000, max: 3000 },
+    fx:     { u: 0.88, v: 0.60, lbl: 'X', kind: 'ring', min: 0, max: 210 },
+    fy:     { u: 0.88, v: 0.78, lbl: 'Y', kind: 'ring', min: 0, max: 125 },
+    hdgCmd: { u: 0.55, v: 0.82, lbl: 'HDG', kind: 'ring', min: 0, max: 359.9 },
+  },
+  F10: {
+    clutchBtn: { u: 0.08, v: 0.88, lbl: 'CLUTCH', kind: 'burn' },
+    relief:    { u: 0.46, v: 0.15, lbl: 'VAC', kind: 'dial', min: 2, max: 5.5 },
+    center:    { u: 0.51, v: 0.54, lbl: '2.CTR', kind: 'ring', min: -800, max: 800 },
+    ratio:     { u: 0.67, v: 0.50, lbl: '1.RAT', kind: 'ring', min: 0.5, max: 2.5 },
+    vac:       { u: 0.72, v: 0.24, lbl: 'PUMP', kind: 'chip' },
+    sens:      { u: 0.83, v: 0.55, lbl: '3.SNS', kind: 'ring', min: 1, max: 10 },
+  },
+};
+
+function fmtCtrlVal(c, v, s) {
+  if (c.type === 'toggle') return v ? (c.on || 'ON') : (c.off || 'OFF');
+  if (c.type === 'select') {
+    const idx = Math.max(0, c.options.indexOf(v));
+    return (c.short && c.short[idx]) || String(v);
+  }
+  if (c.type === 'crank') return c.format ? c.format(v) : String(v);
+  if (c.type === 'button') {
+    const act = c.get && c.get(s);
+    return c.valueText ? c.valueText(v, s) : (act ? (c.onText || 'ON') : (c.idleText || 'PRESS'));
+  }
+  return (c.signed && v > 0 ? '+' : '') + Number(v).toFixed(c.decimals !== undefined ? c.decimals : 1) + (c.unit ? ' ' + c.unit : '');
+}
+
+// Legacy compatibility constant retained for callers
 export const PANEL_BAYS = {
   title:     { x: 330, y: 22,  w: 620, h: 38 },
   schematic: { x: 135, y: 146, w: 290, h: 175 },
@@ -67,55 +175,8 @@ export const PANEL_BAYS = {
   footer:    { x: 152, y: 650, w: 976, h: 22 },
 };
 
-// -------------------------------------------------------------------------------------
-// ## drawPanelChassisShell() — FULL-ZOOMED PHOTO-MATCHED EQUIPMENT CONSOLE SHELL
-//   WHAT : Renders the bespoke riveted olive-steel `f01..f10_panel.png` background at
-//          full 1280×720 resolution (identical visual craft to `door_lock_panel.png`),
-//          stenciling the fault title in the top plaque and key hints in the footer.
-//   FALLBACK: Uses `drawDoorLockShell()` if `panelTex` has not finished decoding yet.
-// -------------------------------------------------------------------------------------
 export function drawPanelChassisShell(ctx, panelTex, title, faultCode, domain, footerHint, modalAlpha = 1) {
-  const a = Math.max(0, Math.min(1, modalAlpha));
-  if (!panelTex || !panelTex.complete || panelTex.naturalWidth === 0) {
-    ctx.save();
-    ctx.globalAlpha = a;
-    drawDoorLockShell(ctx, title, '', faultCode, domain, footerHint);
-    ctx.restore();
-    return PANEL_BAYS;
-  }
-
-  ctx.fillStyle = rgba(6, 10, 14, Math.floor(195 * a));
-  ctx.fillRect(0, 0, 1280, 720);
-
-  ctx.save();
-  ctx.globalAlpha = a;
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(panelTex, 0, 0, 1280, 720);
-  ctx.imageSmoothingEnabled = true;
-
-  // Title plaque text centered cleanly inside top riveted bezel
-  const tb = PANEL_BAYS.title;
-  const maxChars = 40;
-  const shortTitle = `${faultCode} // ${title}`.slice(0, maxChars);
-  ctx.font = 'bold 17px "Courier New", Consolas, monospace';
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#0c1012';
-  ctx.fillText(shortTitle, tb.x + tb.w * 0.5 + 1, tb.y + 25);
-  ctx.fillStyle = '#f6ecc4';
-  ctx.fillText(shortTitle, tb.x + tb.w * 0.5, tb.y + 24);
-  ctx.textAlign = 'left';
-
-  // Footer strip key hints centered cleanly inside bottom recessed bar
-  const fb = PANEL_BAYS.footer;
-  const hint = footerHint || '[W/S] SELECT   [A/D] ADJUST (SHIFT COARSE)   [Q/E] STATION   [SPACE/ENTER] ACTUATE / VERIFY   [ESC] BACK';
-  ctx.font = 'bold 11px "Courier New", Consolas, monospace';
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#d8e6d4';
-  ctx.fillText(hint, fb.x + fb.w * 0.5, fb.y + 15);
-  ctx.textAlign = 'left';
-  ctx.restore();
-
-  return PANEL_BAYS;
+  return drawDoorLockShell(ctx, title, '', faultCode, domain, footerHint);
 }
 
 // -------------------------------------------------------------------------------------
@@ -483,11 +544,9 @@ export class C87ConsoleRunner {
     return this.stations[clamp(this.stationIdx, 0, this.stations.length - 1)] || 'PANEL';
   }
 
+  // Expose ALL controls directly on the real equipment silhouette (no multi-tab maze!)
   visibleControls() {
-    const st = this.activeStation;
-    const all = this.def.controls || [];
-    const sub = all.filter((c) => c.portal === st);
-    return sub.length ? sub : all;
+    return this.def.controls || [];
   }
 
   ctrlValue(c) {
@@ -717,211 +776,267 @@ export class C87ConsoleRunner {
     const mAlpha = g.modalAlpha !== undefined ? clamp(g.modalAlpha, 0, 1) : 1;
     if (mAlpha <= 0.02) return;
 
-    const bays = drawPanelChassisShell(ctx, g.panelTex, g.title, g.faultCode, g.domain, null, mAlpha);
     ctx.save();
     ctx.globalAlpha = mAlpha;
 
-    // -- // Station Portal Selector Tabs along recessed olive header gutter (y=84..116)
-    this.tabRects = [];
-    let tx = bays.schematic.x;
-    const tabY = 85;
-    this.stations.forEach((st, i) => {
-      const r = { x: tx, y: tabY, w: 152, h: 28 };
-      this.tabRects.push(r);
-      const sel = i === this.stationIdx;
-      ctx.fillStyle = sel ? '#4d5b34' : '#1b2326';
-      ctx.fillRect(r.x, r.y, r.w, r.h);
-      strokeRect(ctx, r.x, r.y, r.w, r.h, sel ? 2 : 1, sel ? '#fad656' : '#586860');
-      drawBoldText(ctx, `[${i === 0 ? 'Q/E' : i + 1}] ${st}`, r.x + 8, r.y + 8, 10, 255, sel ? { r: 255, g: 240, b: 170 } : { r: 172, g: 192, b: 198 });
-      tx += 158;
-    });
+    // Softly darkened fuselage interior behind the zoomed real equipment (NO unrelated box panel!)
+    ctx.fillStyle = 'rgba(8, 13, 18, 0.84)';
+    ctx.fillRect(0, 0, 1280, 720);
 
-    // Live system status lamp right side of header strip
-    const stX = bays.alarms.x + bays.alarms.w - 236;
-    ctx.fillStyle = 'rgba(12,18,22,0.9)'; ctx.fillRect(stX, tabY, 236, 28);
-    strokeRect(ctx, stX, tabY, 236, 28, 1.5, this.winHold > 0 ? '#60e28e' : '#586860');
-    drawLamp(ctx, stX + 16, tabY + 14, this.phase === 'ACTIVE',
-      this.phase === 'ACTIVE' ? (this.winHold > 0 ? `LOCKING ${this.winHold.toFixed(1)}/2.2S` : 'SYSTEM ACTIVE') : `MODE: ${this.phase}`,
-      this.winHold > 0 ? '#4ade80' : '#fad656');
+    strokeRect(ctx, 10, 10, 1260, 700, 2, 'rgba(94, 114, 88, 0.72)');
 
-    // -- // Top-Left Recessed CRT Schematic Well (scaled cleanly from 328x168 virtual canvas)
-    const sr = bays.schematic;
-    ctx.save();
-    ctx.beginPath(); ctx.rect(sr.x, sr.y, sr.w, sr.h); ctx.clip();
-    ctx.fillStyle = '#0c161c'; ctx.fillRect(sr.x, sr.y, sr.w, sr.h);
-    // Subtle blueprint grid lines inside CRT well
-    ctx.strokeStyle = 'rgba(84,186,154,0.10)'; ctx.lineWidth = 1;
-    for (let gx = sr.x + 20; gx < sr.x + sr.w; gx += 24) {
-      ctx.beginPath(); ctx.moveTo(gx, sr.y); ctx.lineTo(gx, sr.y + sr.h); ctx.stroke();
+    // --- 1. Top Slim Stenciled Nameplate ---
+    ctx.fillStyle = 'rgba(18, 25, 22, 0.94)';
+    ctx.fillRect(24, 18, 920, 38);
+    strokeRect(ctx, 24, 18, 920, 38, 1.5, '#64765a');
+    drawBoldText(ctx, `${this.def.code} // ${g.title}`, 40, 29, 15, 255, { r: 248, g: 236, b: 192 });
+    const statusTxt = this.phase === 'ACTIVE'
+      ? (this.winHold > 0 ? `LOCKING ${this.winHold.toFixed(1)}/2.2S` : 'DIAGNOSING')
+      : this.phase;
+    drawLamp(ctx, 796, 37, this.phase === 'ACTIVE', statusTxt, this.winHold > 0 ? '#4ade80' : '#fad656');
+
+    // --- 2. HERO STAGE: EXACT SAME DIE-CUT EQUIPMENT AS ON THE MAP (zoomTex -> worldTex fallback) ---
+    const heroImg = (g.zoomTex && g.zoomTex.complete && g.zoomTex.naturalWidth > 0) ? g.zoomTex : g.worldTex;
+    const stageX = 24, stageY = 66, stageW = 920, stageH = 602;
+    ctx.fillStyle = 'rgba(14, 20, 24, 0.72)';
+    ctx.fillRect(stageX, stageY, stageW, stageH);
+    strokeRect(ctx, stageX, stageY, stageW, stageH, 1.5, 'rgba(78, 96, 74, 0.85)');
+
+    ctx.strokeStyle = 'rgba(56, 68, 62, 0.25)';
+    ctx.lineWidth = 1;
+    for (let gy = stageY + 32; gy < stageY + stageH; gy += 32) {
+      ctx.beginPath(); ctx.moveTo(stageX, gy); ctx.lineTo(stageX + stageW, gy); ctx.stroke();
     }
-    for (let gy = sr.y + 20; gy < sr.y + sr.h; gy += 24) {
-      ctx.beginPath(); ctx.moveTo(sr.x, gy); ctx.lineTo(sr.x + sr.w, gy); ctx.stroke();
-    }
-    if (this.def.drawSchematic) {
+
+    let imgRect = { x: stageX + 90, y: stageY + 46, w: stageW - 180, h: stageH - 92 };
+    if (heroImg && heroImg.complete && heroImg.naturalWidth > 0) {
+      const iw = heroImg.naturalWidth, ih = heroImg.naturalHeight;
+      const sc = Math.min((stageW - 64) / iw, (stageH - 68) / ih);
+      const dw = Math.round(iw * sc), dh = Math.round(ih * sc);
+      imgRect = {
+        x: Math.round(stageX + (stageW - dw) * 0.5),
+        y: Math.round(stageY + (stageH - dh) * 0.5 - (this.phase === 'READY' ? 14 : 0)),
+        w: dw,
+        h: dh,
+      };
       ctx.save();
-      ctx.translate(sr.x + 6, sr.y + 20);
-      ctx.scale((sr.w - 12) / 328, (sr.h - 24) / 160);
-      this.def.drawSchematic(ctx, this.s, 0, 0, 328, 160, this.uiT, C87Bus);
+      ctx.shadowColor = 'rgba(0,0,0,0.68)';
+      ctx.shadowBlur = 24;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(heroImg, imgRect.x, imgRect.y, imgRect.w, imgRect.h);
       ctx.restore();
     }
-    // Thin CRT header ribbon
-    ctx.fillStyle = 'rgba(8,14,18,0.88)'; ctx.fillRect(sr.x, sr.y, sr.w, 17);
-    drawBoldText(ctx, `LIVE SCHEMATIC // ${this.def.code}`, sr.x + 8, sr.y + 3, 10, 255, { r: 152, g: 228, b: 196 });
-    ctx.restore();
 
-    // -- // Top-Right Recessed Analog Gauge Bay (cream dials, sight-tubes, lamps, readouts)
-    const gr = bays.gauges;
-    const gList = this.def.gauges || [];
-    const padG = 6;
-    const gSlotW = Math.floor((gr.w - padG * (gList.length + 1)) / Math.max(1, gList.length));
-    gList.forEach((gg, i) => {
-      const gx = gr.x + padG + i * (gSlotW + padG), gy = gr.y + 5, gw = gSlotW, gh = gr.h - 10;
-      drawPlate(ctx, gx, gy, gw, gh, gg.label || '', '#263024');
-      if (gg.kind === 'dial') {
-        drawDial(ctx, gx + gw / 2, gy + 102, Math.min(48, gw * 0.36), gg.get(this.s), gg.min, gg.max, '', gg.text(this.s), gg.arcs || []);
-      } else if (gg.kind === 'bar') {
-        drawBar(ctx, gx + gw / 2 - 18, gy + 38, 36, 108, gg.get(this.s), '', gg.text(this.s), gg.color || '#5ec8f0', gg.marks || []);
-      } else if (gg.kind === 'readouts') {
-        gg.items.forEach((it, k) => {
-          const ry = gy + 28 + k * 46;
-          ctx.fillStyle = '#0e1418'; ctx.fillRect(gx + 6, ry, gw - 12, 38);
-          strokeRect(ctx, gx + 6, ry, gw - 12, 38, 1, '#445244');
-          drawBoldText(ctx, it.label, gx + 12, ry + 5, 9, 255, { r: 152, g: 184, b: 174 });
-          const col = it.color ? it.color(this.s, C87Bus) : '#fad656';
-          ctx.font = 'bold 12px "Courier New", Consolas, monospace';
-          ctx.fillStyle = col;
-          ctx.fillText(it.text(this.s, C87Bus), gx + 12, ry + 30);
-        });
-      } else if (gg.kind === 'lamps') {
-        gg.items.forEach((it, k) => {
-          drawLamp(ctx, gx + 18, gy + 48 + k * 44, !!it.on(this.s, C87Bus), it.label, it.color || '#4ade80');
-        });
-      } else if (gg.kind === 'custom') {
-        ctx.save();
-        ctx.beginPath(); ctx.rect(gx + 6, gy + 24, gw - 12, gh - 30); ctx.clip();
-        gg.draw(ctx, this.s, gx + 6, gy + 24, gw - 12, gh - 30, C87Bus);
-        ctx.restore();
-      }
-    });
-
-    // -- // Bottom-Right Recessed Dwell Alarms Annunciator Bay
-    const ar = bays.alarms;
-    drawPlate(ctx, ar.x + 4, ar.y + 4, ar.w - 8, ar.h - 8, 'DWELL ALARMS', '#202624');
-    const ws = this.warnings.slice().sort((a, b) => b.frac - a.frac).slice(0, 4);
-    if (!ws.length) {
-      drawLamp(ctx, ar.x + 24, ar.y + 52, this.phase === 'ACTIVE', this.phase === 'READY' ? 'STANDBY' : 'NOMINAL', '#4ade80');
-      if (this.phase === 'READY') {
-        drawBoldText(ctx, 'PRESS [ENTER]', ar.x + 20, ar.y + 82, 10, 255, { r: 250, g: 214, b: 86 });
-        drawBoldText(ctx, 'TO ENGAGE', ar.x + 20, ar.y + 98, 10, 255, { r: 220, g: 234, b: 220 });
-      }
+    // --- 2b. Live Physical FX Directly Over Matching Hardware Features ---
+    const pxAt = (u) => imgRect.x + imgRect.w * u;
+    const pyAt = (v) => imgRect.y + imgRect.h * v;
+    if (this.def.code === 'F01') {
+      const drawSight = (u, gal) => {
+        const sx = pxAt(u) - 8, sy = pyAt(0.55), sw = 16, sh = imgRect.h * 0.16;
+        const frac = clamp(gal / 240, 0, 1);
+        ctx.fillStyle = 'rgba(10,14,16,0.55)'; ctx.fillRect(sx, sy, sw, sh);
+        ctx.fillStyle = gal > 220 ? 'rgba(255,80,60,0.85)' : 'rgba(248,186,58,0.82)';
+        ctx.fillRect(sx + 2, sy + sh - (sh - 4) * frac - 2, sw - 4, (sh - 4) * frac);
+      };
+      drawSight(0.13, this.s.vP);
+      drawSight(0.87, this.s.vS);
+    } else if (this.def.code === 'F02') {
+      const hot = clamp((this.s.n - 17000) / 8000, 0, 1);
+      const grd = ctx.createRadialGradient(pxAt(0.31), pyAt(0.63), 4, pxAt(0.31), pyAt(0.63), imgRect.w * 0.14);
+      grd.addColorStop(0, hot > 0.65 ? `rgba(255,72,36,${0.48 * hot})` : `rgba(255,180,58,${0.32 * hot})`);
+      grd.addColorStop(1, 'rgba(255,120,20,0)');
+      ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(pxAt(0.31), pyAt(0.63), imgRect.w * 0.14, 0, 7); ctx.fill();
+    } else if (this.def.code === 'F04' && this.s.heater) {
+      const f = 0.4 + 0.18 * Math.sin(this.uiT * 18);
+      const grd = ctx.createRadialGradient(pxAt(0.29), pyAt(0.53), 4, pxAt(0.29), pyAt(0.53), imgRect.h * 0.11);
+      grd.addColorStop(0, `rgba(255,126,38,${f})`);
+      grd.addColorStop(1, 'rgba(255,80,10,0)');
+      ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(pxAt(0.29), pyAt(0.53), imgRect.h * 0.11, 0, 7); ctx.fill();
+    } else if (this.def.code === 'F06' && this.s.vent > 0) {
+      ctx.fillStyle = `rgba(146,220,255,${0.26 * (this.s.vent / 100)})`;
+      ctx.fillRect(pxAt(0.63), pyAt(0.28), imgRect.w * 0.21, imgRect.h * 0.44);
+    } else if (this.def.code === 'F09' && C87Bus.power(5)) {
+      const cx = pxAt(0.28), cy = pyAt(0.52), rr = imgRect.h * 0.26;
+      const agl = Math.max(0, 400 + (this.s.hInd - 400) * 0.9036725 - 11362);
+      const rng = this.s.range === 'HIGH_50K' ? 50000 : 5000;
+      const ang = ((agl % rng) / rng) * Math.PI * 2 - Math.PI / 2;
+      ctx.fillStyle = 'rgba(8,28,16,0.35)'; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.fill();
+      drawLine(ctx, cx, cy, cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr, 3.5, '#9dffbf');
+      ctx.fillStyle = '#c8ffd8'; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, 7); ctx.fill();
     }
-    ws.forEach((w, i) => {
-      const yy = ar.y + 34 + i * 36;
-      const hot = w.frac > 0.72;
-      drawBoldText(ctx, String(w.label).slice(0, 17) + (w.left !== undefined ? ` ${Math.ceil(w.left)}s` : ''),
-        ar.x + 14, yy, 9, 255, hot ? { r: 255, g: 162, b: 142 } : { r: 246, g: 216, b: 178 });
-      ctx.fillStyle = '#120f10'; ctx.fillRect(ar.x + 14, yy + 14, ar.w - 28, 10);
-      strokeRect(ctx, ar.x + 14, yy + 14, ar.w - 28, 10, 1, hot ? '#c84a3c' : '#4a5248');
-      ctx.fillStyle = hot ? '#ff5442' : '#eba838';
-      ctx.fillRect(ar.x + 15, yy + 15, Math.max(0, (ar.w - 30) * clamp(w.frac, 0, 1)), 8);
-    });
 
-    // -- // Bottom-Left Recessed Tactile Hardware Controls Rack
-    const cr = bays.controls;
+    // --- 2c. Direct On-Equipment Interactive Hotspots ---
+    const spots = DIRECT_SPOTS[this.def.code] || {};
     const cs = this.visibleControls();
+    this.tabRects = [];
     this.controlRects = [];
-    const padC = 6;
-    const rows = cs.length > 5 ? 2 : 1;
-    const cols = Math.max(1, Math.ceil(cs.length / rows));
-    const cw = Math.floor((cr.w - padC * (cols + 1)) / cols);
-    const ch = Math.floor((cr.h - padC * (rows + 1)) / rows);
 
     cs.forEach((c, i) => {
-      const row = Math.floor(i / cols), col = i % cols;
-      const r = { x: cr.x + padC + col * (cw + padC), y: cr.y + padC + row * (ch + padC), w: cw, h: ch };
-      this.controlRects.push(r);
+      const sp = spots[c.id] || { u: 0.15 + (i % 4) * 0.22, v: 0.25 + Math.floor(i / 4) * 0.35, lbl: c.label.slice(0, 6), kind: 'chip' };
+      const hx = Math.round(pxAt(sp.u));
+      const hy = Math.round(pyAt(sp.v));
       const isFoc = i === this.focus && this.phase === 'ACTIVE';
       const en = this.ctrlEnabled(c);
-      drawPlate(ctx, r.x, r.y, r.w, r.h, '', isFoc ? '#3c4a32' : '#283128');
-      if (isFoc) strokeRect(ctx, r.x, r.y, r.w, r.h, 2, '#fad656');
-      ctx.font = 'bold 10px "Courier New", Consolas, monospace';
-      ctx.fillStyle = en ? '#edf2e2' : '#8c968c';
-      ctx.fillText(String(c.label).slice(0, Math.floor((r.w - 14) / 6.2)), r.x + 8, r.y + 15);
-
       const v = this.ctrlValue(c);
-      const cx = r.x + r.w * 0.5;
-      const cy = r.y + (rows === 2 ? r.h * 0.56 : r.h * 0.53);
-      if (c.type === 'toggle') {
-        drawToggleSwitch(ctx, cx, cy, !!v, v ? (c.on || 'ON') : (c.off || 'OFF'));
-      } else if (c.type === 'knob') {
-        const f = clamp((v - c.min) / (c.max - c.min || 1), 0, 1);
-        const txt = (c.signed && v > 0 ? '+' : '') + Number(v).toFixed(c.decimals !== undefined ? c.decimals : 1) + (c.unit ? ' ' + c.unit : '');
-        drawRotaryKnob(ctx, cx, cy - 4, rows === 2 ? 15 : 26, f, txt, 9);
-      } else if (c.type === 'wheel') {
-        const f = clamp((v - c.min) / (c.max - c.min || 1), 0, 1);
-        const txt = (c.signed && v > 0 ? '+' : '') + Number(v).toFixed(c.decimals !== undefined ? c.decimals : 1) + (c.unit ? ' ' + c.unit : '');
-        drawTrimWheel(ctx, cx, cy - 2, Math.min(116, r.w - 22), f, txt);
-      } else if (c.type === 'slider') {
-        const f = clamp((v - c.min) / (c.max - c.min || 1), 0, 1);
-        const txt = (c.signed && v > 0 ? '+' : '') + Number(v).toFixed(c.decimals !== undefined ? c.decimals : 1) + (c.unit ? ' ' + c.unit : '');
-        drawBrassSlider(ctx, r.x + 12, cy - 4, r.w - 24, f, txt);
-      } else if (c.type === 'select') {
-        const idx = Math.max(0, c.options.indexOf(v));
-        const lbl = (c.short && c.short[idx]) || String(v);
-        drawRotaryKnob(ctx, cx, cy - 6, rows === 2 ? 13 : 20, c.options.length > 1 ? idx / (c.options.length - 1) : 0, lbl, Math.max(2, c.options.length));
-      } else if (c.type === 'crank') {
-        const maxV = c.id === 'turns' ? 30 : 1;
-        const txt = c.format ? c.format(v) : String(v);
-        drawCrankMini(ctx, cx, cy - 5, rows === 2 ? 14 : 24, clamp(Number(v) / maxV, 0, 1), txt);
-      } else if (c.type === 'button') {
-        const act = c.get && c.get(this.s);
-        const bw = Math.min(118, r.w - 20), bh = rows === 2 ? 32 : 46;
-        ctx.fillStyle = '#485048'; ctx.fillRect(cx - bw / 2 - 3, cy - bh / 2 - 3, bw + 6, bh + 6);
-        strokeRect(ctx, cx - bw / 2 - 3, cy - bh / 2 - 3, bw + 6, bh + 6, 1.5, '#181e1a');
-        ctx.fillStyle = act ? '#2a7644' : (c.color || '#a4362a');
-        ctx.fillRect(cx - bw / 2, cy - bh / 2, bw, bh);
-        strokeRect(ctx, cx - bw / 2, cy - bh / 2, bw, bh, 1.5, act ? '#7cf0a8' : '#fad656');
-        ctx.font = 'bold 11px "Courier New", Consolas, monospace';
-        ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
-        const txt = c.valueText ? c.valueText(v, this.s) : (act ? (c.onText || 'ON') : (c.idleText || 'PRESS'));
-        ctx.fillText(txt, cx, cy + 4);
-        ctx.textAlign = 'left';
+      const valTxt = fmtCtrlVal(c, v, this.s);
+      const radSpot = sp.kind === 'cb' ? 18 : sp.kind === 'crank' ? 30 : sp.kind === 'valve' ? 24 : 22;
+
+      const padHit = sp.kind === 'cb' ? 4 : 14;
+      this.controlRects.push({ x: hx - radSpot - padHit, y: hy - radSpot - 6, w: (radSpot + padHit) * 2, h: (radSpot + 12) * 2 });
+      if (this.phase === 'READY') return;
+
+      const ringCol = !en ? '#ff6b58' : isFoc ? '#ffe066' : (c.type === 'toggle' || c.type === 'button') && v ? '#5ee88c' : '#8fd0ea';
+
+      if (sp.kind === 'crank') {
+        const prog = clamp(Number(v) / (sp.maxV || 1), 0, 1);
+        const ang = prog * Math.PI * 6;
+        ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(hx, hy, radSpot + 4, 0, 7); ctx.stroke();
+        ctx.strokeStyle = prog >= 1 ? '#5ee88c' : '#fad656'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(hx, hy, radSpot + 4, -Math.PI / 2, -Math.PI / 2 + prog * Math.PI * 2); ctx.stroke();
+        drawLine(ctx, hx, hy, hx + Math.cos(ang) * radSpot, hy + Math.sin(ang) * radSpot, 3, '#fff0b0');
+      } else if (sp.min !== undefined && sp.max !== undefined) {
+        const f = clamp((Number(v) - sp.min) / (sp.max - sp.min || 1), 0, 1);
+        ctx.strokeStyle = 'rgba(12,18,22,0.75)'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(hx, hy, radSpot + 2, rad(135), rad(405)); ctx.stroke();
+        ctx.strokeStyle = ringCol; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.arc(hx, hy, radSpot + 2, rad(135), rad(135 + 270 * f)); ctx.stroke();
+        if (sp.kind === 'dial') {
+          const na = rad(135 + 270 * f);
+          drawLine(ctx, hx, hy, hx + Math.cos(na) * (radSpot - 4), hy + Math.sin(na) * (radSpot - 4), 2.5, '#ff4838');
+        }
+      } else {
+        ctx.fillStyle = isFoc ? 'rgba(255,224,102,0.20)' : (v ? 'rgba(84,232,138,0.16)' : 'rgba(16,24,30,0.28)');
+        ctx.beginPath(); ctx.arc(hx, hy, radSpot, 0, 7); ctx.fill();
+        ctx.strokeStyle = ringCol; ctx.lineWidth = isFoc ? 3 : 2;
+        ctx.beginPath(); ctx.arc(hx, hy, radSpot, 0, 7); ctx.stroke();
       }
-      if (!en && c.why && this.phase === 'ACTIVE') {
-        drawBoldText(ctx, `LOCK: ${c.why}`, r.x + 8, r.y + r.h - 14, 9, 255, { r: 255, g: 132, b: 108 });
-      }
+
+      const tag = sp.kind === 'cb' ? `${sp.lbl}:${v ? 'IN' : 'OUT'}` : `${sp.lbl} ${valTxt}`;
+      ctx.font = 'bold 10px "Courier New", Consolas, monospace';
+      const tw = Math.max(46, Math.round(ctx.measureText(tag).width) + 12);
+      const ty = hy + radSpot + (sp.kind === 'cb' ? 2 : 5);
+      ctx.fillStyle = isFoc ? 'rgba(38,48,26,0.96)' : 'rgba(12,17,22,0.88)';
+      ctx.fillRect(hx - tw * 0.5, ty, tw, 15);
+      strokeRect(ctx, hx - tw * 0.5, ty, tw, 15, isFoc ? 1.5 : 1, ringCol);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = !en ? '#ff9884' : isFoc ? '#fff09e' : '#e6f0e4';
+      ctx.fillText(tag, hx, ty + 11);
+      ctx.textAlign = 'left';
     });
 
-    // -- // READY Briefing Card Overlay (covers controls cleanly until engaged)
     if (this.phase === 'READY') {
-      ctx.fillStyle = 'rgba(10, 15, 19, 0.94)';
-      ctx.fillRect(cr.x + 4, cr.y + 4, cr.w - 8, cr.h - 8);
-      strokeRect(ctx, cr.x + 4, cr.y + 4, cr.w - 8, cr.h - 8, 2, '#f4c64e');
-      drawBoldText(ctx, `${this.def.code} BRIEFING // ${this.def.short}`, cr.x + 16, cr.y + 14, 11, 255, { r: 250, g: 214, b: 86 });
-      let by = cr.y + 38;
-      for (const line of this.def.brief) {
-        drawBoldText(ctx, line, cr.x + 16, by, 11, 255, { r: 224, g: 236, b: 224 });
-        by += 21;
-      }
-      const bsr = { x: cr.x + Math.floor(cr.w / 2) - 144, y: cr.y + cr.h - 46, w: 288, h: 36 };
+      const bsr = { x: Math.round(stageX + stageW * 0.5 - 150), y: stageY + stageH - 52, w: 300, h: 40 };
       this.startRect = bsr;
       ctx.fillStyle = '#9c2d24'; ctx.fillRect(bsr.x, bsr.y, bsr.w, bsr.h);
       strokeRect(ctx, bsr.x, bsr.y, bsr.w, bsr.h, 2, '#fad656');
       ctx.font = 'bold 14px "Courier New", Consolas, monospace';
       ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
-      ctx.fillText('[ENTER] ENGAGE & DIAGNOSE', bsr.x + bsr.w / 2, bsr.y + 23);
+      ctx.fillText('[ENTER] ENGAGE EQUIPMENT', bsr.x + bsr.w * 0.5, bsr.y + 25);
       ctx.textAlign = 'left';
     }
 
+    // --- 3. Right Compact Telemetry, Objective & Warnings Column ---
+    const rx = 958, rw = 298;
+    drawPlate(ctx, rx, 18, rw, 286, 'LIVE TELEMETRY', '#222b23');
+    let gy = 48;
+    const gList = this.def.gauges || [];
+    for (const gg of gList) {
+      if (gg.kind === 'readouts') {
+        for (const it of gg.items) {
+          if (gy > 268) break;
+          ctx.fillStyle = '#0e1418'; ctx.fillRect(rx + 10, gy, rw - 20, 26);
+          strokeRect(ctx, rx + 10, gy, rw - 20, 26, 1, '#445244');
+          drawBoldText(ctx, it.label, rx + 16, gy + 7, 10, 255, { r: 158, g: 188, b: 178 });
+          ctx.font = 'bold 12px "Courier New", Consolas, monospace';
+          ctx.textAlign = 'right';
+          ctx.fillStyle = it.color ? it.color(this.s, C87Bus) : '#fad656';
+          ctx.fillText(it.text(this.s, C87Bus), rx + rw - 16, gy + 17);
+          ctx.textAlign = 'left';
+          gy += 30;
+        }
+      } else if (gg.kind === 'dial' || gg.kind === 'bar') {
+        if (gy > 268) break;
+        const val = gg.get(this.s);
+        const frac = gg.kind === 'dial' ? clamp((val - gg.min) / (gg.max - gg.min || 1), 0, 1) : clamp(val, 0, 1);
+        ctx.fillStyle = '#0e1418'; ctx.fillRect(rx + 10, gy, rw - 20, 28);
+        strokeRect(ctx, rx + 10, gy, rw - 20, 28, 1, '#445244');
+        ctx.fillStyle = 'rgba(94,200,240,0.22)';
+        ctx.fillRect(rx + 12, gy + 2, Math.max(0, (rw - 24) * frac), 24);
+        drawBoldText(ctx, gg.label, rx + 16, gy + 8, 10, 255, { r: 214, g: 228, b: 216 });
+        ctx.font = 'bold 12px "Courier New", Consolas, monospace';
+        ctx.textAlign = 'right'; ctx.fillStyle = '#f8ec9c';
+        ctx.fillText(gg.text(this.s), rx + rw - 16, gy + 18);
+        ctx.textAlign = 'left';
+        gy += 32;
+      } else if (gg.kind === 'lamps') {
+        for (const it of gg.items) {
+          if (gy > 274) break;
+          drawLamp(ctx, rx + 22, gy + 10, !!it.on(this.s, C87Bus), it.label, it.color || '#4ade80');
+          gy += 24;
+        }
+      }
+    }
+
+    drawPlate(ctx, rx, 314, rw, 212, 'SOLVE OBJECTIVE', '#202822');
+    let by = 342;
+    ctx.font = '11px "Courier New", Consolas, monospace';
+    ctx.fillStyle = '#d8e6d4';
+    for (const rawLine of this.def.brief) {
+      const words = rawLine.split(' ');
+      let line = '';
+      for (const wd of words) {
+        const test = line ? line + ' ' + wd : wd;
+        if (test.length > 37) { ctx.fillText(line, rx + 12, by); by += 15; line = wd; }
+        else line = test;
+      }
+      if (line) { ctx.fillText(line, rx + 12, by); by += 18; }
+      if (by > 508) break;
+    }
+
+    drawPlate(ctx, rx, 536, rw, 132, 'STATUS / WARNINGS', '#262422');
+    const ws = this.warnings.slice().sort((a, b) => b.frac - a.frac).slice(0, 3);
+    if (!ws.length) {
+      const focC = cs[this.focus];
+      if (this.phase === 'ACTIVE' && focC) {
+        drawBoldText(ctx, `SELECTED: ${focC.label.slice(0, 22)}`, rx + 12, 566, 10, 255, { r: 255, g: 226, b: 112 });
+        drawBoldText(ctx, `NOW: ${fmtCtrlVal(focC, this.ctrlValue(focC), this.s)}`, rx + 12, 586, 12, 255, { r: 156, g: 236, b: 186 });
+        if (!this.ctrlEnabled(focC) && focC.why) {
+          drawBoldText(ctx, `LOCKED: ${focC.why}`, rx + 12, 610, 10, 255, { r: 255, g: 120, b: 100 });
+        }
+      } else {
+        drawLamp(ctx, rx + 24, 586, this.phase === 'ACTIVE', this.phase === 'READY' ? 'READY — PRESS ENTER' : 'NOMINAL', '#4ade80');
+      }
+    } else {
+      ws.forEach((w, i) => {
+        const yy = 562 + i * 32;
+        const hot = w.frac > 0.72;
+        drawBoldText(ctx, String(w.label).slice(0, 20) + (w.left !== undefined ? ` ${Math.ceil(w.left)}s` : ''),
+          rx + 12, yy, 9, 255, hot ? { r: 255, g: 156, b: 136 } : { r: 248, g: 218, b: 162 });
+        ctx.fillStyle = '#120f10'; ctx.fillRect(rx + 12, yy + 13, rw - 24, 8);
+        ctx.fillStyle = hot ? '#ff5442' : '#eba838';
+        ctx.fillRect(rx + 13, yy + 14, Math.max(0, (rw - 26) * clamp(w.frac, 0, 1)), 6);
+      });
+    }
+
+    // --- 4. Bottom Key-Hint Footer Strip ---
+    ctx.fillStyle = 'rgba(14, 19, 22, 0.94)';
+    ctx.fillRect(24, 678, 1232, 26);
+    strokeRect(ctx, 24, 678, 1232, 26, 1, '#586858');
+    ctx.font = 'bold 11px "Courier New", Consolas, monospace';
+    ctx.textAlign = 'center'; ctx.fillStyle = '#d8e6d4';
+    ctx.fillText('[CLICK / W-S] PART   [A/D / WHEEL] ADJUST (SHIFT COARSE)   [SPACE] TOGGLE / HOLD   [ENTER] ENGAGE / VERIFY   [ESC] BACK', 640, 695);
+    ctx.textAlign = 'left';
+
     if (this.flashT > 0 && this.flash) {
-      ctx.fillStyle = rgba(12, 30, 52, 238); ctx.fillRect(260, 74, 760, 30);
-      strokeRect(ctx, 260, 74, 760, 30, 1.5, '#6ee2ff');
-      drawBoldText(ctx, this.flash, 280, 82, 12, 255, { r: 216, g: 246, b: 255 });
+      ctx.fillStyle = rgba(12, 30, 52, 240); ctx.fillRect(140, 72, 690, 30);
+      strokeRect(ctx, 140, 72, 690, 30, 1.5, '#6ee2ff');
+      drawBoldText(ctx, this.flash, 156, 81, 11, 255, { r: 216, g: 246, b: 255 });
     }
     if (this.failT > 0 && this.failMsg) {
-      ctx.fillStyle = rgba(96, 18, 18, 242); ctx.fillRect(200, 68, 880, 38);
-      strokeRect(ctx, 200, 68, 880, 38, 2, '#ff5c4e');
-      drawBoldText(ctx, `FAILED: ${this.failMsg} — LEVEL RESET`, 220, 80, 13, 255, { r: 255, g: 222, b: 208 });
+      ctx.fillStyle = rgba(96, 18, 18, 242); ctx.fillRect(100, 72, 760, 36);
+      strokeRect(ctx, 100, 72, 760, 36, 2, '#ff5c4e');
+      drawBoldText(ctx, `FAILED: ${this.failMsg} — RESET`, 118, 83, 12, 255, { r: 255, g: 222, b: 208 });
     }
     ctx.restore();
   }
@@ -947,51 +1062,56 @@ export function drawWorldEquipmentRig(ctx, eq, solved, isNear, uiTime, worldTex 
   if (pnum < 1 || pnum > 10) return;
 
   ctx.save();
-  // Soft recessed mounting shadow behind physical hardware unit
-  ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
-  ctx.fillRect(gx + 3, gy + 4, gw, gh);
-
+  // Draw die-cut physical hardware DIRECTLY onto fuselage wall (NO boxy card background!)
   if (worldTex && worldTex.complete && worldTex.naturalWidth > 0) {
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.58)';
+    ctx.shadowBlur = 6;
+    ctx.shadowOffsetX = 2;
+    ctx.shadowOffsetY = 3;
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(worldTex, gx, gy, gw, gh);
     ctx.imageSmoothingEnabled = true;
+    ctx.shadowColor = 'transparent';
   } else {
-    // Fallback olive steel housing while image loads
-    ctx.fillStyle = 'rgba(62, 72, 54, 0.96)';
+    ctx.fillStyle = 'rgba(62, 72, 54, 0.92)';
     ctx.fillRect(gx, gy, gw, gh);
   }
 
-  // Subtle status LED jewel mounted on top-right corner of the physical rack
-  const pulse = 0.5 + 0.5 * Math.sin(uiTime * 4.5 + pnum);
-  const lx = gx + gw - 11, ly = gy + 11;
+  // Subtle corner jewel status indicator (calm green solved, warm pulsing amber unsolved)
+  const pulse = 0.5 + 0.5 * Math.sin(uiTime * 4.2 + pnum);
+  const lx = gx + gw - 8, ly = gy + 8;
   ctx.fillStyle = '#181e1c';
-  ctx.beginPath(); ctx.arc(lx, ly, 5.5, 0, 7); ctx.fill();
-  ctx.fillStyle = solved ? '#4ade80' : rgba(255, Math.floor(148 + 80 * pulse), 64, 255);
-  ctx.beginPath(); ctx.arc(lx, ly, 3.6, 0, 7); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,0.6)';
-  ctx.beginPath(); ctx.arc(lx - 1, ly - 1, 1.2, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(lx, ly, 4.5, 0, 7); ctx.fill();
+  ctx.fillStyle = solved ? '#4ade80' : rgba(255, Math.floor(150 + 80 * pulse), 60, 255);
+  ctx.beginPath(); ctx.arc(lx, ly, 2.8, 0, 7); ctx.fill();
 
-  // Subtle live electrical spark glint on unsolved machines (never obstructing hardware art)
-  if (!solved && Math.sin(uiTime * 19 + pnum * 3.1) > 0.92) {
-    const sx = gx + 18 + ((pnum * 29) % Math.max(24, gw - 36));
-    const sy = gy + 18 + ((pnum * 37) % Math.max(24, gh - 36));
-    drawLine(ctx, sx, sy, sx + 7, sy - 6, 1.5, '#ffe066');
-    drawLine(ctx, sx, sy, sx - 6, sy + 5, 1.5, '#9ce8ff');
+  // Subtle live electrical spark flickers on unsolved machines
+  if (!solved && Math.sin(uiTime * 19 + pnum * 3.1) > 0.93) {
+    const sx = gx + 16 + ((pnum * 29) % Math.max(20, gw - 32));
+    const sy = gy + 16 + ((pnum * 37) % Math.max(20, gh - 32));
+    drawLine(ctx, sx, sy, sx + 7, sy - 5, 1.5, '#ffe066');
+    drawLine(ctx, sx, sy, sx - 5, sy + 5, 1.5, '#9ce8ff');
   }
 
-  // Calm steady green hairline frame (matches door lock / black box aesthetic)
-  const borderCol = solved
-    ? 'rgba(84, 232, 138, 0.85)'
-    : isNear
-      ? 'rgba(156, 252, 190, 0.98)'
-      : 'rgba(72, 186, 114, 0.65)';
-  strokeRect(ctx, gx, gy, gw, gh, isNear ? 2.5 : 1.5, borderCol);
+  // Only show subtle corner targeting ticks when captain stands right beside machine
+  if (isNear) {
+    const col = solved ? 'rgba(92,240,148,0.95)' : 'rgba(250,214,86,0.95)';
+    const tl = 11;
+    drawLine(ctx, gx - 2, gy - 2, gx - 2 + tl, gy - 2, 2, col);
+    drawLine(ctx, gx - 2, gy - 2, gx - 2, gy - 2 + tl, 2, col);
+    drawLine(ctx, gx + gw + 2, gy - 2, gx + gw + 2 - tl, gy - 2, 2, col);
+    drawLine(ctx, gx + gw + 2, gy - 2, gx + gw + 2, gy - 2 + tl, 2, col);
+    drawLine(ctx, gx - 2, gy + gh + 2, gx - 2 + tl, gy + gh + 2, 2, col);
+    drawLine(ctx, gx - 2, gy + gh + 2, gx - 2, gy + gh + 2 - tl, 2, col);
+    drawLine(ctx, gx + gw + 2, gy + gh + 2, gx + gw + 2 - tl, gy + gh + 2, 2, col);
+    drawLine(ctx, gx + gw + 2, gy + gh + 2, gx + gw + 2, gy + gh + 2 - tl, 2, col);
+  }
 
-  // Stenciled olive-steel F0X nameplate tab perched cleanly above machine
-  ctx.fillStyle = 'rgba(18, 24, 22, 0.94)';
-  ctx.fillRect(gx + 2, gy - 16, 42, 15);
-  strokeRect(ctx, gx + 2, gy - 16, 42, 15, 1, isNear ? '#fad656' : '#5e6d56');
-  drawBoldText(ctx, `F${String(pnum).padStart(2, '0')}`, gx + 9, gy - 13, 10, 255,
+  // Tiny unobtrusive stenciled F0X badge above unit
+  ctx.fillStyle = 'rgba(14, 20, 18, 0.86)';
+  ctx.fillRect(gx + 2, gy - 15, 36, 13);
+  strokeRect(ctx, gx + 2, gy - 15, 36, 13, 1, isNear ? '#fad656' : 'rgba(96, 114, 88, 0.82)');
+  drawBoldText(ctx, `F${String(pnum).padStart(2, '0')}`, gx + 7, gy - 13, 9, 255,
     solved ? { r: 104, g: 240, b: 148 } : { r: 246, g: 224, b: 122 });
   ctx.restore();
 }
