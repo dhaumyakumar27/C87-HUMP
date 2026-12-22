@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Courier New, Consolas, monospace">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#123a6c" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="680" fill="#071e3f"/>
+  <rect width="1200" height="680" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1168" height="648" rx="6" fill="none" stroke="#8cd8ff" stroke-width="3"/>
+
+  <!-- Header -->
+  <rect x="46" y="34" width="1108" height="72" rx="6" fill="#0d2f5e" stroke="#6cc8fa" stroke-width="2"/>
+  <rect x="62" y="48" width="84" height="44" rx="5" fill="#fad656"/>
+  <text x="104" y="79" text-anchor="middle" fill="#071e3f" font-size="28" font-weight="bold">F07</text>
+  <text x="166" y="68" fill="#ffffff" font-size="28" font-weight="bold" letter-spacing="1.5">PITOT HEAT &amp; DE-ICE BOOTS</text>
+  <text x="166" y="95" fill="#a8deff" font-size="16">GOAL: Clear frozen pitot probe &amp; cycle wing ice boots</text>
+
+  <!-- Simple Visual Flow Diagram -->
+  <g transform="translate(22, 124)">
+    <rect x="24" y="4" width="1108" height="122" rx="8" fill="#082144" stroke="#3c7cb0" stroke-width="2"/>
+    
+        <rect x="80" y="26" width="225" height="76" rx="6" fill="#0d2f5e" stroke="#8cd8ff" stroke-width="2.5"/>
+        <text x="192" y="57" text-anchor="middle" fill="#8cd8ff" font-size="16" font-weight="bold">COPILOT_AUX</text>
+        <text x="192" y="82" text-anchor="middle" fill="#6ef0a4" font-size="15">+ PITOT HEAT ON</text>
+        <rect x="335" y="26" width="205" height="76" rx="6" fill="#0d2f5e" stroke="#fad656" stroke-width="2.5"/>
+        <text x="437" y="57" text-anchor="middle" fill="#fad656" font-size="17" font-weight="bold">PROP ALCOHOL</text>
+        <text x="437" y="82" text-anchor="middle" fill="#6ef0a4" font-size="16" font-weight="bold">4 GPH</text>
+        <rect x="570" y="26" width="215" height="76" rx="6" fill="#0d2f5e" stroke="#fad656" stroke-width="2.5"/>
+        <text x="677" y="57" text-anchor="middle" fill="#fad656" font-size="17" font-weight="bold">OIL SEP DRAIN</text>
+        <text x="677" y="82" text-anchor="middle" fill="#6ef0a4" font-size="16" font-weight="bold">OPEN</text>
+        <rect x="815" y="26" width="265" height="76" rx="6" fill="rgba(110,240,164,0.16)" stroke="#6ef0a4" stroke-width="2.5"/>
+        <text x="947" y="57" text-anchor="middle" fill="#6ef0a4" font-size="18" font-weight="bold">8.5 PSI  /  40 SEC</text>
+        <text x="947" y="82" text-anchor="middle" fill="#8cd8ff" font-size="14">IAS >= 140  |  RPM &lt;= 1900</text>
+  </g>
+
+  <!-- 4 Big Numbered Action Steps -->
+  
+  <g>
+    <rect x="46" y="268" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="92" cy="339" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="92" y="349" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">1</text>
+    <text x="138" y="310" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">AUX PITOT + HEAT</text>
+    <text x="138" y="356" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">COPILOT_AUX / ON</text>
+    <text x="138" y="388" fill="#e2f2ff" font-size="16">Fly IAS &gt;= 140 MPH, RPM &lt;= 1900</text>
+  </g>
+  <g>
+    <rect x="612" y="268" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="658" cy="339" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="658" y="349" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">2</text>
+    <text x="704" y="310" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">PROP ALCOHOL FLOW</text>
+    <text x="704" y="356" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">4 GPH</text>
+    <text x="704" y="388" fill="#e2f2ff" font-size="16">Stops ice slinging off blades</text>
+  </g>
+  <g>
+    <rect x="46" y="434" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="92" cy="505" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="92" y="515" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">3</text>
+    <text x="138" y="476" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">DRAIN OIL SEPARATOR</text>
+    <text x="138" y="522" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">DRAIN OPEN</text>
+    <text x="138" y="554" fill="#e2f2ff" font-size="16">Protects 10-port boot valves</text>
+  </g>
+  <g>
+    <rect x="612" y="434" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="658" cy="505" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="658" y="515" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">4</text>
+    <text x="704" y="476" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">SET BOOT AIR &amp; TIMER</text>
+    <text x="704" y="522" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">8.5 PSI / 40 S</text>
+    <text x="704" y="554" fill="#e2f2ff" font-size="16">Safe bands: 7-10 PSI, 33-53 sec</text>
+  </g>
+
+  <!-- Bottom Win Strip -->
+  <rect x="46" y="596" width="1108" height="48" rx="6" fill="rgba(110,240,164,0.14)" stroke="#6ef0a4" stroke-width="2.5"/>
+  <text x="600" y="627" text-anchor="middle" fill="#6ef0a4" font-size="20" font-weight="bold" letter-spacing="1">WIN: COPILOT_AUX  |  8.5 PSI  |  CYCLE 40 S  |  ALCOHOL 4 GPH</text>
+</svg>

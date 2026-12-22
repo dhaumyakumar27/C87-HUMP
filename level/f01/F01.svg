@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Courier New, Consolas, monospace">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#123a6c" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="680" fill="#071e3f"/>
+  <rect width="1200" height="680" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1168" height="648" rx="6" fill="none" stroke="#8cd8ff" stroke-width="3"/>
+
+  <!-- Header -->
+  <rect x="46" y="34" width="1108" height="72" rx="6" fill="#0d2f5e" stroke="#6cc8fa" stroke-width="2"/>
+  <rect x="62" y="48" width="84" height="44" rx="5" fill="#fad656"/>
+  <text x="104" y="79" text-anchor="middle" fill="#071e3f" font-size="28" font-weight="bold">F01</text>
+  <text x="166" y="68" fill="#ffffff" font-size="28" font-weight="bold" letter-spacing="1.5">CG TRIM &amp; FUEL CROSS-FEED</text>
+  <text x="166" y="95" fill="#a8deff" font-size="16">GOAL: Balance CG to 20-32% MAC &amp; stop pump before 3:00</text>
+
+  <!-- Simple Visual Flow Diagram -->
+  <g transform="translate(22, 124)">
+    <rect x="24" y="4" width="1108" height="122" rx="8" fill="#082144" stroke="#3c7cb0" stroke-width="2"/>
+    
+        <rect x="70" y="34" width="170" height="58" rx="6" fill="#0d2f5e" stroke="#8cd8ff" stroke-width="2.5"/>
+        <text x="155" y="60" text-anchor="middle" fill="#fad656" font-size="18" font-weight="bold">AFT BLADDER</text>
+        <text x="155" y="80" text-anchor="middle" fill="#8cd8ff" font-size="14">390 GAL</text>
+        <line x1="240" y1="63" x2="380" y2="63" stroke="#6ef0a4" stroke-width="5"/>
+        <polygon points="380,55 400,63 380,71" fill="#6ef0a4"/>
+        <rect x="405" y="18" width="150" height="40" rx="5" fill="#0d2f5e" stroke="#6ef0a4" stroke-width="2.5"/>
+        <text x="480" y="44" text-anchor="middle" fill="#6ef0a4" font-size="16" font-weight="bold">PORT 195 GAL</text>
+        <rect x="405" y="68" width="150" height="40" rx="5" fill="#0d2f5e" stroke="#6ef0a4" stroke-width="2.5"/>
+        <text x="480" y="94" text-anchor="middle" fill="#6ef0a4" font-size="16" font-weight="bold">STBD 195 GAL</text>
+        <line x1="650" y1="88" x2="1060" y2="88" stroke="#8cd8ff" stroke-width="3"/>
+        <rect x="730" y="54" width="140" height="34" fill="rgba(110,240,164,0.22)" stroke="#6ef0a4" stroke-width="2"/>
+        <text x="800" y="76" text-anchor="middle" fill="#6ef0a4" font-size="15" font-weight="bold">20-32% MAC</text>
+        <polygon points="990,50 1004,88 976,88" fill="#ff7b6b"/>
+        <text x="990" y="42" text-anchor="middle" fill="#ff7b6b" font-size="13" font-weight="bold">NOW 35%</text>
+        <text x="860" y="28" text-anchor="middle" fill="#fad656" font-size="15" font-weight="bold">TRIM: -2.5  -->  PUMP  -->  +0.2</text>
+  </g>
+
+  <!-- 4 Big Numbered Action Steps -->
+  
+  <g>
+    <rect x="46" y="268" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="92" cy="339" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="92" y="349" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">1</text>
+    <text x="138" y="310" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">SET ELEVATOR TRIM</text>
+    <text x="138" y="356" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">-2.5</text>
+    <text x="138" y="388" fill="#e2f2ff" font-size="16">Safe co-pilot hold range: -3.1 to -1.9</text>
+  </g>
+  <g>
+    <rect x="612" y="268" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="658" cy="339" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="658" y="349" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">2</text>
+    <text x="704" y="310" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">OPEN ALL 3 VALVES</text>
+    <text x="704" y="356" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">AFT + PORT + STBD</text>
+    <text x="704" y="388" fill="#e2f2ff" font-size="16">Connect aft bladder to both wing tanks</text>
+  </g>
+  <g>
+    <rect x="46" y="434" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="92" cy="505" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="92" y="515" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">3</text>
+    <text x="138" y="476" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">PUMP FUEL FORWARD</text>
+    <text x="138" y="522" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">390 GAL TOTAL</text>
+    <text x="138" y="554" fill="#e2f2ff" font-size="16">195 gal Port  +  195 gal Stbd</text>
+  </g>
+  <g>
+    <rect x="612" y="434" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="658" cy="505" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="658" y="515" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">4</text>
+    <text x="704" y="476" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">STOP &amp; RE-TRIM</text>
+    <text x="704" y="522" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">+0.2</text>
+    <text x="704" y="554" fill="#e2f2ff" font-size="16">Turn pump OFF, keep IAS 106-285 MPH</text>
+  </g>
+
+  <!-- Bottom Win Strip -->
+  <rect x="46" y="596" width="1108" height="48" rx="6" fill="rgba(110,240,164,0.14)" stroke="#6ef0a4" stroke-width="2.5"/>
+  <text x="600" y="627" text-anchor="middle" fill="#6ef0a4" font-size="20" font-weight="bold" letter-spacing="1">WIN: PUMP OFF  |  TRIM 0.0..+0.5  |  PORT/STBD DIFF &lt;= 25 GAL</text>
+</svg>

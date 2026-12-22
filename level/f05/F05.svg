@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Courier New, Consolas, monospace">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#123a6c" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="680" fill="#071e3f"/>
+  <rect width="1200" height="680" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1168" height="648" rx="6" fill="none" stroke="#8cd8ff" stroke-width="3"/>
+
+  <!-- Header -->
+  <rect x="46" y="34" width="1108" height="72" rx="6" fill="#0d2f5e" stroke="#6cc8fa" stroke-width="2"/>
+  <rect x="62" y="48" width="84" height="44" rx="5" fill="#fad656"/>
+  <text x="104" y="79" text-anchor="middle" fill="#071e3f" font-size="28" font-weight="bold">F05</text>
+  <text x="166" y="68" fill="#ffffff" font-size="28" font-weight="bold" letter-spacing="1.5">HOMELITE APU &amp; 28.5V DC BUS</text>
+  <text x="166" y="95" fill="#a8deff" font-size="16">GOAL: Shed excess amps, start APU &amp; stabilize 400 Hz bus</text>
+
+  <!-- Simple Visual Flow Diagram -->
+  <g transform="translate(22, 124)">
+    <rect x="24" y="4" width="1108" height="122" rx="8" fill="#082144" stroke="#3c7cb0" stroke-width="2"/>
+    <rect x="90" y="22" width="48" height="72" rx="5" fill="#0d2f5e" stroke="#6ef0a4" stroke-width="2.5"/><text x="114" y="52" text-anchor="middle" fill="#6ef0a4" font-size="13" font-weight="bold">CB01</text><text x="114" y="77" text-anchor="middle" fill="#6ef0a4" font-size="14" font-weight="bold">IN</text><rect x="152" y="22" width="48" height="72" rx="5" fill="#0d2f5e" stroke="#6ef0a4" stroke-width="2.5"/><text x="176" y="52" text-anchor="middle" fill="#6ef0a4" font-size="13" font-weight="bold">CB02</text><text x="176" y="77" text-anchor="middle" fill="#6ef0a4" font-size="14" font-weight="bold">IN</text><rect x="214" y="22" width="48" height="72" rx="5" fill="#0d2f5e" stroke="#6ef0a4" stroke-width="2.5"/><text x="238" y="52" text-anchor="middle" fill="#6ef0a4" font-size="13" font-weight="bold">CB03</text><text x="238" y="77" text-anchor="middle" fill="#6ef0a4" font-size="14" font-weight="bold">IN</text><rect x="276" y="22" width="48" height="72" rx="5" fill="#0d2f5e" stroke="#6ef0a4" stroke-width="2.5"/><text x="300" y="52" text-anchor="middle" fill="#6ef0a4" font-size="13" font-weight="bold">CB04</text><text x="300" y="77" text-anchor="middle" fill="#6ef0a4" font-size="14" font-weight="bold">IN</text><rect x="338" y="22" width="48" height="72" rx="5" fill="#0d2f5e" stroke="#6ef0a4" stroke-width="2.5"/><text x="362" y="52" text-anchor="middle" fill="#6ef0a4" font-size="13" font-weight="bold">CB05</text><text x="362" y="77" text-anchor="middle" fill="#6ef0a4" font-size="14" font-weight="bold">IN</text><rect x="400" y="22" width="48" height="72" rx="5" fill="#0d2f5e" stroke="#ff7b6b" stroke-width="2.5"/><text x="424" y="52" text-anchor="middle" fill="#ff7b6b" font-size="13" font-weight="bold">CB06</text><text x="424" y="77" text-anchor="middle" fill="#fad656" font-size="14" font-weight="bold">OUT</text><rect x="462" y="22" width="48" height="72" rx="5" fill="#0d2f5e" stroke="#ff7b6b" stroke-width="2.5"/><text x="486" y="52" text-anchor="middle" fill="#ff7b6b" font-size="13" font-weight="bold">CB07</text><text x="486" y="77" text-anchor="middle" fill="#fad656" font-size="14" font-weight="bold">OUT</text><rect x="524" y="22" width="48" height="72" rx="5" fill="#0d2f5e" stroke="#ff7b6b" stroke-width="2.5"/><text x="548" y="52" text-anchor="middle" fill="#ff7b6b" font-size="13" font-weight="bold">CB08</text><text x="548" y="77" text-anchor="middle" fill="#fad656" font-size="14" font-weight="bold">OUT</text>
+        <rect x="615" y="22" width="190" height="72" rx="6" fill="#0d2f5e" stroke="#6ef0a4" stroke-width="2.5"/>
+        <text x="710" y="52" text-anchor="middle" fill="#6ef0a4" font-size="17" font-weight="bold">APU + BUS SW</text>
+        <text x="710" y="77" text-anchor="middle" fill="#8cd8ff" font-size="15">BOTH -> ON (65 A)</text>
+        <rect x="835" y="22" width="235" height="72" rx="6" fill="#0d2f5e" stroke="#fad656" stroke-width="2.5"/>
+        <text x="952" y="52" text-anchor="middle" fill="#fad656" font-size="18" font-weight="bold">SPRING = 15.0 LB</text>
+        <text x="952" y="77" text-anchor="middle" fill="#6ef0a4" font-size="15">28.50 V DC  /  400 Hz</text>
+  </g>
+
+  <!-- 4 Big Numbered Action Steps -->
+  
+  <g>
+    <rect x="46" y="268" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="92" cy="339" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="92" y="349" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">1</text>
+    <text x="138" y="310" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">PULL HEAVY BREAKERS</text>
+    <text x="138" y="356" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">CB06 / 07 / 08 OUT</text>
+    <text x="138" y="388" fill="#e2f2ff" font-size="16">Keep CB01 to CB05 IN (total 65 A)</text>
+  </g>
+  <g>
+    <rect x="612" y="268" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="658" cy="339" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="658" y="349" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">2</text>
+    <text x="704" y="310" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">START HOMELITE APU</text>
+    <text x="704" y="356" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">APU -&gt; ON</text>
+    <text x="704" y="388" fill="#e2f2ff" font-size="16">Provides clean backup power</text>
+  </g>
+  <g>
+    <rect x="46" y="434" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="92" cy="505" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="92" y="515" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">3</text>
+    <text x="138" y="476" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">CLOSE MAIN BUS SWITCH</text>
+    <text x="138" y="522" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">BUS SW -&gt; ON</text>
+    <text x="138" y="554" fill="#e2f2ff" font-size="16">Links APU across vital systems</text>
+  </g>
+  <g>
+    <rect x="612" y="434" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="658" cy="505" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="658" y="515" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">4</text>
+    <text x="704" y="476" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">CARBON-PILE SPRING</text>
+    <text x="704" y="522" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">15.0 LB</text>
+    <text x="704" y="554" fill="#e2f2ff" font-size="16">Locks steady 28.50 V DC &amp; 400 Hz</text>
+  </g>
+
+  <!-- Bottom Win Strip -->
+  <rect x="46" y="596" width="1108" height="48" rx="6" fill="rgba(110,240,164,0.14)" stroke="#6ef0a4" stroke-width="2.5"/>
+  <text x="600" y="627" text-anchor="middle" fill="#6ef0a4" font-size="20" font-weight="bold" letter-spacing="1">WIN: 65 A  |  27.5-29.5 V DC  |  CB01-05 IN, CB06-08 OUT</text>
+</svg>

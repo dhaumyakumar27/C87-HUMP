@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Courier New, Consolas, monospace">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#123a6c" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="680" fill="#071e3f"/>
+  <rect width="1200" height="680" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1168" height="648" rx="6" fill="none" stroke="#8cd8ff" stroke-width="3"/>
+
+  <!-- Header -->
+  <rect x="46" y="34" width="1108" height="72" rx="6" fill="#0d2f5e" stroke="#6cc8fa" stroke-width="2"/>
+  <rect x="62" y="48" width="84" height="44" rx="5" fill="#fad656"/>
+  <text x="104" y="79" text-anchor="middle" fill="#071e3f" font-size="28" font-weight="bold">F08</text>
+  <text x="166" y="68" fill="#ffffff" font-size="28" font-weight="bold" letter-spacing="1.5">ENG #1 PROP FEATHERING</text>
+  <text x="166" y="95" fill="#a8deff" font-size="16">GOAL: Stop windmilling drag before 0:45 &amp; control yaw</text>
+
+  <!-- Simple Visual Flow Diagram -->
+  <g transform="translate(22, 124)">
+    <rect x="24" y="4" width="1108" height="122" rx="8" fill="#082144" stroke="#3c7cb0" stroke-width="2"/>
+    
+        <rect x="80" y="26" width="230" height="76" rx="6" fill="#0d2f5e" stroke="#fad656" stroke-width="2.5"/>
+        <text x="195" y="57" text-anchor="middle" fill="#fad656" font-size="16" font-weight="bold">STEP 1 RUDDER</text>
+        <text x="195" y="82" text-anchor="middle" fill="#8cd8ff" font-size="17" font-weight="bold">+23.4°  BANK +2°</text>
+        <line x1="310" y1="64" x2="360" y2="64" stroke="#6ef0a4" stroke-width="4"/>
+        <rect x="365" y="26" width="225" height="76" rx="6" fill="#0d2f5e" stroke="#ff7b6b" stroke-width="2.5"/>
+        <text x="477" y="57" text-anchor="middle" fill="#ff7b6b" font-size="16" font-weight="bold">MIX CUTOFF</text>
+        <text x="477" y="82" text-anchor="middle" fill="#fad656" font-size="15">RELIEF 700 PSI</text>
+        <line x1="590" y1="64" x2="640" y2="64" stroke="#6ef0a4" stroke-width="4"/>
+        <circle cx="715" cy="64" r="44" fill="rgba(200,53,42,0.35)" stroke="#ff7b6b" stroke-width="3"/>
+        <text x="715" y="60" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">FEATHER</text>
+        <text x="715" y="79" text-anchor="middle" fill="#fad656" font-size="13">&lt; 0:45</text>
+        <line x1="759" y1="64" x2="815" y2="64" stroke="#6ef0a4" stroke-width="4"/>
+        <rect x="820" y="26" width="255" height="76" rx="6" fill="rgba(110,240,164,0.16)" stroke="#6ef0a4" stroke-width="2.5"/>
+        <text x="947" y="57" text-anchor="middle" fill="#6ef0a4" font-size="17" font-weight="bold">RE-TRIM +14.2°</text>
+        <text x="947" y="82" text-anchor="middle" fill="#8cd8ff" font-size="14">BETA >= 88°  |  IAS >= 125</text>
+  </g>
+
+  <!-- 4 Big Numbered Action Steps -->
+  
+  <g>
+    <rect x="46" y="268" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="92" cy="339" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="92" y="349" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">1</text>
+    <text x="138" y="310" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">TRIM AGAINST YAW</text>
+    <text x="138" y="356" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">RUDDER +23.4 DEG</text>
+    <text x="138" y="388" fill="#e2f2ff" font-size="16">Hold IAS 130 MPH, Bank +2.0 deg</text>
+  </g>
+  <g>
+    <rect x="612" y="268" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="658" cy="339" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="658" y="349" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">2</text>
+    <text x="704" y="310" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">KILL DEAD ENGINE #1</text>
+    <text x="704" y="356" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">MIX CUTOFF</text>
+    <text x="704" y="388" fill="#e2f2ff" font-size="16">Set relief valve to 700 PSI</text>
+  </g>
+  <g>
+    <rect x="46" y="434" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="92" cy="505" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="92" y="515" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">3</text>
+    <text x="138" y="476" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">PRESS FEATHER (&lt;0:45)</text>
+    <text x="138" y="522" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">BETA &gt;= 88 DEG</text>
+    <text x="138" y="554" fill="#e2f2ff" font-size="16">Red button stops windmilling drag</text>
+  </g>
+  <g>
+    <rect x="612" y="434" width="542" height="142" rx="10" fill="#0b2852" stroke="#6cc8fa" stroke-width="2.5"/>
+    <circle cx="658" cy="505" r="28" fill="#174a88" stroke="#fad656" stroke-width="3"/>
+    <text x="658" y="515" text-anchor="middle" fill="#fad656" font-size="30" font-weight="bold">4</text>
+    <text x="704" y="476" fill="#a8deff" font-size="19" font-weight="bold" letter-spacing="1">RE-TRIM AFTER STOP</text>
+    <text x="704" y="522" fill="#6ef0a4" font-size="34" font-weight="bold" letter-spacing="0.5">RUDDER +14.2 DEG</text>
+    <text x="704" y="554" fill="#e2f2ff" font-size="16">Keep Bank +1.5..+5 deg, IAS &gt;= 125</text>
+  </g>
+
+  <!-- Bottom Win Strip -->
+  <rect x="46" y="596" width="1108" height="48" rx="6" fill="rgba(110,240,164,0.14)" stroke="#6ef0a4" stroke-width="2.5"/>
+  <text x="600" y="627" text-anchor="middle" fill="#6ef0a4" font-size="20" font-weight="bold" letter-spacing="1">WIN: BETA &gt;= 88 DEG  |  RUDDER +14.2  |  BANK +2..+5 DEG</text>
+</svg>

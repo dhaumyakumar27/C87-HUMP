@@ -19,8 +19,8 @@ import re
 import sys
 
 WEB_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-ENTRY = "src/main.js"
-TMJ_PATH = os.path.join(WEB_ROOT, "assets", "c87_interior.tmj")
+ENTRY = "core/main.js"
+TMJ_PATH = os.path.join(WEB_ROOT, "core", "assets", "c87_interior.tmj")
 OUT_PATH = os.path.join(WEB_ROOT, "game.bundle.js")
 
 IMPORT_RE = re.compile(

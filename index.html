@@ -22,7 +22,7 @@
       width: min(100vw, calc(100vh * 16 / 9));
       height: min(100vh, calc(100vw * 9 / 16));
       box-shadow: 0 18px 56px rgba(0, 0, 0, 0.85), 0 0 0 2px #343c31;
-      background: #0a0e12;
+      background: #000000;
       overflow: hidden;
     }
     canvas#game {
@@ -34,64 +34,37 @@
       touch-action: none;
       outline: none;
     }
-    #loading-veil {
+    #boot-error {
       position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      background: #0b1015;
-      border: 3px solid #586458;
-      z-index: 20;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      background: rgba(24, 12, 12, 0.92);
+      border: 1.5px solid #c9624e;
+      color: #ffb09c;
+      font-size: 12px;
+      padding: 6px 12px;
+      display: none;
+      z-index: 30;
+      max-width: 90%;
       text-align: center;
-      padding: 24px;
-    }
-    #loading-veil.hidden { display: none; }
-    .load-title {
-      font-size: clamp(20px, 3vw, 32px);
-      font-weight: bold;
-      letter-spacing: 3px;
-      color: #f4eed6;
-    }
-    .load-sub {
-      font-size: clamp(12px, 1.5vw, 15px);
-      color: #9cb898;
-    }
-    .load-bar-wrap {
-      width: min(420px, 78%);
-      height: 16px;
-      background: #141a20;
-      border: 2px solid #586458;
-      padding: 2px;
-    }
-    .load-bar {
-      width: 0%;
-      height: 100%;
-      background: #fad656;
-      transition: width 0.12s linear;
     }
   </style>
 </head>
 <body>
   <div id="stage">
     <canvas id="game" width="1280" height="720" tabindex="0"></canvas>
-    <div id="loading-veil">
-      <div class="load-title">THE HUMP // C-87 LIBERATOR</div>
-      <div class="load-bar-wrap"><div class="load-bar" id="load-bar"></div></div>
-      <div class="load-sub" id="load-status">LOADING FLIGHT DECK SYSTEMS &amp; ARCHIVE...</div>
-    </div>
+    <div id="boot-error"></div>
   </div>
   <script>
-    // Surface any uncaught script, module, or promise error directly on the loading veil
-    // so GitHub Pages / browser issues never hang silently on "LOADING...".
+    // Discrete error banner shown ONLY if a fatal script/bundle error occurs.
+    // No blocking loading screen — the intro boots straight away while game assets stream!
     (function () {
       function showBootError(msg) {
-        var el = document.getElementById('load-status');
+        var el = document.getElementById('boot-error');
         if (el) {
           el.textContent = 'BOOT ERROR: ' + msg;
-          el.style.color = '#ff7b6b';
+          el.style.display = 'block';
         }
       }
       window.__showBootError = showBootError;
@@ -105,10 +78,10 @@
       });
     })();
   </script>
-  <script src="game.bundle.js?v=5"></script>
+  <script src="game.bundle.js?v=6"></script>
   <script>
     if (!window.__C87_BUNDLE_LOADED && typeof window.__showBootError === 'function') {
-      window.__showBootError('game.bundle.js?v=5 failed to execute. Check console (F12).');
+      window.__showBootError('game.bundle.js?v=6 failed to execute. Check console (F12).');
     }
   </script>
 </body>
